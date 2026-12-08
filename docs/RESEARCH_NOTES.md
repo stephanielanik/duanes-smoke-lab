@@ -63,3 +63,7 @@ Brown sugar, chocolate and maple syrup research remains pending; commercial proc
 
 ## Chocolate
 Mad Backyard documents a pellet tube, ice-assisted cooling and 30-minute chip flavor method. AmazingRibs independently describes ice-assisted cold smoking of chocolate chips. Backyard Smoking documents a bar experiment. These are culinary references, not validated safety processes; use ready-to-eat chocolate, avoid contamination and follow original storage guidance. No extended shelf life. Pretzel patent uses commercial equipment and is not a home recipe; defer pretzels and brown sugar pending suitable sources.
+
+
+## Signature rubs and remaining candidates
+Added original dry seasoning blend ratios as serving ideas, not validated cures or brines. A-MAZE-N manual supports dry spice smoking and airtight storage. Maple syrup extension sources emphasize refrigeration after opening and hot packing for shelf storage; no suitable home tube-smoking method established in this pass. Do not infer shelf stability for smoked syrup. https://extension.umaine.edu/publications/7038e/ ; https://winnebago.extension.wisc.edu/2021/04/14/focus-on-food-safety-when-making-maple-syrup/ . Brown sugar and cold-smoked pretzel/snack mix methods remain pending.
