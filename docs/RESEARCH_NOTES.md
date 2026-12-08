@@ -120,3 +120,7 @@ https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-w
 ## Freezer pantry
 Illinois and UNL Extension ordinary food freezer quality windows are reference values, not validated smoked-food storage periods. Keep the smoked cream recipe's immediate cooked use restriction; freeze cooked sauce instead. https://extension.illinois.edu/food-safety/freezer-storage
 https://food.unl.edu/free-resource/food-storage/
+
+
+## Consistency audit
+Rechecked UAF FNH-00325 hot-smoking schedule and FDA Food Code 2022 section 3-501.13(E). Aligned seafood thawing, egg and cream guides with recipe restrictions. Added descriptive culinary provenance labels; reviewed status is not physical testing or process validation. Full external link audit remains pending.

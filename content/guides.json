@@ -270,7 +270,7 @@
     },
     {
       "title": "Keep seafood cold during preparation and storage",
-      "body": "FDA says store seafood in a clean refrigerator at 40°F or below. University of Alaska Fairbanks recommends holding fish below 38°F during smoking preparation and keeping its smoked-fish products refrigerated below 38°F or frozen. Use a refrigerator thermometer; do not assume the dial setting equals the actual temperature. Thaw frozen seafood in the refrigerator, or in a sealed bag in cold water when it will be cooked immediately. Do not thaw fish on the counter.",
+      "body": "FDA says store seafood in a clean refrigerator at 40°F or below. University of Alaska Fairbanks recommends holding fish below 38°F during smoking preparation and keeping its smoked-fish products refrigerated below 38°F or frozen. Use a refrigerator thermometer; do not assume the dial setting equals the actual temperature. Thaw frozen seafood in the refrigerator. Remove vacuum-packed fish from its original reduced-oxygen packaging before refrigerator thawing. Do not thaw fish on the counter.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -280,6 +280,10 @@
         {
           "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
           "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        },
+        {
+          "url": "https://www.fda.gov/media/164194/download",
+          "label": "FDA Food Code 2022 — section 3-501.13(E), reduced-oxygen packaged fish"
         }
       ]
     },
@@ -326,7 +330,7 @@
     },
     {
       "title": "Cold-smoking cooked potatoes, eggs and cream",
-      "body": "These are perishable even when fully cooked or pasteurized. Keep at 40°F or below; count all unrefrigerated preparation, smoking and serving time together. Refrigerate promptly and discard after two hours out of refrigeration (one hour above 90°F). Cold smoke is not a kill step. No food-specific tube method has been reviewed for these foods yet.",
+      "body": "These foods are perishable even when cooked or pasteurized. Keep at 40°F or below; count cumulative unrefrigerated handling time and discard at two hours (one hour above 90°F). Cold smoke is not a kill step. See the deviled egg recipe for a short culinary method. The experimental cream recipe requires continuous cold holding and immediate cooked use; discard if temperature control fails. For potatoes, use smoked butter in a normal cooked recipe.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -374,7 +378,7 @@
     },
     {
       "title": "Homemade ice cream safety",
-      "body": "Use pasteurized milk and cream. Choose an egg-free base or a cooked egg base reaching 160°F, then chill thoroughly before churning. Pasteurized eggs are an alternative to raw shell eggs; FDA favors a cooked base for optimal safety, particularly for vulnerable people. Freezing is not a pathogen kill step. Start with smoked dry mix-ins from the recipe library rather than experimenting with cold-smoked cream until a suitable method is established.",
+      "body": "Use pasteurized milk and cream. Choose an egg-free base or a cooked egg base reaching 160°F, then chill thoroughly before churning. Pasteurized eggs are an alternative to ordinary raw shell eggs; FDA favors a cooked base for optimal safety, particularly for vulnerable people. Freezing is not a pathogen kill step. Smoked dry mix-ins are the simpler option. The experimental smoked cream recipe requires continuous cold holding and immediate use in a cooked custard; it is not a validated process.",
       "reviewStatus": "reviewed",
       "sources": [
         {
