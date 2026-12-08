@@ -3,17 +3,18 @@
   "reviewStatus": "reviewed",
   "recipes": [
     {
-      "id": "cherry-black-pepper-smoked-cream-cheese",
-      "title": "Cherry & Black Pepper Smoked Cream Cheese",
+      "id": "smoked-cream-cheese-master-method",
+      "title": "Hot-Smoked Cream Cheese: Master Method & Serving Ideas",
+      "method": "hot",
       "category": "Appetizers",
       "wood": "Cherry",
-      "description": "A warm, soft smoked-cream-cheese appetizer topped with cherry preserves. This is a hot-smoked recipe, not cold smoking.",
-      "equipment": "Pellet grill capable of maintaining the recipe temperature; small foil-lined baking sheet or cast-iron pan; clean serving plate; refrigerator.",
-      "ingredients": "1 (8-ounce) block cream cheese\n1 teaspoon olive oil\n1/2 teaspoon freshly ground black pepper\n1/4 cup cherry preserves\nCrackers or crostini, for serving",
-      "steps": "1. Preheat the pellet grill, lid closed, to 200°F; allow about 15 minutes.\n2. Place the cream cheese on a foil-lined baking sheet or in a cast-iron pan. Score shallow crosshatch cuts about 1/2 inch deep into the top.\n3. Brush with olive oil and sprinkle with black pepper.\n4. Place the pan on the grill grates, close the lid and smoke for 2 hours using cherry pellets.\n5. Top with cherry preserves. If the preserves are cold, warm them briefly on the cheese on the grill, or serve them on the side.\n6. Serve warm with crackers. Keep the cheese refrigerated before preparation; do not leave the finished perishable appetizer at room temperature for more than 2 hours (1 hour above 90°F). Refrigerate leftovers promptly.",
-      "parameters": "Grill set point: 200°F.\nRecipe cook time: 2 hours.\nThis is the Traeger Kitchen recipe as published; it is not a validated process for preservation or shelf-stable storage. Follow the pellet grill manufacturer's operating instructions.",
-      "storage": "Cream cheese is perishable. Keep refrigerated at 40°F or below before preparation. After serving, refrigerate promptly; discard food left out more than 2 hours, or more than 1 hour when ambient temperature is above 90°F. The smoke step does not preserve the cheese. Source: FDA seafood/perishable-food serving guidance for the time-temperature rule; use standard perishable-food handling.",
-      "notes": "Source recipe specifies 1 block (8 oz), olive oil, black pepper, cherry preserves, crackers/crostini, 200°F and 2 hours. Experiment later with other toppings only after keeping the same safe handling practices.",
+      "description": "One hot-smoked cream-cheese base method with several flavor directions. Apply dry seasonings before smoking so their flavors mingle with the smoke; add wet toppings after smoking or serve them alongside.",
+      "equipment": "Pellet grill capable of maintaining 200°F; small foil-lined baking sheet or cast-iron pan; clean serving plate and utensils; refrigerator.",
+      "ingredients": "1 (8-ounce) block commercially prepared cream cheese, kept refrigerated\n1 teaspoon olive oil\nChoose one dry seasoning direction for the base:\n• 1–2 teaspoons everything bagel seasoning\n• 1/2 teaspoon freshly ground black pepper\n• 1–2 teaspoons dry BBQ rub\n• 1/2 teaspoon garlic powder plus 1 teaspoon dried dill\nOptional finishing toppings: pepper jelly, cherry preserves, hot honey, jalapeños, shredded cheddar, fresh dill or chives\nCrackers, crostini, bagels, bagel chips, pita chips or vegetables for serving",
+      "steps": "1. Keep cream cheese refrigerated until preparation. Preheat the pellet grill, lid closed, to 200°F; allow about 15 minutes.\n2. Place the cream cheese on a foil-lined baking sheet or in a cast-iron pan. Score shallow crosshatch cuts about 1/2 inch deep into the top.\n3. Brush lightly with olive oil. Press the chosen dry seasoning into the scored surface so it adheres. Everything bagel seasoning, black pepper, dry BBQ rub, or garlic-and-dill are all options. Use one seasoning direction per block so flavors stay distinct.\n4. Place the pan on the grill grates, close the lid and smoke for 2 hours using cherry pellets, following the grill manufacturer's operating instructions. This is a published culinary method, not a validated preservation process.\n5. Serve warm with a topping and dippers, or refrigerate promptly if preparing a chilled spread. Wet toppings such as pepper jelly, cherry preserves or hot honey are best added after smoking or served alongside. For extra crunch, reserve a pinch of the dry seasoning and sprinkle it on just before serving.\n6. Keep finished cream cheese refrigerated except while serving. Do not leave it at room temperature for more than 2 hours, or more than 1 hour when the outdoor temperature is above 90°F.",
+      "parameters": "Documented Traeger Kitchen method: preheat the grill to 200°F with the lid closed for about 15 minutes; smoke the scored 8-ounce block for 2 hours. Traeger's separate how-to guide describes a 225°F option for 1–2 hours; this recipe uses the specific 200°F/2-hour method from its cited recipe for consistency. Seasoning choices are flavor variations, not independently tested safety processes. Follow the grill manufacturer's instructions.",
+      "storage": "Cream cheese is perishable. Keep refrigerated at 40°F or below before and after smoking. Refrigerate leftovers promptly in a clean covered container; USDA advises refrigerating leftovers within 2 hours (1 hour if exposed to temperatures above 90°F) and using refrigerated leftovers within 3–4 days. Smoking does not make cream cheese shelf-stable. Do not leave the serving dish out beyond those time limits.",
+      "notes": "ONE BASE RECIPE — choose a seasoning and serving finish; do not create a separate smoking recipe for each topping.\n\nSEASON BEFORE SMOKING:\n• Everything bagel: press everything bagel seasoning into the oiled, scored surface before smoking. Serve with toasted bagels or bagel chips; add a little reserved seasoning after smoking if desired for extra crunch.\n• Black pepper: use freshly ground black pepper before smoking; finish with cherry preserves or serve preserves on the side.\n• Savory herb: use garlic powder and dried dill before smoking; finish with fresh chives or dill after smoking.\n• BBQ: use a dry BBQ rub before smoking; serve with crackers or pretzels.\n\nSERVING FINISHES:\n• Sweet heat: pepper jelly spooned over the warm cheese or served alongside, with crackers.\n• Alaskan bagel: spread everything-seasoned smoked cream cheese on a bagel and add flakes of fully hot-smoked, chilled sockeye salmon prepared using the separate reviewed salmon recipe. Keep the salmon and finished bagel refrigerated until serving; do not substitute homemade cold-smoked/raw salmon.\n• Honey heat: drizzle hot honey after smoking and serve with pretzels.\n• Jalapeño popper: add jalapeños and shredded cheddar after smoking, then serve with tortilla chips.\n• Cherry pepper: finish with cherry preserves and cracked pepper; serve with crostini.\n\nFlavor combinations beyond the cited black-pepper/cherry-preserves version are suggested variations, not separately source-tested recipes.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "sources": [
@@ -22,8 +23,20 @@
           "label": "Traeger Kitchen — Cherry and Black Pepper Smoked Cream Cheese"
         },
         {
+          "url": "https://www.traeger.com/learn/how-to-smoke-cream-cheese",
+          "label": "Traeger — How to Smoke Cream Cheese"
+        },
+        {
+          "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety",
+          "label": "USDA FSIS — Leftovers and Food Safety"
+        },
+        {
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
-          "label": "FDA — Perishable food serving time limits"
+          "label": "FDA — Seafood handling and serving"
+        },
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
         }
       ]
     },

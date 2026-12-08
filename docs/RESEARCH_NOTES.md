@@ -12,8 +12,8 @@ Research pass: December 8, 2026. This document records why initial recipes and g
 - Storage durations are intentionally conservative and not made into a broad guarantee in the app. Freeze portions not used promptly; vacuum sealing is packaging, not preservation.
 - Home pressure canning smoked fish is a separate validated procedure. Do not adapt the hot-smoked recipe into canning instructions.
 
-## Cream cheese recipe
-Traeger Kitchen's Cherry and Black Pepper Smoked Cream Cheese recipe specifies 8 oz cream cheese, olive oil, black pepper, cherry preserves, cherry pellets, 200°F and 2 hours. This is a hot-smoked appetizer and is labelled as such. FDA perishable food serving rules are applied to leftovers/serving.
+## Cream cheese master method and serving ideas
+The single cream-cheese entry is a hot-smoked master method, not separate recipes for each topping. Traeger Kitchen's Cherry and Black Pepper Smoked Cream Cheese recipe specifies an 8 oz block, olive oil, black pepper, cherry preserves, cherry pellets, 200°F and 2 hours. Traeger's how-to article supplies an additional general method variation. Everything bagel seasoning, BBQ rub and garlic/dill are proposed dry-seasoning variations to apply before smoking; pepper jelly, preserves, hot honey and other wet toppings are serving finishes after smoking. The Alaskan bagel serving idea uses only fully hot-smoked, properly chilled sockeye made with the separate reviewed salmon method; it is not an instruction for cold-smoked raw fish. Keep these as options in the notes field so there is one master recipe.
 
 ## Salmon method
 UAF FNH-00325 supplies preparation, brine, drying/equilibration, hot-smoking endpoint and storage guidance. The published recommended brine is 1.5 lb appropriate salt per gallon, chilled to <=38°F, 3:1 brine-to-fish ratio by weight, 20 minutes–3 hours depending taste; freshen after a brine >=1 hour; never reuse brine. Equilibrate refrigerated; follow UAF thickness and temperature cautions. Hot-smoke to internal 160°F for >=30 minutes. Do not infer doneness from time alone.
