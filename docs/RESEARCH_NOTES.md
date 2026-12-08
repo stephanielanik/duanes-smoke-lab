@@ -105,3 +105,7 @@ https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-
 
 ## Dessert and potato pantry variations
 Original bourbon pecan sauce and smoked butter potato substitution are serving ideas, not tested recipes. Family ice cream remains pending clarification. FDA recommends pasteurized dairy and a cooked egg base for optimal safety, especially for older adults; heat egg base to 160°F and chill before churning. UNL Extension provides a cooked custard reference: https://food.unl.edu/article/how-make-homemade-ice-cream-without-raw-eggs/ . FDA: https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection .
+
+
+## Grandpa Neil's family ice cream
+Family card and owner-confirmed ingredient interpretation and raw egg tradition are the source of the family formula. Modern custard adaptation uses FDA/UNL guidance; proportions have not been physically tested. Historical raw-egg method is not recommended. No smoking method assigned because the base is not smoked. Original card image integration pending.

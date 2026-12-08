@@ -621,6 +621,32 @@
           "label": "FDA — Egg safety"
         }
       ]
+    },
+    {
+      "id": "grandpa-neils-ice-cream",
+      "title": "Grandpa Neil's Homemade Ice Cream",
+      "category": "Desserts",
+      "wood": "",
+      "description": "A family recipe for the traditional four-quart electric bucket churn. Mom remembers: “Originally when I milked cows in the morning- I would separate the milk to get the cream.”",
+      "equipment": "Four-quart ice cream freezer, saucepan, whisk, food thermometer, ice bath, refrigerator. Follow churn instructions for ice, rock salt and maximum fill.",
+      "ingredients": "6 eggs\n3 cups sugar\nPinch of salt\n1 quart pasteurized heavy whipping cream\n1 tablespoon vanilla extract\n1 tablespoon lemon extract\nPasteurized whole milk, as needed to reach the safe fill level",
+      "steps": "Recommended modern custard adaptation:\n1. Whisk eggs, sugar and salt. Gently warm the cream with enough whole milk to make a stirrable mixture.\n2. Gradually whisk warm dairy into eggs, then return to the saucepan. Stir continuously over gentle heat until the mixture reaches 160°F, measured with a food thermometer. Do not boil.\n3. Cool rapidly in an ice bath, stirring with clean utensils. Add extracts and refrigerate until thoroughly chilled at 40°F or below.\n4. Transfer to the clean churn canister. Add chilled whole milk as needed, staying below the manufacturer's maximum fill line. The family card specifies 2–3 inches below the top.\n5. Churn according to the machine instructions; keep ice and rock salt outside the food canister. Serve or freeze promptly.",
+      "criticalSafety": "Use pasteurized dairy. Cook the egg base to 160°F and chill promptly. Do not use ordinary raw shell eggs in uncooked ice cream; freezing does not kill Salmonella. For a no-cook alternative use commercially pasteurized eggs suitable for uncooked recipes. A cooked base is preferred, especially for older adults.",
+      "storage": "Keep the base refrigerated at 40°F or below until churning. Freeze finished ice cream promptly at 0°F or below in a clean covered container.",
+      "servingIdeas": "Grandpa Neil's Original: no smoked ingredients.\nMaple butter pecan: fold in chopped ready-to-eat maple-smoked pecans.\nChocolate crunch: add smoked chocolate chips.\nCampfire Sundae: top with warm bourbon brown sugar pecan sauce from the smoked butter recipe. Alcohol remains; omit bourbon for an alcohol-free sauce.\nStart with one smoked ingredient. Smoked cream remains a research candidate, not an approved preparation.",
+      "notes": "Family history: the original card calls for beating the ingredients together, adding milk to within 2–3 inches of the top of a four-quart container. Mom confirms the family used raw eggs, one tablespoon each of vanilla and lemon extract, heavy whipping cream and whole milk. This historical method is preserved for reference, not recommended with ordinary raw eggs. The custard instructions are a modern adaptation of the family proportions, not a physically tested batch. No smoking step is required.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection",
+          "label": "FDA — Homemade ice cream safety"
+        },
+        {
+          "url": "https://food.unl.edu/article/how-make-homemade-ice-cream-without-raw-eggs/",
+          "label": "University of Nebraska–Lincoln Extension — Ice cream without raw eggs"
+        }
+      ]
     }
   ]
 }
