@@ -402,6 +402,47 @@
           "label": "A-MAZE-N smoker manual — cold smoking overview"
         }
       ]
+    },
+    {
+      "id": "cold-smoked-chocolate",
+      "title": "Cold-Smoked Chocolate Chips & Bars",
+      "method": "cold",
+      "category": "Sweets",
+      "wood": "Cherry",
+      "description": "Add a subtle smoke flavor to ready-to-eat chocolate for baking and desserts.",
+      "equipment": "Compatible outdoor grill, smoke tube, two nesting food-safe pans, ice, chamber thermometer.",
+      "ingredients": "12 ounces commercially packaged semisweet chocolate chips or plain chocolate bars\nIce for cooling (about 6 cups for chips)\nFood-grade cherry or apple pellets",
+      "steps": "1. Use clean equipment outdoors. Follow the grill and tube manuals; use the grill with its heat off only if permitted, and maintain ventilation.\n2. Nest a dry shallow pan above a pan of ice. Spread chocolate in the dry pan, keeping it away from the tube, ash and meltwater.\n3. Smoke chips for up to 30 minutes as a flavor trial, stirring occasionally and monitoring chamber temperature. Stop early if chocolate softens or condensation forms. For bars, begin with a short trial rather than assuming the same timing.\n4. Transfer dry chocolate to a clean airtight container once cool. Taste and adjust future batches.",
+      "criticalSafety": "Use ready-to-eat chocolate. Cold smoke does not sanitize food. Avoid ash, meltwater and cross-contamination; do not claim a longer shelf life.",
+      "storage": "Keep cool and dry in a clean sealed container according to the original chocolate package. No extended shelf life is established.",
+      "servingIdeas": "Chocolate chip cookies, brownies, s'mores, or melted chocolate bark with smoked nuts and a pinch of smoked sea salt.",
+      "pelletRecommendations": [
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1
+        }
+      ],
+      "notes": "The 30-minute chip method is a published culinary reference, not a validated safety process. Ice is for preventing melting, not a pathogen control. Bar variation is a flavor experiment.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.madbackyard.com/smoked-chocolate-chips/",
+          "label": "Mad Backyard — Smoked Chocolate Chips"
+        },
+        {
+          "url": "https://amazingribs.com/tested-recipes/dessert-recipes/smoked-chocolate-chips-recipe/",
+          "label": "AmazingRibs — Smoked Chocolate Chips"
+        },
+        {
+          "url": "https://backyardsmoking.com/smoked-chocolate/",
+          "label": "Backyard Smoking — Chocolate bar experiment"
+        }
+      ]
     }
   ]
 }

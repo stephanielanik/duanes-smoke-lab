@@ -110,6 +110,16 @@
       "food": "Paprika",
       "wood": "Apple",
       "note": "Flavor suggestion only."
+    },
+    {
+      "food": "Chocolate",
+      "wood": "Cherry",
+      "note": "Mild fruitwood flavor suggestion."
+    },
+    {
+      "food": "Chocolate",
+      "wood": "Apple",
+      "note": "Mild fruitwood flavor suggestion."
     }
   ],
   "safety": [

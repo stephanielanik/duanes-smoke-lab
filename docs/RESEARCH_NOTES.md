@@ -59,3 +59,7 @@ Pit Boss general guide supports powered-off grill tube smoking of nuts, ice and 
 A-MAZE-N manual mirror documents shallow pans, unheated chamber, ventilation, mixing about every 30 minutes, two-hour starting flavor reference for spices and airtight storage. Manufacturer manual PDF lists peppercorns as suitable but gives no peppercorn-specific duration in the overview. Not a validated kill step or equipment equivalence. https://www.notice-facile.com/en/manual/2044431/a-maze-n%2Bazplt140240122
 https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf
 Brown sugar, chocolate and maple syrup research remains pending; commercial processes and hobby experiments do not establish home storage safety.
+
+
+## Chocolate
+Mad Backyard documents a pellet tube, ice-assisted cooling and 30-minute chip flavor method. AmazingRibs independently describes ice-assisted cold smoking of chocolate chips. Backyard Smoking documents a bar experiment. These are culinary references, not validated safety processes; use ready-to-eat chocolate, avoid contamination and follow original storage guidance. No extended shelf life. Pretzel patent uses commercial equipment and is not a home recipe; defer pretzels and brown sugar pending suitable sources.
