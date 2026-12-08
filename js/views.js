@@ -94,29 +94,24 @@ export function pelletList(recipe, style = 'screen') {
   const pellets = pelletOptions(recipe);
   if (!pellets.length) return null;
   return el('section', {}, heading('Pellet recommendations', 3),
-    p('Smoke intensity describes flavor.'), el('ul', { class: 'print-pellets' }, pellets.map(({ wood, intensity, preferred }) => {
-      const star = !preferred ? null : style === 'text' ? ' · Recommended' :
-        el('span', { class: 'pellet-star', role: 'img', 'aria-label': 'Preferred pellet' }, ' ★');
-      if (style === 'screen') {
-        const rating = intensity ? el('span', { class: 'pellet-flames', role: 'img',
-          'aria-label': `Smoke intensity ${intensity} out of 5` }, Array.from({ length: 5 }, (_, index) => {
-          const flame = icon('flame');
-          if (index < intensity) flame.classList.add('filled');
-          return flame;
-        })) : null;
-        return el('li', { class: 'pellet-option' }, el('span', { class: 'pellet-wood' }, star, wood), rating);
-      }
-      const flames = !intensity || style === 'text' ? null :
-        el('span', { class: 'print-flames', 'aria-hidden': 'true' },
-          Array.from({ length: 5 }, (_, index) => el('span', { class: index < intensity ? 'filled' : '' })));
-      return el('li', {}, wood, star, intensity ? ' · ' + intensity + '/5' : null, flames);
+    p('Smoke intensity describes flavor.'), el('ul', { class: 'pellet-list' }, pellets.map(({ wood, intensity, preferred }) => {
+      if (style === 'text') return el('li', {}, wood, preferred ? ' · Recommended' : null,
+        intensity ? ` · Smoke intensity ${intensity} out of 5` : null);
+      const star = preferred ? el('span', { class: 'pellet-star', role: 'img', 'aria-label': 'Preferred pellet' }, '★') : null;
+      const rating = intensity ? el('span', { class: 'pellet-flames', role: 'img',
+        'aria-label': `Smoke intensity ${intensity} out of 5` }, Array.from({ length: 5 }, (_, index) => {
+        const flame = icon('flame');
+        if (index < intensity) flame.classList.add('filled');
+        return flame;
+      })) : null;
+      return el('li', { class: 'pellet-option' }, el('span', { class: 'pellet-wood' }, star, wood), rating);
     })));
 }
 
 export function recordForm(record, fields, save, cancel) {
   const isRecipe = fields === recipeFields;
   const { pelletRecommendations, ...extraFields } = extraRecipeFields;
-  const formFields = isRecipe ? { ...fields, notes: 'Recipe notes (always printed)', ...extraFields } : fields;
+  const formFields = isRecipe ? { ...fields, ...extraFields } : fields;
   const pellets = isRecipe ? pelletEditor(pelletOptions(record)) : null;
   const longFields = ['description', 'equipment', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next', 'criticalSafety', 'supplementalSafety',
     'supplementalStorage', 'servingIdeas', 'flavorVariations', 'personalNotes'];
@@ -267,7 +262,7 @@ function stepContent(text) {
   return el('p', { class: 'detail' }, labeledText(text));
 }
 
-function instructions(value) {
+export function instructions(value) {
   const lines = (value || '').trim().split('\n');
   if (!lines.some(line => line.trim())) return [p('No instructions recorded.')];
   const number = /^\s*(\d+)[.)]\s+(.*)$/;
@@ -305,7 +300,8 @@ export function recipeDetails(recipe, favorite, print) {
   const cell = (label, value) => value ? el('div', {}, el('dt', {}, label), el('dd', {}, value)) : null;
   const text = value => value ? el('p', { class: 'detail' }, value) : null;
   const summary = [
-    cell('Servings', recipe.servings), cell('Prep', recipe.prepTime), cell('Smoking time', recipe.smokeTime)
+    cell('Servings', recipe.servings), cell('Prep', recipe.prepTime), cell('Smoking time', recipe.smokeTime),
+    cell('Smoking temperature', recipe.smokeTemperature)
   ].filter(Boolean);
   const safety = [recipe.criticalSafety, recipe.parameters, recipe.storage, recipe.supplementalSafety,
     recipe.supplementalStorage].flatMap(value => prose(value));

@@ -105,32 +105,31 @@ automatically. Personal photo storage and backup formats are unchanged.
 
 ## Recipe printing
 
-Individual recipes and collections share the same print setup. Paper size is
-independent of style. Choose **US Letter** or **4 × 6 recipe card** and **Full
-Color**, **Ink Saver**, or **Text Only**. The app remembers the settings last
-used for printing. **Reset defaults** restores Letter, Ink Saver, and all
-available sections except photographs and handwritten space. The preview
-shows content and styling. The system print preview shows pagination and
-available printer sizes. Long cards switch to a single-column layout to keep
-ingredients before the instructions at readable size.
+Individual recipes and collections share the same print setup. Choose **US
+Letter** or **4 × 6 recipe card** and **Full Color**, **Ink Saver**, or **Text
+Only**. Letter uses a two-column layout in Full Color and Ink Saver. Cards
+use one column. The app saves the settings used for printing. **Select All**
+enables sections available for the current selection and style, and **Recipe
+Only** clears every optional section. **Reset Defaults** restores Letter and
+Ink Saver, with safety and storage enabled, and photos, notes, writing space,
+and sources unchecked. Check page breaks in the system print preview.
 
-Optional print fields are listed below. All text fields accept plain strings.
+Only title, ingredients, and instructions are required recipe content in
+print. Put essential handling, temperatures, and timing within `steps` so
+they are present in every printout. Existing safety text is preserved in the
+digital recipe and appears in print when **Safety & storage guidance** is
+enabled. Optional section controls appear only when relevant to the recipes
+and style selected. Blank writing space is always available.
 
 | Field | Printing behavior |
 | --- | --- |
-| `servings`, `prepTime`, `smokeTime` | Summary row. The time switch hides prep and smoking summaries only. |
-| `equipment` | Optional equipment list. Put any essential measuring or handling requirements in instructions or `criticalSafety` too. |
-| `pelletRecommendations` | Optional array of objects with a nonblank `wood` string and optional integer `intensity` from 1 through 5 and optional boolean `preferred`. Multiple entries can be preferred. Missing or false values display without a star. The app uses legacy `wood` as a fallback. Ratings describe subjective smoke flavor only. |
-| `criticalSafety` | Always printed. Put essential handling, holding times, and critical temperatures here or in `steps`. |
-| `supplementalSafety`, `supplementalStorage` | Optional context. Keep all essential limits out of these fields. |
-| `servingIdeas`, `servingImages` | Optional text and illustrative images. Photos require Full Color with photographs enabled. |
-| `personalNotes` | Optional nonessential annotations. |
-
-Title, ingredients, steps, essential safety, and legacy `parameters`,
-`storage`, and `notes` always print. Existing content can mix critical
-information into those legacy fields. Leave it intact until an editor can
-separate reviewed essential guidance from optional material. Source URLs and
-blank ruled writing space have their own switches.
+| `servings`, `prepTime`, `smokeTime`, `smokeTemperature` | Compact summary. Use author-supplied display strings. The app leaves absent facts blank. |
+| `equipment` | Optional equipment list. Essential equipment use belongs in `steps`. |
+| `pelletRecommendations` | Optional array with `wood`, optional `intensity` from 1–5, and optional boolean `preferred`. Legacy `wood` is a fallback. These are flavor ratings. |
+| `criticalSafety`, `parameters`, `storage`, `supplementalSafety`, `supplementalStorage` | Optional safety and storage guidance. |
+| `servingIdeas`, `flavorVariations`, `servingImages` | Optional ideas, variations, and illustrative serving photos. Photos require Full Color with photographs enabled. |
+| `notes`, `personalNotes` | Optional recipe and personal notes. |
+| `sources` | Optional reference links. Review dates stay in the digital recipe. |
 
 Illustrative non-food schema fragment:
 
@@ -139,7 +138,7 @@ Illustrative non-food schema fragment:
   "servings": "4 sample layouts",
   "prepTime": "5 minutes of layout setup",
   "pelletRecommendations": [{ "wood": "Sample A", "intensity": 2, "preferred": true }, { "wood": "Sample B", "preferred": true }],
-  "criticalSafety": "Non-food fixture marker for the always-printed section.",
+  "criticalSafety": "Non-food fixture marker for the optional safety section.",
   "supplementalSafety": "Optional fixture marker.",
   "supplementalStorage": "Optional fixture storage marker.",
   "servingIdeas": "Try a two-by-two arrangement.",

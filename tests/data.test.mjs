@@ -131,3 +131,13 @@ test('multiple preferred woods and legacy unrated pellets survive backup restore
   recipe.pelletRecommendations[0].preferred = 'true';
   assert.throws(() => validateData(data), /Invalid pellet recommendations/);
 });
+
+test('new print defaults leave notes and references off without changing saved choices', () => {
+  const data = emptyData();
+  assert.equal(data.settings.print.supplemental, true);
+  assert.equal(data.settings.print.notes, false);
+  assert.equal(data.settings.print.handwriting, false);
+  assert.equal(data.settings.print.sources, false);
+  Object.assign(data.settings.print, { supplemental: false, notes: true, sources: true });
+  assert.deepEqual(decodeBackup(encodeBackup(data)).settings.print, data.settings.print);
+});

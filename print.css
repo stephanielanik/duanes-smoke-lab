@@ -1,0 +1,117 @@
+.print-setup {
+  width: min(calc(100% - 1rem), 74rem);
+  max-height: 92dvh;
+  padding: 0;
+  border-radius: 1rem;
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  background: var(--parchment);
+}
+.print-setup::backdrop { background: rgb(47 29 19 / .66); }
+.print-setup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--panel);
+}
+.print-setup-head h2, .print-preview-panel > h2 { font-family: var(--brand-font); margin: 0; }
+.print-workspace { display: grid; gap: 1rem; padding: .9rem; }
+.print-controls, .print-preview-panel { min-width: 0; }
+.print-controls fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.print-controls legend { padding: 0; margin-bottom: .35rem; font-weight: 750; }
+.print-choice-grid { display: grid; gap: .35rem; }
+.print-choice-grid label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .3rem .55rem;
+  border: 1px solid var(--hairline);
+  border-radius: .6rem;
+  background: var(--panel);
+  cursor: pointer;
+}
+.print-choice-grid label:has(input:checked) { background: var(--active); border-color: var(--accent); }
+.print-choice-grid label small { display: block; color: var(--muted); font-weight: 500; line-height: 1.28; }
+.print-setup input[type="radio"], .print-setup input[type="checkbox"] {
+  width: 1.12rem;
+  height: 1.12rem;
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.print-choice-grid input { order: -1; min-height: 0; padding: 0; }
+.print-sections .check { padding: .2rem 0; }
+.print-setup .check input { align-self: center; }
+.print-shortcuts { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
+.print-shortcuts button { background: transparent; border: 0; padding-inline: .12rem; color: var(--accent); font-size: .86rem; text-decoration: underline; }
+.print-controls .actions, .print-controls > p { margin: 0; }
+.print-preview-panel > p { margin: .25rem 0 .5rem; color: var(--muted); font-size: .85rem; }
+.print-preview-scroll { overflow-x: auto; border: 1px solid var(--hairline); border-radius: .5rem; padding: .5rem; }
+.print-preview-scroll .print-content { width: 7.6in; margin-inline: auto; box-shadow: var(--shadow); }
+.print-preview-scroll .print-card { width: 3.5in; }
+@media (min-width: 950px) {
+  .print-workspace { grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.4fr); align-items: start; }
+}
+
+.print-content { --rule: #c9b9a9; color: #292622; font: 10.5pt/1.33 system-ui, sans-serif; overflow-wrap: anywhere; }
+.print-content.print-card { font-size: 10.25pt; }
+.print-color { color: #402719; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.print-recipe { background: #fff; padding: .09in .12in; }
+.print-color .print-recipe { background: #fffaf2; }
+.print-setup .print-recipe + .print-recipe { border-top: 2px solid var(--rule); }
+.print-header { margin-bottom: .12in; }
+.print-content h2, .print-content h3, .print-brand, .print-summary { break-after: avoid; }
+.print-content h2 { font: 700 27pt/1.05 var(--brand-font); margin: .055in 0 .055in; letter-spacing: -.02em; }
+.print-content.print-card h2 { font-size: 19pt; }
+.print-content h3 { font: 700 13pt/1.15 var(--brand-font); margin: .09in 0 .045in; }
+.print-content.print-card h3 { font-size: 11.5pt; }
+.print-text h2 { font: 750 22pt/1.14 system-ui, sans-serif; }
+.print-text h3 { font: 750 11pt/1.24 system-ui, sans-serif; }
+.print-content p { max-width: none; margin: 0 0 .045in; orphans: 2; widows: 2; }
+.print-content ul { padding-inline-start: .16in; margin: 0 0 .055in; }
+.print-content a, .print-content figcaption { color: inherit; }
+.print-brand { display: flex; align-items: center; gap: .07in; font: 700 9pt var(--brand-font); }
+.print-brand img { width: .3in; height: .3in; }
+.print-ink .print-brand img { filter: grayscale(1); }
+.print-top { break-inside: avoid; margin-bottom: .075in; }
+.print-top .recipe-figure, .print-content .recipe-figure { margin: 0 0 .05in; break-inside: avoid; }
+.print-hero { display: block; width: 100%; height: 1.4in; object-fit: cover; }
+.print-card .print-hero { height: .9in; }
+.print-fallback { background: linear-gradient(90deg, #f3e5d2, #faf2e4 30%, #faf2e4 70%, #f3e5d2); }
+.print-fallback .print-hero { width: auto; max-width: 100%; height: 1.02in; margin-inline: auto; object-fit: contain; }
+.print-card .print-fallback .print-hero { height: .88in; }
+.print-photo { display: block; max-height: 1.5in; max-width: 100%; object-fit: contain; break-inside: avoid; margin-bottom: .06in; }
+.print-content figcaption { margin-top: .02in; font-size: 8pt; }
+.print-summary { display: flex; flex-wrap: wrap; gap: .06in .29in; border-block: 1px solid var(--rule); padding: .045in 0; margin: .07in 0; }
+.print-summary dt { font-size: 8pt; font-weight: 750; }
+.print-summary dd { margin: 0; }
+.print-text .print-summary { border: 0; }
+.print-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.08fr); gap: .16in; align-items: start; }
+.print-columns .print-sidebar { padding: .035in .08in .04in; }
+.print-color .print-columns .print-sidebar { background: #f5e4d5; border-radius: .07in; }
+.print-ink .print-columns .print-sidebar { border-inline-end: 1px solid var(--rule); }
+.print-instructions .recipe-steps { padding-inline-start: .19in; margin: 0; }
+.print-instructions .recipe-steps li { padding: 0 0 .055in .035in; border: 0; }
+.print-instructions .recipe-steps li::marker { font: inherit; font-weight: 700; color: inherit; }
+.print-content .pellet-list { padding: 0; }
+.print-content .pellet-option { list-style: none; padding: .015in 0; }
+.print-content .pellet-wood .pellet-star { font-size: .95em; }
+.print-content .pellet-flames { color: #984919; }
+.print-content .pellet-flames svg { width: .13in; height: .15in; }
+.print-ink .pellet-star, .print-ink .pellet-flames { color: #292622; -webkit-text-stroke: 0; }
+.print-supplements { margin-top: .08in; }
+.print-below-columns { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr); gap: .16in; align-items: start; }
+.print-supplements:not(:empty) { border-top: 1px solid var(--rule); padding-top: .02in; }
+.print-text .print-supplements { border: 0; }
+.print-safety, .print-handwriting { break-inside: avoid; }
+.print-handwriting div { border-bottom: 1px solid #aaa; height: .2in; }
+@media print {
+  body { margin: 0; background: white; }
+  body > :not(#print) { display: none !important; }
+  #print { display: block; }
+  #print .print-recipe + .print-recipe { break-before: page; }
+}

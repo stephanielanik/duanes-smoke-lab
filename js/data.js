@@ -3,7 +3,7 @@ export const themes = ['system', 'light', 'dark'];
 export const smokingMethods = Object.freeze({ cold: 'Cold Smoking', hot: 'Hot Smoking' });
 
 export const extraRecipeFields = {
-  servings: 'Servings', prepTime: 'Prep time', smokeTime: 'Smoking time',
+  servings: 'Servings', prepTime: 'Prep time', smokeTime: 'Smoking time', smokeTemperature: 'Smoking temperature',
   criticalSafety: 'Essential safety limits and handling',
   supplementalSafety: 'Supplemental safety', supplementalStorage: 'Supplemental storage',
   servingIdeas: 'Serving ideas', flavorVariations: 'Flavor variations', personalNotes: 'Personal notes',
@@ -13,14 +13,14 @@ export const extraRecipeFields = {
 export const printStyles = { color: 'Full Color', ink: 'Ink Saver', text: 'Text Only' };
 export const printSizes = { letter: 'US Letter', card: '4 × 6 recipe card' };
 export const printSections = {
-  photos: 'Food photographs', equipment: 'Equipment', pellets: 'Pellet recommendations',
-  times: 'Prep and smoking time summaries', supplemental: 'Supplemental safety and storage',
-  serving: 'Serving ideas', notes: 'Personal notes', handwriting: 'Handwritten notes space',
+  photos: 'Recipe photographs', equipment: 'Equipment', pellets: 'Pellet recommendations',
+  times: 'Prep and smoking summaries', supplemental: 'Safety & storage guidance',
+  serving: 'Serving ideas & variations', notes: 'Personal notes', handwriting: 'Handwritten notes space',
   sources: 'Source references'
 };
 export const defaultPrint = Object.freeze({
   size: 'letter', style: 'ink', photos: false, equipment: true, pellets: true, times: true,
-  supplemental: true, serving: true, notes: true, handwriting: false, sources: true
+  supplemental: true, serving: true, notes: false, handwriting: false, sources: false
 });
 
 export function printPreferences(value) {

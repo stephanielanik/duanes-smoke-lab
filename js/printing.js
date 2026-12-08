@@ -1,60 +1,94 @@
-import { defaultPrint, orderedRecipePhotos, pelletOptions, printPreferences, printSections, printSizes, printStyles, smokingMethods } from './data.js';
-import { actions, button, check, el, field, heading, p, pelletList, photoFigure, recipePrimaryImage, recipeStatus, select, sources } from './views.js';
+import {
+  defaultPrint, orderedRecipePhotos, pelletOptions, printPreferences, printSections, printSizes, printStyles, webUrl
+} from './data.js';
+import {
+  actions, button, check, el, field, heading, instructions, p, pelletList, photoFigure, prose,
+  recipePrimaryImage, sources
+} from './views.js';
 
-function section(title, text, className) {
-  return text ? el('section', { class: className }, heading(title, 3), el('p', { class: 'detail' }, text)) : null;
+const styleDescriptions = {
+  color: 'Warm color, full-color branding, and optional photos.',
+  ink: 'White paper, monochrome branding, and fine rules.',
+  text: 'Plain type with no logos or graphics.'
+};
+
+function section(title, content, className) {
+  return content.length ? el('section', { class: className }, heading(title, 3), content) : null;
 }
 
-function personalPhoto(src, position, className) {
-  return el('img', { src, alt: 'Personal recipe photo ' + position, class: className });
+function cookingSummary(recipe) {
+  return [
+    ['Servings', recipe.servings], ['Prep', recipe.prepTime], ['Smoking time', recipe.smokeTime],
+    ['Smoking temperature', recipe.smokeTemperature]
+  ].filter(([, value]) => value?.trim());
+}
+
+const safetyText = recipe => [
+  recipe.criticalSafety, recipe.parameters, recipe.storage, recipe.supplementalSafety, recipe.supplementalStorage
+];
+const servingText = recipe => [recipe.servingIdeas, recipe.flavorVariations];
+const notesText = recipe => [recipe.notes, recipe.personalNotes];
+
+function relevantSections(recipes, style) {
+  const hasText = values => values.some(value => value?.trim());
+  return {
+    photos: style === 'color', // Every recipe has a branded fallback.
+    equipment: recipes.some(recipe => hasText([recipe.equipment])),
+    pellets: recipes.some(recipe => pelletOptions(recipe).length),
+    times: recipes.some(recipe => cookingSummary(recipe).length),
+    supplemental: recipes.some(recipe => hasText(safetyText(recipe))),
+    serving: recipes.some(recipe => hasText(servingText(recipe)) ||
+      (style === 'color' && recipe.servingImages?.length)),
+    notes: recipes.some(recipe => hasText(notesText(recipe))),
+    handwriting: true,
+    sources: recipes.some(recipe => recipe.sources?.some(item => item && webUrl(item.url)))
+  };
+}
+
+function brand(style) {
+  if (style === 'text') return null;
+  return el('div', { class: 'print-brand' }, el('img', {
+    src: style === 'color' ? './assets/icon-192.png' : './assets/print-logo.png',
+    alt: '', width: 40, height: 40
+  }), 'Duane’s Smoke Lab');
 }
 
 function printRecipe(recipe, options) {
   const { style } = options;
   const photos = style === 'color' && options.photos;
-  const personal = photos ? orderedRecipePhotos(recipe) : [];
   const primary = photos ? recipePrimaryImage(recipe, 'print-hero', true) : null;
-  const seal = primary && !primary.classList.contains('recipe-placeholder') ?
-    el('img', { class: 'print-seal', src: './assets/print-logo.png', alt: 'Duane’s Smoke Lab' }) : null;
-  const servingPhotos = photos && options.serving ? (recipe.servingImages || []).map(image =>
-    photoFigure(image, 'print-photo', true)) : [];
-  const summary = [
-    ['Servings', recipe.servings], ['Prep', options.times && recipe.prepTime],
-    ['Smoking', options.times && recipe.smokeTime]
-  ].filter(([, value]) => value);
-  const brand = style === 'text' ? null : el('div', { class: 'print-brand' },
-    el('img', { class: 'print-seal', src: './assets/print-logo.png', alt: '', width: 60, height: 60 }),
-    'Duane’s Smoke Lab');
+  const fallback = primary?.classList.contains('recipe-placeholder');
+  const photosAfter = photos ? orderedRecipePhotos(recipe).slice(1) : [];
+  const summary = options.times ? cookingSummary(recipe) : [];
+  const ingredients = section('Ingredients', prose(recipe.ingredients || 'No ingredients recorded.'), 'print-ingredients');
   const pellets = options.pellets ? pelletList(recipe, style) : null;
-  const ingredients = section('Ingredients', recipe.ingredients || 'No ingredients recorded.', 'print-ingredients');
-  const coreLength = [recipe.steps, recipe.criticalSafety, recipe.parameters, recipe.storage]
-    .reduce((length, part) => length + (part?.length || 0), 0);
-  const compactCard = options.size !== 'card' || coreLength <= 450;
-  const twoColumns = style !== 'text' && compactCard && (recipe.ingredients?.length || 0) <= 480 &&
-    (recipe.ingredients?.split('\n').length || 0) <= 9 && pelletOptions(recipe).length <= 4;
+  const equipment = options.equipment ? section('Equipment', prose(recipe.equipment)) : null;
+  const serving = options.serving ? [
+    ...servingText(recipe).flatMap(value => prose(value, true)),
+    ...(photos ? (recipe.servingImages || []).map(image => photoFigure(image, 'print-photo', true)) : [])
+  ] : [];
+  const safety = options.supplemental ? safetyText(recipe).flatMap(value => prose(value)) : [];
+  const notes = options.notes ? notesText(recipe).flatMap(value => prose(value)) : [];
+  const twoColumns = options.size === 'letter' && style !== 'text';
   return el('article', { class: 'print-recipe' },
-    primary ? el('div', { class: 'print-top' }, primary, seal) : brand,
-    heading(recipe.title),
-    p([smokingMethods[recipe.method] || 'Smoking method not specified', recipeStatus(recipe)].join(' · ')),
-    summary.length ? el('dl', { class: 'print-summary' }, summary.map(([label, value]) =>
-      el('div', {}, el('dt', {}, label), el('dd', {}, value)))) : null,
-    section('Essential safety limits and handling', recipe.criticalSafety, 'print-critical'),
-    section('Smoking parameters', recipe.parameters, 'print-critical'),
-    section('Storage and handling', recipe.storage, 'print-critical'),
+    el('header', { class: 'print-header' },
+      primary ? el('div', { class: fallback ? 'print-top print-fallback' : 'print-top' }, primary) : null,
+      fallback ? null : brand(style), heading(recipe.title),
+      summary.length ? el('dl', { class: 'print-summary' }, summary.map(([label, value]) =>
+        el('div', {}, el('dt', {}, label), el('dd', {}, value)))) : null),
     el('div', { class: twoColumns ? 'print-method print-columns' : 'print-method' },
-      el('div', { class: 'print-sidebar' }, ingredients, twoColumns ? pellets : null), section('Instructions', recipe.steps || 'No instructions recorded.', 'print-instructions')),
-    options.equipment ? section('Equipment', recipe.equipment) : null,
-    twoColumns ? null : pellets,
-    options.supplemental ? section('Supplemental safety', recipe.supplementalSafety) : null,
-    options.supplemental ? section('Supplemental storage', recipe.supplementalStorage) : null,
-    options.serving ? section('Serving ideas', recipe.servingIdeas) : null,
-    servingPhotos.length ? el('section', {}, heading('Serving idea images', 3), servingPhotos) : null,
-    personal.slice(1).map((src, index) => personalPhoto(src, index + 2, 'print-photo')),
-    section('Recipe notes', recipe.notes),
-    options.notes ? section('Personal notes', recipe.personalNotes) : null,
-    options.handwriting ? el('section', { class: 'print-handwriting' }, heading('Handwritten notes', 3),
-      el('div', { 'aria-hidden': 'true' }), el('div', { 'aria-hidden': 'true' }), el('div', { 'aria-hidden': 'true' })) : null,
-    options.sources ? sources(recipe.sources, true) : null);
+      el('div', { class: 'print-sidebar' }, ingredients, twoColumns ? pellets : null, twoColumns ? equipment : null),
+      section('Instructions', instructions(recipe.steps), 'print-instructions')),
+    twoColumns ? null : pellets, twoColumns ? null : equipment,
+    el('div', { class: 'print-supplements' },
+      serving.length || safety.length ? el('div', {
+        class: twoColumns && serving.length && safety.length ? 'print-below-columns' : null
+      }, section('Serving ideas & variations', serving), section('Safety & storage', safety, 'print-safety')) : null,
+      section('Recipe notes', notes),
+      photosAfter.map((src, index) => el('img', { class: 'print-photo', src, alt: 'Recipe photo ' + (index + 2) })),
+      options.handwriting ? el('section', { class: 'print-handwriting' }, heading('Handwritten notes', 3),
+        ...Array.from({ length: 3 }, () => el('div', { 'aria-hidden': 'true' }))) : null,
+      options.sources ? sources(recipe.sources, true) : null));
 }
 
 function renderPrint(destination, recipes, options) {
@@ -66,7 +100,7 @@ async function openSystemPrint(recipes, options) {
   const printing = document.querySelector('#print');
   renderPrint(printing, recipes, options);
   const page = el('style', {}, options.size === 'card' ?
-    '@page { size: 4in 6in; margin: .26in; }' : '@page { size: Letter; margin: .52in; }');
+    '@page { size: 4in 6in; margin: .25in; }' : '@page { size: Letter; margin: .4in; }');
   document.head.append(page);
   window.addEventListener('afterprint', () => {
     page.remove();
@@ -76,66 +110,90 @@ async function openSystemPrint(recipes, options) {
   window.print();
 }
 
+function choiceGroup(name, legend, choices, descriptions = {}) {
+  const radios = Object.entries(choices).map(([value, label]) => [
+    value, el('input', { type: 'radio', name, value })
+  ]);
+  return {
+    node: el('fieldset', { class: 'print-choices' }, el('legend', {}, legend), el('div', { class: 'print-choice-grid' },
+      radios.map(([value, input]) => field(el('span', {}, el('strong', {}, choices[value]),
+        descriptions[value] ? el('small', {}, descriptions[value]) : null), input)))),
+    sync: value => radios.forEach(([key, input]) => { input.checked = value === key; })
+  };
+}
+
 export function openPrintSetup(recipes, saved, save) {
   if (!recipes.length) return;
   let options = printPreferences(saved);
-  const size = select('print-size', Object.entries(printSizes), options.size);
-  const style = select('print-style', Object.entries(printStyles), options.style);
-  const preview = el('div', { class: 'print-content' });
+  const size = choiceGroup('size', 'Paper size', printSizes);
+  const style = choiceGroup('style', 'Print style', printStyles, styleDescriptions);
+  const preview = el('div');
   const status = el('p', { role: 'status' });
-  const checks = Object.entries(printSections).map(([key, label]) => {
-    const control = check(key === 'photos' ? 'Food photographs (Full Color only)' : label,
-      { name: key, checked: options[key] });
-    return [key, control];
-  });
+  const checks = Object.entries(printSections).map(([key, label]) => [key, check(label, { name: key })]);
+
   function update() {
-    size.value = options.size;
-    style.value = options.style;
+    size.sync(options.size);
+    style.sync(options.style);
+    const relevant = relevantSections(recipes, options.style);
     for (const [key, label] of checks) {
-      label.firstElementChild.disabled = key === 'photos' && options.style !== 'color';
-      label.firstElementChild.checked = options[key] && !label.firstElementChild.disabled;
+      label.hidden = !relevant[key];
+      label.firstElementChild.checked = options[key];
     }
     renderPrint(preview, recipes, options);
   }
 
-  const print = button('Print or save PDF', async () => {
-    print.disabled = true;
-    reset.disabled = true;
-    try {
-      await save(options);
-      await openSystemPrint(recipes, options);
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      print.disabled = false;
-      reset.disabled = false;
+  const all = button('Select All', () => {
+    for (const [key, relevant] of Object.entries(relevantSections(recipes, options.style))) {
+      if (relevant) options[key] = true;
     }
-  }, true);
-  const reset = button('Reset defaults', async () => {
+    update();
+  });
+  const only = button('Recipe Only', () => {
+    for (const key of Object.keys(printSections)) options[key] = false;
+    update();
+  });
+  const reset = button('Reset Defaults', async () => {
     options = { ...defaultPrint };
     update();
+    reset.disabled = print.disabled = true;
     try {
-      await save(options);
+      await save({ ...options });
       status.textContent = 'Print defaults restored.';
     } catch (error) {
       status.textContent = error.message;
+    } finally {
+      reset.disabled = print.disabled = false;
     }
   });
-  const form = el('form', { onsubmit: event => event.preventDefault(), onchange: event => {
+  const print = button('Print or save PDF', async () => {
+    const requested = { ...options };
+    print.disabled = reset.disabled = true;
+    status.textContent = '';
+    try {
+      await save(requested);
+      await openSystemPrint(recipes, requested);
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      print.disabled = reset.disabled = false;
+    }
+  }, true);
+  const form = el('form', { class: 'print-controls', onsubmit: event => event.preventDefault(), onchange: event => {
     const { name, value, checked } = event.target;
-    if (name === size.name) options.size = value;
-    else if (name === style.name) options.style = value;
+    if (name === 'size' || name === 'style') options[name] = value;
     else if (Object.hasOwn(printSections, name)) options[name] = checked;
     update();
   } },
-  el('div', { class: 'fields' }, field('Paper size', size), field('Print style', style)),
+  size.node, style.node,
   el('fieldset', { class: 'print-sections' }, el('legend', {}, 'Include in print'),
-    checks.map(([, label]) => label)),
-  actions(print, reset), status);
+    el('div', { class: 'print-shortcuts' }, all, only, reset), checks.map(([, label]) => label)),
+  actions(print), status);
   const dialog = el('dialog', { class: 'print-setup', 'aria-labelledby': 'print-setup-title' },
-    el('div', { class: 'print-setup-head' }, el('h2', { id: 'print-setup-title' }, 'Recipe printing'),
+    el('div', { class: 'print-setup-head' }, el('h2', { id: 'print-setup-title' }, 'Print recipes'),
       button('Close', () => dialog.close())),
-    form, heading('Preview'), p('Page breaks appear in your browser’s print preview.'), preview);
+    el('div', { class: 'print-workspace' }, form,
+      el('section', { class: 'print-preview-panel' }, heading('Preview'), p('Page breaks appear in the system print preview.'),
+        el('div', { class: 'print-preview-scroll', tabindex: 0, role: 'region', 'aria-label': 'Recipe print preview' }, preview))));
   dialog.addEventListener('close', () => dialog.remove(), { once: true });
   update();
   document.body.append(dialog);
