@@ -91,3 +91,7 @@ https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-ea
 Western BBQ documents a 20–30 minute charcoal/chip method with ice; All Things Barbecue documents tube smoking over ice in a different grill. The short chilled tube trial is a culinary adaptation, not a tested process. Compound butter variations are serving ideas. https://www.westernbbqproducts.com/hickory-smoked-compound-butter
 https://www.atbbq.com/blogs/recipes/beef-tallow-popcorn-with-smoked-butter
 https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety
+
+
+## Smoked pantry serving ideas
+Original flavor substitutions connect existing recipes, including smoked butter in oven-baked party mix. These are not independently tested recipes or preservation methods. Retain original cooking and safe handling instructions.

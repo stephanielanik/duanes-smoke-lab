@@ -503,6 +503,21 @@
           "label": "M Grills — Grid Iron specifications"
         }
       ]
+    },
+    {
+      "title": "Build your smoked pantry",
+      "body": "Make small batches of smoked butter, salt, dry spices, sugar, olive oil, nuts and chocolate using the corresponding recipes. Use them in ordinary recipes instead of smoking the whole dish. Try smoked butter in oven-baked party mix or mashed potatoes; smoked salt on popcorn; smoked paprika on deviled eggs; smoked sugar in dry rubs; smoked nuts and chocolate in ice cream. Start with one smoked ingredient and adjust to taste. These are original serving ideas, not tested preservation methods. Follow each ingredient's recipe-specific storage instructions and the finished dish's safe handling requirements. Never substitute flavor seasonings for curing salts or alter validated brine formulas.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.notice-facile.com/en/manual/2044431/a-maze-n%2Bazplt140240122",
+          "label": "A-MAZE-N smoker manual — smoked salt and spices (manual mirror)"
+        },
+        {
+          "url": "https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf",
+          "label": "A-MAZE-N smoker manual — cold smoking overview"
+        }
+      ]
     }
   ]
 }
