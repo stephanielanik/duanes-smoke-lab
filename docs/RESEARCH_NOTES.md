@@ -77,3 +77,11 @@ Reviewed forum post supplied by owner (BGKYSmoker, July 25 2016): https://www.sm
 A-MAZE-N reference manual supports ventilation, ignition example, dry pellet storage and separation from direct heat; exact gift tube manual unavailable, so its instructions take precedence. UNL supports outdoor use and supervision. FDA supports sanitation and temperature controls. https://images.thdstatic.com/catalog/pdfImages/f5/f5abcca2-de36-4c87-8bd0-99b5d142babb.pdf
 https://food.unl.edu/article/grilling-safely/
 https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors
+
+
+## Sharing, allergens and ice cream
+FDA allergen guidance supports nine major allergens and specific ingredient identification; USDA leftover guidance supports cooling, refrigeration and 3–4 day cooked leftover limit. FDA ice cream guidance supports pasteurized dairy, egg-free or cooked egg base at 160°F, and pasteurized egg alternatives. Experiment design is original advice, not process validation. Family recipe and cold-smoked cream method remain pending.
+https://www.fda.gov/consumers/consumer-updates/have-food-allergies-read-label
+https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely
+https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection
+https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors
