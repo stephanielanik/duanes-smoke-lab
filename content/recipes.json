@@ -808,6 +808,96 @@
         }
       ],
       "smokeTime": "10–15 minute experimental trial"
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-freeze-dried-vegetables",
+      "title": "Smoked Vegetables & Vegetable Powders",
+      "category": "Seasonings",
+      "wood": "Apple",
+      "description": "Make your own smoky garlic flakes, onion powder and vegetable seasonings. Start with a small freeze-dried batch and explore the flavor.",
+      "equipment": "Freeze dryer\nCompatible outdoor grill and smoke tube\nShallow dry pan\nSpice grinder or food processor\nChamber thermometer",
+      "ingredients": "Garlic cloves, peeled and evenly sliced\nOr vegetables prepared according to freeze-drying guidance",
+      "steps": "1. Freeze-dry: Prepare the garlic or vegetables according to extension guidance and your freeze dryer manual. Complete the drying cycle and check for residual moisture as directed.\n2. Divide: Reserve an unsmoked portion for comparison.\n3. Smoke: Set up the tube outdoors as directed, with grill heat off if permitted and exhaust clear. Spread a small portion in a dry pan away from ash. Try a brief flavor trial in dry conditions, keeping the chamber at 80°F or below. Stop if moisture or condensation develops.\n4. Grind: Pulse into flakes, granules or powder.\n5. Use: Add to a dish that will be thoroughly cooked. Use immediately or freeze promptly in airtight portions for later cooked use.",
+      "criticalSafety": "Experimental combined method, not a tested preservation process. Freeze-drying and cold smoking do not kill pathogens. Discard if ash, condensation or other contamination occurs. Do not assume the original freeze-dried shelf life applies; no room-temperature storage or vacuum-packaged shelf-life claim is established. Freezing does not sanitize the powder.",
+      "servingIdeas": "Garlic: Apple or pecan for soups, sauces and cooked rubs.\n\nOnion: Apple for burgers and casseroles.\n\nBell pepper: Cherry for chili and taco fillings.\n\nJalapeño: Hickory for cooked queso or chili.\n\nTomato: Cherry for pasta sauce.\n\nSweet corn: Maple for chowder; blanch as directed before freeze-drying.\n\nGarlic salt: Try four parts salt to one part garlic powder in cooked dishes.",
+      "notes": "Smoke before grinding: Larger pieces are easier to handle and less likely to blow around.\n\nToo smoky: Blend with unsmoked powder from the same batch when cooking.\n\nTexture experiment: Compare flakes, granules and powder. Record wood, duration and flavor.",
+      "pelletRecommendations": [
+        {
+          "wood": "Apple",
+          "intensity": 1,
+          "preferred": true
+        },
+        {
+          "wood": "Pecan",
+          "intensity": 3,
+          "preferred": false
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1,
+          "preferred": false
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/freeze-drying",
+          "label": "Minnesota Extension — Home freeze-drying guidance"
+        },
+        {
+          "url": "https://extension.umaine.edu/food-health/2024/04/25/tips-for-freeze-drying-at-home/",
+          "label": "Maine Extension — Tips for freeze-drying at home"
+        },
+        {
+          "url": "https://hgic.clemson.edu/factsheet/drying-vegetables/",
+          "label": "Clemson Extension — Drying vegetables and powders"
+        }
+      ]
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-freeze-dried-candy",
+      "title": "Smoked Freeze-Dried Candy",
+      "category": "Desserts",
+      "wood": "Maple",
+      "description": "Puffed, crunchy caramels with a hint of campfire smoke. A small-batch experiment for your freeze dryer and smoke tube.",
+      "equipment": "Freeze dryer with candy instructions\nCompatible outdoor grill and smoke tube\nMesh tray or shallow dry pan\nChamber thermometer",
+      "ingredients": "Commercial ready-to-eat soft caramels, unwrapped",
+      "steps": "1. Freeze-dry: Follow your machine's candy instructions for the chosen caramels.\n2. Divide: Reserve a few unsmoked pieces for comparison.\n3. Smoke: Light the tube outdoors as directed, with grill heat off if permitted and exhaust clear. Arrange a small batch away from the tube and ash. Try a brief maple smoke trial in dry conditions, keeping the chamber at 80°F or below. Stop if candy softens or condensation develops.\n4. Taste: Compare with the unsmoked candy. Enjoy the experimental batch promptly rather than storing it.",
+      "criticalSafety": "Use commercially ready-to-eat candy. The combined process is experimental; discard if ash or moisture contaminates the batch. Freeze-dried candy can absorb moisture during smoking. No validated post-smoking drying, packaging or room-temperature storage period is established; do not package for extended storage or gifting until suitable guidance is established.",
+      "servingIdeas": "Maple Caramel Crunch: Start with soft caramels and maple pellets.\n\nSalted caramel: Try commercially salted caramels with pecan smoke.\n\nChocolate caramel: Try a candy suitable for your machine with cherry smoke.\n\nHoney bites: Try a compatible honey-flavored candy with maple.\n\nTaffy: Try vanilla or caramel saltwater taffy with apple.",
+      "notes": "Start small: Puffed candy may take on smoke differently from dense candy. Compare a short trial with an unsmoked control.\n\nTexture check: Watch for stickiness or loss of crunch. Do not assume another drying cycle restores safe shelf storage.\n\nToo smoky: Next time use a milder wood or shorter exposure.",
+      "pelletRecommendations": [
+        {
+          "wood": "Maple",
+          "intensity": 1,
+          "preferred": true
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1,
+          "preferred": false
+        },
+        {
+          "wood": "Pecan",
+          "intensity": 3,
+          "preferred": false
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/freeze-drying",
+          "label": "Minnesota Extension — Home freeze-drying guidance"
+        },
+        {
+          "url": "https://extension.umaine.edu/food-health/2024/04/25/tips-for-freeze-drying-at-home/",
+          "label": "Maine Extension — Tips for freeze-drying at home"
+        }
+      ]
     }
   ]
 }

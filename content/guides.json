@@ -1499,6 +1499,80 @@
         "cold-smoked-ready-to-eat-nuts",
         "cold-smoked-chocolate"
       ]
+    },
+    {
+      "title": "Smoking & Freeze-Drying",
+      "body": "Two favorite tools, one new flavor experiment. Freeze-dry first, then explore a little smoke on dry vegetables or puffed candy.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/freeze-drying",
+          "label": "Minnesota Extension — Home freeze-drying guidance"
+        },
+        {
+          "url": "https://extension.umaine.edu/food-health/2024/04/25/tips-for-freeze-drying-at-home/",
+          "label": "Maine Extension — Tips for freeze-drying at home"
+        },
+        {
+          "url": "https://hgic.clemson.edu/factsheet/drying-vegetables/",
+          "label": "Clemson Extension — Drying vegetables and powders"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Start with the freeze dryer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Follow your machine's instructions and extension preparation guidance. Some vegetables need blanching before drying. Check the finished batch for residual moisture as directed."
+        },
+        {
+          "type": "heading",
+          "text": "Compare small batches"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Reserve an unsmoked control.",
+            "Smoke a small dry portion away from ash, using a mild wood and the recipe's temperature guidance.",
+            "Compare flavor and texture. Record wood, exposure and conditions."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Moisture changes everything"
+        },
+        {
+          "type": "paragraph",
+          "text": "Freeze-dried foods readily absorb moisture. Avoid humid conditions and condensation; discard contaminated batches. Neither freeze-drying nor cold smoking is a kill step. The combined method has no established shelf-life or post-smoking drying process."
+        },
+        {
+          "type": "heading",
+          "text": "Use and storage"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Experiment",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Vegetable powders",
+              "Use in thoroughly cooked dishes immediately or freeze airtight for later cooked use."
+            ],
+            [
+              "Candy",
+              "Taste promptly; do not package for extended storage or gifting until appropriate guidance is established."
+            ]
+          ]
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-freeze-dried-vegetables",
+        "cold-smoked-freeze-dried-candy"
+      ]
     }
   ]
 }
