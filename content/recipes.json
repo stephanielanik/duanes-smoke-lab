@@ -633,7 +633,7 @@
       "steps": "Recommended modern custard adaptation:\n1. Whisk eggs, sugar and salt. Gently warm the cream with enough whole milk to make a stirrable mixture.\n2. Gradually whisk warm dairy into eggs, then return to the saucepan. Stir continuously over gentle heat until the mixture reaches 160°F, measured with a food thermometer. Do not boil.\n3. Cool rapidly in an ice bath, stirring with clean utensils. Add extracts and refrigerate until thoroughly chilled at 40°F or below.\n4. Transfer to the clean churn canister. Add chilled whole milk as needed, staying below the manufacturer's maximum fill line. The family card specifies 2–3 inches below the top.\n5. Churn according to the machine instructions; keep ice and rock salt outside the food canister. Serve or freeze promptly.",
       "criticalSafety": "Use pasteurized dairy. Cook the egg base to 160°F and chill promptly. Do not use ordinary raw shell eggs in uncooked ice cream; freezing does not kill Salmonella. For a no-cook alternative use commercially pasteurized eggs suitable for uncooked recipes. A cooked base is preferred, especially for older adults.",
       "storage": "Keep the base refrigerated at 40°F or below until churning. Freeze finished ice cream promptly at 0°F or below in a clean covered container.",
-      "servingIdeas": "Grandpa Neil's Original: no smoked ingredients.\nMaple butter pecan: fold in chopped ready-to-eat maple-smoked pecans.\nChocolate crunch: add smoked chocolate chips.\nCampfire Sundae: top with warm bourbon brown sugar pecan sauce from the smoked butter recipe. Alcohol remains; omit bourbon for an alcohol-free sauce.\nStart with one smoked ingredient. Smoked cream remains a research candidate, not an approved preparation.",
+      "servingIdeas": "Grandpa Neil's Original: no smoked ingredients.\nMaple butter pecan: fold in chopped ready-to-eat maple-smoked pecans.\nChocolate crunch: add smoked chocolate chips.\nCampfire Sundae: top with warm bourbon brown sugar pecan sauce from the smoked butter recipe. Alcohol remains; omit bourbon for an alcohol-free sauce.\nStart with one smoked ingredient. For a smoky custard variation, see Cold-Smoked Heavy Cream for Cooking. Try replacing one cup of regular cream with the chilled smoked cream before cooking the custard; this is an untested flavor adaptation.",
       "notes": "Family history: the original card calls for beating the ingredients together, adding milk to within 2–3 inches of the top of a four-quart container. Mom confirms the family used raw eggs, one tablespoon each of vanilla and lemon extract, heavy whipping cream and whole milk. This historical method is preserved for reference, not recommended with ordinary raw eggs. The custard instructions are a modern adaptation of the family proportions, not a physically tested batch. No smoking step is required.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
@@ -645,6 +645,51 @@
         {
           "url": "https://food.unl.edu/article/how-make-homemade-ice-cream-without-raw-eggs/",
           "label": "University of Nebraska–Lincoln Extension — Ice cream without raw eggs"
+        }
+      ]
+    },
+    {
+      "id": "cold-smoked-cream",
+      "title": "Cold-Smoked Heavy Cream for Cooking",
+      "method": "cold",
+      "category": "Dairy",
+      "wood": "Cherry",
+      "description": "Ice-assisted smoke flavor for cream intended for immediate use in a cooked dish. A conservative culinary adaptation, not a validated process.",
+      "equipment": "Compatible outdoor grill, smoke tube, nested clean food-safe pans, ice, food thermometer.",
+      "ingredients": "1 cup pasteurized heavy whipping cream, refrigerated\nIce\nFood-grade smoking pellets",
+      "steps": "1. Nest a clean shallow pan of chilled cream in a larger pan of ice. Keep meltwater out.\n2. Follow both equipment manuals for outdoor smoke-tube use. Keep the normal grill heat off only if permitted; maintain ventilation and keep cream away from ash and the tube.\n3. Monitor cream temperature throughout, keeping it at 40°F or below. Start with a brief 10–15 minute flavor trial; this is an original conservative trial, not a published equivalent. Stop if temperature control fails or contamination occurs.\n4. Use immediately in a cooked custard or sauce. For ice cream, blend with unsmoked cream to taste before cooking the egg base to 160°F, then chill promptly.",
+      "criticalSafety": "Use pasteurized cream, clean equipment and continuous cold holding at 40°F or below. Discard if temperature control fails during this trial or ash or meltwater enters the cream. Cold smoking does not sanitize dairy; subsequent cooking is not a remedy for unsafe handling. Do not serve this experimental cream uncooked, particularly to vulnerable people.",
+      "storage": "Prepare only what is needed for immediate cooking. Do not establish a new storage life for smoked cream. Chill cooked custard promptly and follow its recipe storage guidance.",
+      "servingIdeas": "For Grandpa Neil's ice cream, try replacing one cup of the four cups of cream with smoked cream before cooking the custard. Try cooked cream sauces or soups. Start with mild cherry or maple smoke.",
+      "pelletRecommendations": [
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        },
+        {
+          "wood": "Maple",
+          "intensity": 1
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1
+        }
+      ],
+      "notes": "Epicurious describes ice-cooled dairy smoking; Bradley describes ice-cooled cream and blending with fresh cream before cooking custard. Neither validates this short tube trial. The suggested ratio is an original flavor experiment.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.epicurious.com/recipes/food/views/smoked-condiments-374132",
+          "label": "Epicurious — Smoked Condiments"
+        },
+        {
+          "url": "https://www.bradleysmoker.com/blogs/recipes-desserts/smoked-bourbon-ice-cream-recipe",
+          "label": "Bradley Smoker — Smoked Bourbon Ice Cream"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection",
+          "label": "FDA — Homemade ice cream safety"
         }
       ]
     }

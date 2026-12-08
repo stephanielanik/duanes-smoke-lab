@@ -109,3 +109,9 @@ Original bourbon pecan sauce and smoked butter potato substitution are serving i
 
 ## Grandpa Neil's family ice cream
 Family card and owner-confirmed ingredient interpretation and raw egg tradition are the source of the family formula. Modern custard adaptation uses FDA/UNL guidance; proportions have not been physically tested. Historical raw-egg method is not recommended. No smoking method assigned because the base is not smoked. Original card image integration pending.
+
+
+## Smoked cream
+Epicurious and Bradley Smoker document ice-cooled dairy smoking; Bradley blends smoked and fresh cream before cooking custard. The short tube trial and family ratio are original adaptations, not validated equivalents. Require continuous cold holding and immediate cooked use. https://www.epicurious.com/recipes/food/views/smoked-condiments-374132
+https://www.bradleysmoker.com/blogs/recipes-desserts/smoked-bourbon-ice-cream-recipe
+https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection
