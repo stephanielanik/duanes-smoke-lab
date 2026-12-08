@@ -15,12 +15,12 @@ export const printSizes = { letter: 'US Letter', card: '4 × 6 recipe card' };
 export const printSections = {
   photos: 'Recipe photographs', equipment: 'Equipment', pellets: 'Pellet recommendations',
   times: 'Prep and smoking summaries', supplemental: 'Safety & storage guidance',
-  serving: 'Serving ideas & variations', notes: 'Personal notes', handwriting: 'Handwritten notes space',
+  serving: 'Serving ideas & variations', tips: 'Tips', notes: 'Personal notes', handwriting: 'Handwritten notes space',
   sources: 'Source references'
 };
 export const defaultPrint = Object.freeze({
   size: 'letter', style: 'ink', photos: false, equipment: true, pellets: true, times: true,
-  supplemental: true, serving: true, notes: false, handwriting: false, sources: false
+  supplemental: true, serving: true, tips: false, notes: false, handwriting: false, sources: false
 });
 
 export function printPreferences(value) {

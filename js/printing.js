@@ -3,7 +3,7 @@ import {
 } from './data.js';
 import {
   actions, button, check, el, equipmentItems, field, heading, ingredientItems, instructions, p, pelletList, photoFigure, prose,
-  recipePrimaryImage, requiredInstructionLinks, sources
+  recipePrimaryImage, recipeProse, requiredInstructionLinks, sources
 } from './views.js';
 
 const styleDescriptions = {
@@ -39,6 +39,7 @@ function relevantSections(recipes, style) {
     supplemental: recipes.some(recipe => hasText(safetyText(recipe))),
     serving: recipes.some(recipe => hasText(servingText(recipe)) ||
       (style === 'color' && recipe.servingImages?.length)),
+    tips: recipes.some(recipe => hasText([recipe.notes])),
     notes: recipes.some(recipe => hasText([notesText(recipe)])),
     handwriting: true,
     sources: recipes.some(recipe => recipe.sources?.some(item => item && webUrl(item.url)))
@@ -65,10 +66,11 @@ function printRecipe(recipe, options) {
   const equipmentList = options.equipment ? equipmentItems(recipe.equipment) : null;
   const equipment = equipmentList ? section('Equipment', [equipmentList]) : null;
   const serving = options.serving ? [
-    ...servingText(recipe).flatMap(value => prose(value, true)),
+    ...servingText(recipe).map(value => recipeProse(value, true)).filter(Boolean),
     ...(photos ? (recipe.servingImages || []).map(image => photoFigure(image, 'print-photo', true)) : [])
   ] : [];
   const safety = options.supplemental ? safetyText(recipe).flatMap(value => prose(value)) : [];
+  const tips = options.tips ? recipeProse(recipe.notes) : null;
   const notes = options.notes && notesText(recipe)?.trim() ? [el('p', { class: 'detail' }, notesText(recipe))] : [];
   const twoColumns = options.size === 'letter' && style !== 'text';
   return el('article', { class: 'print-recipe' },
@@ -86,6 +88,7 @@ function printRecipe(recipe, options) {
       serving.length || safety.length ? el('div', {
         class: twoColumns && serving.length && safety.length ? 'print-below-columns' : null
       }, section('Serving ideas & variations', serving), section('Safety & storage', safety, 'print-safety')) : null,
+      tips ? section('Tips', [tips]) : null,
       section('My Recipe Notes', notes),
       photosAfter.map((src, index) => el('img', { class: 'print-photo', src, alt: 'Recipe photo ' + (index + 2) })),
       options.handwriting ? el('section', { class: 'print-handwriting' }, heading('Handwritten notes', 3),

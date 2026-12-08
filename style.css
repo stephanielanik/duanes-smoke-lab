@@ -297,3 +297,10 @@ main[data-page="settings"] { max-width: 51rem; }
 
 .my-recipe-notes textarea { min-height: 7rem; resize: vertical; }
 .recipe-disclosure .note-save-status { color: var(--muted); font-size: .8rem; min-height: 1.25rem; margin: .2rem 0 .45rem; }
+
+
+.recipe-prose h4 { font: 700 1rem/1.35 system-ui, sans-serif; margin: .75em 0 .25em; }
+.recipe-prose ul, .recipe-prose ol { list-style-position: outside; margin-block: .25em .5em; padding-inline-start: 1.15em; }
+.recipe-prose li > ul, .recipe-prose li > ol { margin-block: .12em .2em; padding-inline-start: 1em; }
+.recipe-prose li + li { margin-top: .16em; }
+.recipe-prose li::marker { font-size: .8em; }

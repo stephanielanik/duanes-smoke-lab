@@ -112,7 +112,7 @@ use one column. The app saves the settings used for printing. **Select All**
 enables sections available for the current selection and style, and **Recipe
 Only** clears every optional section. **Reset Defaults** restores Letter and
 Ink Saver, with safety and storage enabled, and photos, notes, writing space,
-and sources unchecked. Check page breaks in the system print preview.
+tips, and sources unchecked. Check page breaks in the system print preview.
 
 Only title, ingredients, and instructions are required recipe content in
 print. Put essential handling, temperatures, and timing within `steps` so
@@ -128,7 +128,7 @@ and style selected. Blank writing space is always available.
 | `pelletRecommendations` | Optional array with `wood`, optional `intensity` from 1–5, and optional boolean `preferred`. Legacy `wood` is a fallback. These are flavor ratings. |
 | `criticalSafety`, `parameters`, `storage`, `supplementalSafety`, `supplementalStorage` | Optional safety and storage guidance. |
 | `servingIdeas`, `flavorVariations`, `servingImages` | Optional ideas, variations, and illustrative serving photos. Photos require Full Color with photographs enabled. |
-| `notes` | Editorial tips shown in the recipe’s **Tips** section. |
+| `notes` | Editorial tips shown in the recipe’s **Tips** section and available through the separate **Tips** print option. |
 | `requiredSources` | References essential to following the instructions, using the same `url` and `label` objects as sources. They appear with instructions in the app and print, including Recipe Only. |
 | `sources` | Optional reference links. Review dates stay in the digital recipe. |
 
@@ -154,6 +154,34 @@ decoded on-device and compressed to JPEG at a maximum 1600-pixel long edge and
 700,000 data-URL characters. HEIC/HEIF conversion requires native browser
 decoding. If decoding fails, select or export a JPEG. Existing stored photos
 are kept in their original formats.
+
+## Serving ideas, variations and tips formatting
+
+Use the same plain-text syntax for bundled recipes and personal recipes.
+In `servingIdeas`, `flavorVariations`, or `notes`, start a subsection
+with `### Heading`. Start a bullet with `- ` and indent its sub-bullets
+two spaces per level. Keep a parent and its children together without a
+blank line. Start a new group with a blank line or heading. Use `**bold**`
+for labels inside a bullet or paragraph. Existing plain paragraphs, flat
+lists, and short variation labels such as `Sweet Heat:` still work.
+
+```text
+### Whole Vegetables
+- Keep a separate batch for each vegetable.
+- Organize the serving options:
+  - Whole pieces
+  - Crumbled topping
+
+### Make Your Own Smoked Seasonings
+- **Sample blend**
+  - First ingredient
+  - Second ingredient
+```
+
+In JSON, encode line breaks as `\n` and keep the two spaces before nested
+bullets. The **Serving ideas & variations** and **Tips** print options
+preserve this structure. **Personal notes** continues to print only the
+reader’s own recipe notes.
 
 ## My Recipe Notes
 

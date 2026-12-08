@@ -259,30 +259,61 @@ function labeledText(text) {
     inlineEmphasis(text);
 }
 
-export function prose(text, emphasizeLabels = false) {
-  const inline = emphasizeLabels ? labeledText : inlineEmphasis;
+export function proseBlocks(text) {
   const blocks = [];
+  const lists = [];
+  let paragraph;
   for (const line of (text || '').split('\n')) {
-    if (!line.trim()) {
-      if (blocks.at(-1)?.type !== 'break') blocks.push({ type: 'break' });
+    const marker = /^([ \t]*)(?:[-•*]|(\d+)[.)])[ \t]+(.+)$/.exec(line);
+    if (marker) {
+      paragraph = undefined;
+      const [, whitespace, number, value] = marker;
+      const indent = whitespace.replace(/\t/g, '  ').length;
+      const type = number ? 'ol' : 'ul';
+      while (lists.length && lists.at(-1).indent > indent) lists.pop();
+      if (lists.at(-1)?.indent === indent && lists.at(-1).type !== type) lists.pop();
+      if (lists.at(-1)?.indent !== indent) {
+        const list = { type, indent, items: [] };
+        const parent = lists.at(-1)?.items.at(-1);
+        (parent ? parent.children : blocks).push(list);
+        lists.push(list);
+      }
+      lists.at(-1).items.push({ text: value, number: number ? Number(number) : undefined, children: [] });
       continue;
     }
-    const bullet = /^\s*[-•*]\s+(.+)$/.exec(line);
-    const ordered = /^\s*(\d+)[.)]\s+(.+)$/.exec(line);
+    lists.length = 0;
     const header = /^\s*#{1,3}\s+(.+)$/.exec(line);
-    const type = bullet ? 'ul' : ordered ? 'ol' : header ? 'heading' : 'p';
-    if (type === 'heading' || blocks.at(-1)?.type !== type) blocks.push({ type, items: [] });
-    blocks.at(-1).items.push({ text: bullet?.[1] ?? ordered?.[2] ?? header?.[1] ?? line,
-      number: ordered ? Number(ordered[1]) : undefined });
+    if (header) {
+      blocks.push({ type: 'heading', text: header[1] });
+      paragraph = undefined;
+    } else if (!line.trim()) {
+      paragraph = undefined;
+    } else {
+      if (!paragraph) {
+        paragraph = { type: 'p', lines: [] };
+        blocks.push(paragraph);
+      }
+      paragraph.lines.push(line);
+    }
   }
-  return blocks.flatMap(block => {
-    if (block.type === 'break') return [];
-    if (block.type === 'heading') return [el('h3', {}, inlineEmphasis(block.items[0].text))];
-    if (block.type === 'p') return [el('p', { class: 'detail' },
-      inline(block.items.map(item => item.text).join('\n')))];
-    return [el(block.type, {}, block.items.map(item =>
-      el('li', { value: item.number }, inline(item.text))))];
-  });
+  return blocks;
+}
+
+export function prose(text, emphasizeLabels = false, subsection = false) {
+  const inline = emphasizeLabels ? labeledText : inlineEmphasis;
+  function render(block) {
+    if (block.type === 'heading') return el(subsection ? 'h4' : 'h3', {}, inlineEmphasis(block.text));
+    if (block.type === 'p') return el('p', { class: 'detail' }, block.lines.flatMap((line, index) =>
+      [index ? '\n' : null, ...inline(line)]));
+    return el(block.type, {}, block.items.map(item =>
+      el('li', { value: item.number }, [...inline(item.text), ...item.children.map(render)])));
+  }
+  return proseBlocks(text).map(render);
+}
+
+export function recipeProse(text, emphasizeLabels = false) {
+  const content = prose(text, emphasizeLabels, true);
+  return content.length ? el('div', { class: 'recipe-prose' }, content) : null;
 }
 
 function stepContent(text) {
@@ -361,10 +392,10 @@ export function recipeDetails(recipe, favorite, print, notes) {
       el('div', { class: 'recipe-prep' }, ingredients, pelletList(recipe)), steps),
     el('div', { class: 'recipe-disclosures' },
       recipeDisclosure('Safety & Storage', safety),
-      recipeDisclosure('Serving Ideas & Variations', prose(recipe.servingIdeas, true), prose(recipe.flavorVariations, true),
+      recipeDisclosure('Serving Ideas & Variations', recipeProse(recipe.servingIdeas, true), recipeProse(recipe.flavorVariations, true),
         serving.length ? servingGallery(serving) : null),
       recipeDisclosure('Equipment', equipmentItems(recipe.equipment)),
-      recipeDisclosure('Tips', prose(recipe.notes)),
+      recipeDisclosure('Tips', recipeProse(recipe.notes)),
       notes,
       recipeDisclosure('References', recipe.kind === 'library' ? p(recipeStatus(recipe)) : null, references)));
 }

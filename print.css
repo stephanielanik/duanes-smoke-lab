@@ -110,6 +110,10 @@
 .print-instructions .required-instruction-links { margin-top: .055in; font-size: .94em; }
 .required-instruction-url { display: block; }
 .print-ink .pellet-star, .print-ink .pellet-flames { color: #000; --flame-core: #fff; -webkit-text-stroke: 0; }
+.print-content .recipe-prose h4 { font: 700 1em/1.25 system-ui, sans-serif; margin: .5em 0 .18em; break-after: avoid; }
+.print-content .recipe-prose ul, .print-content .recipe-prose ol { padding-inline-start: 1.15em; margin: .16em 0 .32em; }
+.print-content .recipe-prose li > ul, .print-content .recipe-prose li > ol { padding-inline-start: 1em; margin: .1em 0 .15em; }
+.print-content .recipe-prose li + li { margin-top: .1em; }
 .print-supplements { margin-top: .08in; }
 .print-below-columns { display: grid; grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr); gap: .16in; align-items: start; }
 .print-supplements:not(:empty) { border-top: 1px solid var(--rule); padding-top: .02in; }
