@@ -575,6 +575,52 @@
           "label": "FoodSafety.gov — Safe handling"
         }
       ]
+    },
+    {
+      "id": "cold-smoked-deviled-eggs",
+      "title": "Cold-Smoked Deviled Eggs",
+      "method": "cold",
+      "category": "Appetizers",
+      "wood": "Pecan",
+      "description": "A short smoke-tube finish for chilled deviled eggs, with an optional smoked-pantry shortcut.",
+      "servings": "12 halves",
+      "equipment": "Compatible outdoor grill, smoke tube, clean shallow tray, mixing bowl, ice pan and thermometer.",
+      "ingredients": "6 fully hard-boiled eggs, chilled\n1/2 cup mayonnaise (adjust to taste)\n1/2 tablespoon Dijon mustard\n1 tablespoon sliced chives\nOptional smoked paprika, salt and pepper",
+      "steps": "1. Cook eggs until whites and yolks are firm; chill promptly. Peel and halve.\n2. Mash yolks with mayonnaise, mustard and chives. Fill whites and refrigerate until ready to smoke.\n3. Set up the tube outdoors according to both equipment manuals. Keep normal grill heat off only if permitted. Place chilled eggs in a clean shallow tray away from the tube and ash, over ice if needed.\n4. Smoke for 5–10 minutes as in the Pit Boss culinary method, monitoring temperature. Aim to keep eggs at 40°F or below. Refrigerate immediately or serve chilled.\n5. Finish with smoked paprika if desired.",
+      "criticalSafety": "Cold smoking does not kill pathogens. Keep eggs chilled; count all time above 40°F during peeling, filling, smoking and serving together. Discard at two hours, or one hour above 90°F. Prevent cross-contamination. Do not use raw or soft-cooked eggs.",
+      "storage": "Refrigerate at 40°F or below; use prepared deviled eggs within 3–4 days and never beyond one week from initial egg cooking. Smoking does not extend storage life.",
+      "servingIdeas": "Pantry shortcut: skip the smoke tube and garnish ordinary deviled eggs with smoked paprika or use smoked salt and pepper in the filling. Try cooked bacon, dill pickle, jalapeño or everything bagel seasoning. For smoked whole peeled eggs, Yoder describes smoking before filling in its own grill; try a brief 5–10 minute flavor adaptation with the same chilling controls, not its longer cycle.",
+      "pelletRecommendations": [
+        {
+          "wood": "Pecan",
+          "intensity": 3
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        }
+      ],
+      "notes": "Base filling is adapted from Pit Boss at half batch size, omitting its branded rub and lemon. Whole-egg short trial and toppings are suggested adaptations, not independently tested processes.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.pitboss-grills.com/pages/recipes/cold-smoked-deviled-eggs",
+          "label": "Pit Boss Kitchen — Cold Smoked Deviled Eggs"
+        },
+        {
+          "url": "https://www.yodersmokers.com/2023/11/smoked-deviled-eggs/",
+          "label": "Yoder — Smoked Deviled Eggs with Bacon"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety",
+          "label": "FDA — Egg safety"
+        }
+      ]
     }
   ]
 }

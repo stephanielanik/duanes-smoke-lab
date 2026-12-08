@@ -235,6 +235,21 @@
       "food": "Butter",
       "wood": "Hickory",
       "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Deviled eggs",
+      "wood": "Pecan",
+      "note": "Flavor suggestion only."
+    },
+    {
+      "food": "Deviled eggs",
+      "wood": "Apple",
+      "note": "Flavor suggestion only."
+    },
+    {
+      "food": "Deviled eggs",
+      "wood": "Cherry",
+      "note": "Flavor suggestion only."
     }
   ],
   "safety": [

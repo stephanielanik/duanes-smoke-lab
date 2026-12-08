@@ -95,3 +95,9 @@ https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety
 
 ## Smoked pantry serving ideas
 Original flavor substitutions connect existing recipes, including smoked butter in oven-baked party mix. These are not independently tested recipes or preservation methods. Retain original cooking and safe handling instructions.
+
+
+## Deviled eggs
+Pit Boss documents 5–10 minutes of tube smoke on filled hard-boiled eggs; Yoder documents smoking peeled eggs before filling in its own equipment. Use short exposure and FDA egg refrigeration/time limits, no shelf-life extension. Whole-egg short trial and pantry toppings are adaptations. https://www.pitboss-grills.com/pages/recipes/cold-smoked-deviled-eggs
+https://www.yodersmokers.com/2023/11/smoked-deviled-eggs/
+https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety
