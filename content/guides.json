@@ -255,7 +255,7 @@
   "safety": [
     {
       "title": "Smoke is flavor, not preservation",
-      "body": "Think of smoked ingredients as their original foods with extra flavor. Home smoking and light brining do not make fish shelf-stable. Refrigerate or freeze smoked fish, even when vacuum-packed; smoke intensity and saltiness are not measures of storage life.",
+      "body": "Think of smoked ingredients as their original foods with extra flavor.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -266,11 +266,41 @@
           "url": "https://www.uaf.edu/ces/publications/database/food/mailing-alaska-fish.php",
           "label": "University of Alaska Fairbanks — Mailing Alaska Fish"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What changes?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Smoke changes taste and aroma. Ordinary home smoking and light brining do not establish shelf stability."
+        },
+        {
+          "type": "heading",
+          "text": "What stays the same?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Keep dry ingredients dry and follow recipe storage guidance.",
+            "Keep smoked dairy refrigerated as directed.",
+            "Keep smoked fish refrigerated below 38°F for the UAF method or frozen, even if vacuum-packed."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Smoke intensity and saltiness are not measures of storage life."
+        }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-alaskan-sockeye-salmon",
+        "cold-smoked-cheese"
       ]
     },
     {
       "title": "Keep seafood cold during preparation and storage",
-      "body": "The UAF smoked-fish method uses a stricter temperature target than ordinary seafood storage: below 38°F during preparation and storage. Check with a refrigerator thermometer. Remove vacuum packaging before thawing frozen fish in the refrigerator.",
+      "body": "The UAF smoked-fish method uses a stricter temperature target than ordinary seafood storage.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -285,11 +315,46 @@
           "url": "https://www.fda.gov/media/164194/download",
           "label": "FDA Food Code 2022 — section 3-501.13(E), reduced-oxygen packaged fish"
         }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Temperature guide",
+          "columns": [
+            "Stage",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Ordinary refrigerated seafood",
+              "40°F or below"
+            ],
+            [
+              "UAF fish preparation and storage",
+              "Below 38°F"
+            ],
+            [
+              "UAF brine before use",
+              "38°F or below"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "From freezer to smoker"
+        },
+        {
+          "type": "paragraph",
+          "text": "Remove vacuum packaging before refrigerator thawing. Check the refrigerator temperature with a thermometer, and keep fish below 38°F during preparation. Refrigerate or freeze the finished batch promptly."
+        }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-alaskan-sockeye-salmon"
       ]
     },
     {
       "title": "Prevent raw-to-cooked cross-contamination",
-      "body": "When smoking fish, set aside a separate tray and utensils for the finished batch. Keep raw-fish equipment separate from the mesh tray and tools you use for ready-to-eat cheese, nuts and snacks; wash and sanitize between uses.",
+      "body": "Keep a separate landing spot for finished smoked fish.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -300,11 +365,32 @@
           "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
           "label": "University of Alaska Fairbanks — Smoking Fish at Home"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Set up two stations"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Raw fish: brining container, preparation board and raw-fish tray.",
+            "Finished fish: separate tray and utensils for cooling and serving."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Wash and sanitize shared equipment between raw fish and ready-to-eat foods, particularly the mesh tray used for cheese, nuts and snacks."
+        }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-alaskan-sockeye-salmon",
+        "cold-smoked-cheese"
       ]
     },
     {
       "title": "Cold-smoked fish is not cooked",
-      "body": "Cold-smoked salmon remains raw. Unlike hot smoking, the traditional fish cold-smoking process does not provide a cooking step and takes place in temperatures that allow bacterial growth. Ordinary freezer history, brining and smoke are not enough to establish safety for wild-caught sockeye. Use the hot-smoked sockeye recipe instead.",
+      "body": "Cold-smoked salmon remains raw. The traditional fish cold-smoking process takes place at temperatures that allow bacterial growth.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -317,23 +403,68 @@
         }
       ],
       "relatedRecipes": [
-        "hot-smoked-alaskan-sockeye-salmon"
+        "hot-smoked-alaskan-sockeye-salmon",
+        "smoked-salmon-dill-spread"
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why sockeye is different"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ordinary freezer history, brining and smoke do not establish safety for raw wild-caught salmon. The cold-smoking techniques for salt and cheese are not interchangeable with fish processing."
+        },
+        {
+          "type": "heading",
+          "text": "Try hot-smoked sockeye instead"
+        },
+        {
+          "type": "paragraph",
+          "text": "The linked UAF method combines brining, drying and measured heat treatment. Use the finished chilled salmon in a dill spread or on a bagel."
+        }
       ]
     },
     {
       "title": "Serve perishable food promptly",
-      "body": "For a party platter, serve small portions of smoked fish, cheese or spread and replenish from the fridge. Keep chilled dishes on ice as needed. Count all time out of refrigeration toward the 2-hour limit (1 hour above 90°F).",
+      "body": "For a party platter, serve smaller portions and replenish from the fridge.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
           "label": "FDA — Serving seafood safely"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Make serving easy"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Keep chilled fish, cheese and spreads on ice as needed.",
+            "Set out a small bowl of spread and refill as guests arrive.",
+            "Keep the rest refrigerated."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Watch cumulative time"
+        },
+        {
+          "type": "paragraph",
+          "text": "Count all time out of refrigeration toward the 2-hour limit, or 1 hour above 90°F. Follow stricter recipe-specific requirements."
+        }
+      ],
+      "relatedRecipes": [
+        "smoked-salmon-dill-spread",
+        "cold-smoked-deviled-eggs"
       ]
     },
     {
       "title": "Cold-smoking cooked potatoes, eggs and cream",
-      "body": "Cold smoking adds flavor without cooking. Keep these ingredients at 40°F or below; count cumulative unrefrigerated time and discard at 2 hours (1 hour above 90°F). For eggs, try the short deviled egg recipe. For potatoes, use smoked butter instead. Smoked cream is a separate experiment: keep it at 40°F or below continuously, discard if temperature control fails, and cook immediately.",
+      "body": "These ingredients need more temperature control than dry pantry staples.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -342,9 +473,37 @@
         }
       ],
       "relatedRecipes": [
-        "cold-smoked-deviled-eggs",
         "cold-smoked-butter",
+        "cold-smoked-deviled-eggs",
         "cold-smoked-cream"
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Choose your approach",
+          "columns": [
+            "Ingredient",
+            "Approach"
+          ],
+          "rows": [
+            [
+              "Potatoes",
+              "Use smoked butter in your usual cooked potato recipe"
+            ],
+            [
+              "Deviled eggs",
+              "Brief smoke finish, keeping eggs at 40°F or below"
+            ],
+            [
+              "Heavy cream",
+              "Hold at 40°F or below continuously; cook immediately"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For perishables, count cumulative unrefrigerated time and discard at 2 hours (1 hour above 90°F). For experimental cream, discard immediately if temperature control fails. Cold smoke does not cook the food."
+        }
       ]
     },
     {
@@ -412,7 +571,7 @@
     },
     {
       "title": "Packaging and sharing smoked food",
-      "body": "A jar of smoked salt or a bag of party mix makes an easy gift. Let dry snacks cool before sealing. For chilled gifts, use an insulated cooler with ice packs and a thermometer: 40°F or below, or below 38°F for UAF smoked fish. Label the batch date and storage instructions. Ordinary cooked leftovers should be refrigerated within 2 hours (1 hour above 90°F) and used within 3–4 days or frozen; follow stricter recipe limits where applicable. Vacuum packaging does not make smoked food shelf-stable.",
+      "body": "A jar of smoked salt or a bag of party mix makes an easy gift.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -423,22 +582,95 @@
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
           "label": "FDA — Outdoor food handling"
         }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Packing ideas",
+          "columns": [
+            "Food",
+            "Packaging"
+          ],
+          "rows": [
+            [
+              "Salt and dry rubs",
+              "Dry sealed jar"
+            ],
+            [
+              "Party mix and nuts",
+              "Airtight bag or container after cooling"
+            ],
+            [
+              "Cheese and spreads",
+              "Covered container in an insulated cooler"
+            ],
+            [
+              "Hot-smoked sockeye",
+              "Chilled or frozen packaging"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Add a batch label"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ingredient and wood",
+            "Batch date",
+            "Allergens and storage instructions"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Transport chilled foods at 40°F or below, or below 38°F for UAF smoked fish. Ordinary cooked leftovers should be refrigerated within 2 hours (1 hour above 90°F) and used within 3–4 days or frozen; follow stricter recipe limits. Vacuum packaging does not make smoked food shelf-stable."
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-sea-salt",
+        "smoked-chex-party-mix",
+        "hot-smoked-alaskan-sockeye-salmon"
       ]
     },
     {
       "title": "Label ingredients and allergens",
-      "body": "When sharing a batch, include an ingredient label and name any allergens, including specific nuts and fish. Check packaged seasonings and sauces for hidden ingredients. Shared smoking trays can transfer allergens, so disclose possible cross-contact rather than promising an allergen-free batch. The nine major US allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soy and sesame.",
+      "body": "A small ingredient label makes homemade gifts easier to share.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.fda.gov/consumers/consumer-updates/have-food-allergies-read-label",
           "label": "FDA — Have Food Allergies? Read the Label"
         }
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What to include"
+        },
+        {
+          "type": "list",
+          "items": [
+            "List ingredients from the actual products used.",
+            "Name specific nuts and fish.",
+            "Check seasoning blends and sauces for hidden allergens.",
+            "Disclose possible cross-contact from shared smoking equipment."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Nine major US allergens"
+        },
+        {
+          "type": "paragraph",
+          "text": "Milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soy and sesame. Do not promise allergen-free food from shared equipment."
+        }
+      ],
+      "relatedRecipes": []
     },
     {
       "title": "Homemade ice cream safety",
-      "body": "Grandpa Neil's original recipe used raw eggs. A cooked custard reaching 160°F preserves the family ingredients while reducing the egg safety risk. Use pasteurized dairy and chill the base thoroughly before churning. For a no-cook version, choose commercially pasteurized eggs suitable for uncooked recipes. Freezing does not kill Salmonella. Smoked nuts and chocolate are easy flavor additions; smoked cream must be held at 40°F or below and used immediately in a cooked custard.",
+      "body": "Grandpa Neil's original recipe used raw eggs. A cooked custard keeps the family ingredients while reducing the egg safety risk.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -448,12 +680,35 @@
       ],
       "relatedRecipes": [
         "grandpa-neils-ice-cream",
-        "cold-smoked-cream"
+        "cold-smoked-cream",
+        "cold-smoked-chocolate"
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Choose your base"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Cooked custard: heat the egg base to 160°F and chill thoroughly before churning.",
+            "No-cook version: use commercially pasteurized eggs suitable for uncooked recipes.",
+            "Use pasteurized dairy. Freezing does not kill Salmonella."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Add a little smoke"
+        },
+        {
+          "type": "paragraph",
+          "text": "Smoked nuts or chocolate are the easiest additions. For the experimental smoked cream variation, keep cream at 40°F or below continuously and use immediately in a cooked custard; discard if temperature control fails."
+        }
       ]
     },
     {
       "title": "Build a freezer pantry with portion trays",
-      "body": "Freeze safely handled ingredients promptly in clean covered freezer-safe trays, leaving room for expansion. Once solid, transfer to airtight freezer packaging and label food, wood, portion and date. Maintain 0°F or below and thaw in the refrigerator. Freezing does not sanitize food. Suggested portions: 1/4 cup plain smoked butter, 1/2 cup shredded hard cheese, 1 cup dry smoked nuts. Ordinary unsmoked food quality references: butter 6–9 months, shredded cheese 3–4 months, salted nuts 6–8 months, unsalted nuts 9–12 months. These are not tested smoked-product shelf lives. Ordinary heavy cream has a 2–4 month quality reference, but the experimental smoked cream recipe requires immediate cooked use; freeze the safely cooked sauce instead, rather than extending that recipe's storage instructions.",
+      "body": "Put those Souper Cubes to work. Freeze smoked ingredients in the amounts you normally reach for when cooking.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -468,13 +723,97 @@
           "url": "https://extension.illinois.edu/food-preservation/freezing-faq",
           "label": "Illinois Extension — Freezing FAQ"
         }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Suggested portions",
+          "columns": [
+            "Ingredient",
+            "Portion",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Plain smoked butter",
+              "¼ cup",
+              "Mashed potatoes or party mix"
+            ],
+            [
+              "Shredded hard cheese",
+              "½ cup",
+              "Sauces or casseroles"
+            ],
+            [
+              "Dry smoked nuts",
+              "1 cup",
+              "Baking or ice cream"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Freeze and label"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Portion promptly into covered freezer-safe trays, leaving room for expansion.",
+            "Once solid, transfer to airtight freezer packaging.",
+            "Label ingredient, wood, portion and date. Store at 0°F or below and thaw in the refrigerator."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Quality reference"
+        },
+        {
+          "type": "table",
+          "caption": "Ordinary unsmoked food freezer quality",
+          "columns": [
+            "Food",
+            "Quality window"
+          ],
+          "rows": [
+            [
+              "Butter",
+              "6–9 months"
+            ],
+            [
+              "Shredded cheese",
+              "3–4 months"
+            ],
+            [
+              "Salted nuts",
+              "6–8 months"
+            ],
+            [
+              "Unsalted nuts",
+              "9–12 months"
+            ],
+            [
+              "Heavy cream",
+              "2–4 months"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "These are ordinary unsmoked food quality references, not tested storage periods for smoked batches. Freezing does not sanitize food. For experimental smoked cream, cook it immediately and freeze the finished sauce instead."
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-butter",
+        "cold-smoked-cheese",
+        "cold-smoked-ready-to-eat-nuts",
+        "cold-smoked-cream"
       ]
     }
   ],
   "equipment": [
     {
       "title": "Food thermometer and measuring the fish",
-      "body": "For hot-smoked fish, insert a food thermometer into the thickest part of the fish. The University of Alaska Fairbanks home-smoking guidance calls for the internal temperature to reach 160°F and remain there at least 30 minutes. Do not use grill set point, elapsed time, appearance or flaking alone as a substitute for measuring the internal fish temperature. If the grill cannot achieve the required heat treatment, the UAF publication gives a specific oven-finish alternative; follow that publication's full instructions.",
+      "body": "For the UAF hot-smoked sockeye method, the important number is the temperature inside the fish, not the grill display.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -485,17 +824,93 @@
           "url": "https://wpcdn.web.wsu.edu/wp-extension/uploads/sites/2053/2021/06/Smoking-Fish-at-Home-Safely-PNW0238.pdf",
           "label": "Pacific Northwest Extension — Smoking Fish at Home—Safely"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Measure the thickest piece"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Insert a food thermometer into the thickest portion.",
+            "Follow the full UAF smoking schedule until the fish reaches 160°F internally.",
+            "Hold the internal temperature at 160°F or higher for at least 30 minutes."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "If the grill cannot finish the job"
+        },
+        {
+          "type": "paragraph",
+          "text": "The UAF method includes a 300°F oven finish. Follow its full instructions and maintain the same measured internal temperature and hold time. Appearance, flaking and elapsed time are not substitutes for the thermometer."
+        }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-alaskan-sockeye-salmon"
       ]
     },
     {
       "title": "Brining fish",
-      "body": "Use only suitable pure salt for fish brines: kosher, vacuum-dried, dairy, pickling/canning or flake salt. University of Alaska Fairbanks advises avoiding rock salt, sea salt and iodized salt for brines, and avoiding curing salts/nitrites under home conditions because even distribution is difficult. Chill brine to 38°F or below. Use a fresh brine for each batch; never reuse it. The UAF guide gives a recommended brine of 1½ pounds salt per gallon of water and a 3:1 brine-to-fish ratio by weight.",
+      "body": "A measured brine seasons sockeye evenly and is part of the UAF hot-smoking method.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
           "label": "University of Alaska Fairbanks — Smoking Fish at Home"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Mix the brine"
+        },
+        {
+          "type": "list",
+          "items": [
+            "1½ lb pure non-iodized salt per gallon of water",
+            "3 parts brine to 1 part fish by weight",
+            "Chill brine to 38°F or below"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Choose your salt"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use pure kosher, pickling/canning, dairy, vacuum-dried or flake salt suitable for brining. UAF advises against rock salt, sea salt, iodized salt and home use of curing salts or nitrites."
+        },
+        {
+          "type": "heading",
+          "text": "Time the batch"
+        },
+        {
+          "type": "table",
+          "caption": "UAF brining method",
+          "columns": [
+            "Brine time",
+            "After brining"
+          ],
+          "rows": [
+            [
+              "20 minutes to under 1 hour",
+              "Rinse"
+            ],
+            [
+              "1–3 hours",
+              "Soak in fresh water for 30–60 minutes"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use fresh brine for each batch. Follow the full sockeye recipe for drying and smoking; do not substitute a signature rub for the brine."
+        }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-alaskan-sockeye-salmon"
       ]
     },
     {
@@ -551,7 +966,7 @@
     },
     {
       "title": "Make your own smoked seasoning blends",
-      "body": "Smoke dry spices separately so you can adjust each flavor in your finished rub. Mix small batches, label the wood and date, and store dry and airtight. The five signature rubs in Smoked Spices & Peppercorns are finishing and cooking seasonings, not curing mixtures or fish brines.",
+      "body": "Smoke spices individually so you can control the balance of each rub.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -561,6 +976,39 @@
       ],
       "relatedRecipes": [
         "cold-smoked-dry-spices"
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Mix a small test batch"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choose dry spices and smoke them separately using the master recipe.",
+            "Measure the blend in parts by volume; use teaspoons for a small trial.",
+            "Taste on a familiar dish and adjust one ingredient at a time.",
+            "Label the blend, wood and date. Store dry and airtight."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Five blends to explore"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Steakhouse — pepper, garlic and onion",
+            "Sweet BBQ — brown sugar and paprika",
+            "Sweet Heat — brown sugar, paprika and cayenne",
+            "Smoky Garlic — garlic, onion and pepper",
+            "Salmon finishing blend — brown sugar, pepper, garlic and dill"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The master recipe contains the exact ratios. These are cooking and finishing seasonings, not curing mixtures or fish brines."
+        }
       ]
     },
     {
@@ -883,7 +1331,7 @@
     },
     {
       "title": "Build your smoked pantry",
-      "body": "Make small batches of smoked butter, salt, dry spices, sugar, olive oil, nuts and chocolate using the corresponding recipes. Use them in ordinary recipes instead of smoking the whole dish. Try smoked butter in oven-baked party mix or mashed potatoes; smoked salt on popcorn; smoked paprika on deviled eggs; smoked sugar in dry rubs; smoked nuts and chocolate in ice cream. Start with one smoked ingredient and adjust to taste. These are original serving ideas, not tested preservation methods. Follow each ingredient's recipe-specific storage instructions and the finished dish's safe handling requirements. Never substitute flavor seasonings for curing salts or alter validated brine formulas.",
+      "body": "A little smoke goes a long way. Keep a few smoked staples on hand and add wood-fired flavor to your everyday recipes without firing up the grill every time.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -894,6 +1342,75 @@
           "url": "https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf",
           "label": "A-MAZE-N smoker manual — cold smoking overview"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Start with these staples"
+        },
+        {
+          "type": "table",
+          "caption": "Pantry ideas",
+          "columns": [
+            "Ingredient",
+            "Try it in"
+          ],
+          "rows": [
+            [
+              "Smoked salt",
+              "Popcorn, steak, baked potatoes"
+            ],
+            [
+              "Smoked butter",
+              "Mashed potatoes, oven-baked Chex Mix, corn"
+            ],
+            [
+              "Smoked paprika",
+              "Deviled eggs, chili, BBQ rubs"
+            ],
+            [
+              "Smoked garlic and onion",
+              "Party mix, burgers, dry rubs"
+            ],
+            [
+              "Smoked sugar",
+              "BBQ rubs, cookies, bourbon pecan sauce"
+            ],
+            [
+              "Smoked olive oil",
+              "Finishing vegetables or bread"
+            ],
+            [
+              "Smoked nuts and chocolate",
+              "Homemade ice cream, candy, snack mixes"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Build flavor gradually"
+        },
+        {
+          "type": "paragraph",
+          "text": "Replace one ordinary ingredient with its smoked counterpart. Taste before adding another. Keep a small unsmoked portion for comparison."
+        },
+        {
+          "type": "heading",
+          "text": "Keep a rotation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Label the wood and batch date. Make small batches and follow each recipe's storage guidance. Freeze suitable ingredients in useful portions. Smoked seasonings are for flavor, not substitutes for curing salts or tested brine formulas."
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-sea-salt",
+        "cold-smoked-butter",
+        "cold-smoked-dry-spices",
+        "cold-smoked-sugar",
+        "cold-smoked-olive-oil",
+        "cold-smoked-ready-to-eat-nuts",
+        "cold-smoked-chocolate"
       ]
     }
   ]
