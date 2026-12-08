@@ -49,3 +49,7 @@ Traeger Kitchen Smoked Salmon Spread supplies the ingredient ratio (6 oz smoked 
 
 ## Cold-smoked sea salt
 Pit Boss Kitchen documents a smoke-tube method at 80°F or below, 20–40 minutes, stirring every 10–15 minutes, with apple, hickory or mesquite and sealed storage. This is a flavor method for dry salt, not a general safety temperature for perishable foods. Source: https://www.pitboss-grills.com/pages/recipes/smoked-sea-salt
+
+
+## Cold-smoking expansion
+Pit Boss general guide supports powered-off grill tube smoking of nuts, ice and olive oil at or below 80°F; it does not specify individual durations. Entries identify short trials as suggested flavor experiments, not validated processes. Yoder cheese method adapted with FDA refrigeration and cumulative exposure limits; no extended vacuum aging. Sources: https://www.pitboss-grills.com/blogs/blog/4-cold-smoke-recipes-to-try ; https://www.yodersmokers.com/2024/10/how-to-cold-smoke-cheese-2/ ; https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety

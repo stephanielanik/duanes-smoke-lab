@@ -200,6 +200,167 @@
           "label": "Pit Boss Kitchen — Smoked Sea Salt"
         }
       ]
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-cheese",
+      "title": "Cold-Smoked Cheese & String Cheese",
+      "category": "Cheese",
+      "wood": "Apple",
+      "description": "A conservative adaptation of the Yoder tube method for pasteurized cheese. Start with a small batch.",
+      "equipment": "Compatible grill, smoke tube, clean mesh basket, ice pan, food and chamber thermometers.",
+      "ingredients": "Commercially produced pasteurized cheddar, Gouda, Swiss, Pepper Jack or mozzarella string cheese\nFood-grade pellets",
+      "steps": "1. Chill cheese and prepare clean equipment. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Unwrap sticks or cut blocks into manageable pieces. Space apart on the mesh basket above and away from the smoke source.\n3. Use an ice pan as needed and monitor food temperature. Aim to keep cheese at 40°F or below. Start with a short 20–30 minute flavor trial, not a validated processing time. Stop sooner if temperature control fails.\n4. Refrigerate immediately in a clean covered container.",
+      "criticalSafety": "Cold smoking does not kill pathogens. Keep cheese at 40°F or below where possible. Count all preparation, smoking and serving time above 40°F together; discard if it reaches two hours (one hour if air exceeds 90°F), or if time is unknown. Do not use smoke or vacuum sealing to extend storage life.",
+      "storage": "Refrigerate at 40°F or below; follow original package storage guidance, use promptly, and do not extend shelf life because of smoking.",
+      "servingIdeas": "String cheese: apple or cherry. Cheddar: hickory. Gouda: cherry. Swiss: maple. Pepper Jack: pecan. Try grilled cheese or a snack board.",
+      "pelletRecommendations": [
+        {
+          "wood": "Apple",
+          "intensity": 1
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        },
+        {
+          "wood": "Maple",
+          "intensity": 1
+        },
+        {
+          "wood": "Hickory",
+          "intensity": 4
+        },
+        {
+          "wood": "Pecan",
+          "intensity": 3
+        }
+      ],
+      "notes": "Yoder describes 1–2 hours in its own grill; the shorter trial here is a conservative flavor experiment, not a tested equivalent. No extended vacuum aging.",
+      "sources": [
+        {
+          "url": "https://www.yodersmokers.com/2024/10/how-to-cold-smoke-cheese-2/",
+          "label": "Yoder — Tube-smoked cheese"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety",
+          "label": "FDA — Refrigeration and time limits"
+        },
+        {
+          "url": "https://www.yodersmokers.com/2019/05/how-to-cold-smoke-cheese/",
+          "label": "Yoder — Ice-assisted temperature control"
+        }
+      ]
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-ready-to-eat-nuts",
+      "title": "Cold-Smoked Pistachios, Macadamias & Mixed Nuts",
+      "category": "Snacks",
+      "wood": "Pecan",
+      "description": "Flavor-only experiment with commercially roasted ready-to-eat nuts.",
+      "equipment": "Compatible grill, smoke tube, clean mesh basket or shallow pan.",
+      "ingredients": "Commercially roasted ready-to-eat pistachios, macadamias or mixed nuts\nOptional dry seasoning\nFood-grade pellets",
+      "steps": "1. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Spread ready-to-eat nuts in a shallow layer.\n3. Keep chamber at or below 80°F as in the Pit Boss general cold-smoke guide. Begin with a short flavor trial, checking at 15 minutes; this is a suggested experiment, not a published nut-specific duration.\n4. Remove, cool if needed and package in a clean dry container.",
+      "criticalSafety": "Use ready-to-eat nuts only. Cold smoke is not a pathogen kill step. Prevent cross-contamination and keep nuts dry. Label tree nut and other allergens when sharing.",
+      "storage": "Follow original package storage guidance; keep dry and sealed. No extended shelf life is established.",
+      "servingIdeas": "Pistachios with pecan or hickory; macadamias with maple; mixed nuts with maple-hickory-cherry. Try dry garlic or pepper seasoning.",
+      "pelletRecommendations": [
+        {
+          "wood": "Pecan",
+          "intensity": 3
+        },
+        {
+          "wood": "Maple",
+          "intensity": 1
+        },
+        {
+          "wood": "Hickory",
+          "intensity": 4
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pitboss-grills.com/blogs/blog/4-cold-smoke-recipes-to-try",
+          "label": "Pit Boss — Cold smoking guide"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety",
+          "label": "FDA — Refrigeration and time limits"
+        }
+      ]
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-ice",
+      "title": "Duane's Smoke Rocks",
+      "category": "Beverages",
+      "wood": "Cherry",
+      "description": "Smoke-infused ice for whiskey or other drinks.",
+      "equipment": "Compatible grill, smoke tube, clean shallow food-safe pan, clean ice molds.",
+      "ingredients": "Ice made from potable water\nFood-grade pellets",
+      "steps": "1. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Place ice in a clean shallow pan away from ash and the tube.\n3. Keep chamber at or below 80°F. Start with a brief smoke exposure and adjust future batches to taste; the cited general guide does not specify duration.\n4. Transfer melted ice to clean molds and freeze promptly.",
+      "criticalSafety": "Use potable water and sanitized food-contact equipment. Freezing does not sanitize contaminated water. Discard if ash or other contamination enters the pan.",
+      "storage": "Keep frozen in a clean sealed container.",
+      "servingIdeas": "A large cube in whiskey on the rocks, an Old Fashioned, iced tea or lemonade.",
+      "pelletRecommendations": [
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        },
+        {
+          "wood": "Maple",
+          "intensity": 1
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pitboss-grills.com/blogs/blog/4-cold-smoke-recipes-to-try",
+          "label": "Pit Boss — Cold smoking guide"
+        }
+      ]
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-olive-oil",
+      "title": "Smoke-Infused Olive Oil",
+      "category": "Seasonings",
+      "wood": "Apple",
+      "description": "A small batch of plain olive oil flavored with smoke.",
+      "equipment": "Compatible grill, smoke tube, clean dry shallow food-safe dish.",
+      "ingredients": "Plain commercially bottled olive oil\nFood-grade pellets",
+      "steps": "1. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Pour a small amount of oil into a clean dry shallow dish.\n3. Keep chamber at or below 80°F and try a brief exposure; adjust future batches to taste. The general source does not specify a duration.\n4. Transfer to a clean dry sealed container.",
+      "criticalSafety": "Use plain oil only. Do not add fresh garlic, herbs or other moist ingredients for storage. Avoid water and ash contamination. Smoking does not establish a new shelf life.",
+      "storage": "Make small batches for prompt use; follow original oil storage instructions. No validated shelf life for the modified oil is claimed.",
+      "servingIdeas": "Drizzle on grilled vegetables, steak or bread; add to salad dressing immediately before serving.",
+      "pelletRecommendations": [
+        {
+          "wood": "Apple",
+          "intensity": 1
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pitboss-grills.com/blogs/blog/4-cold-smoke-recipes-to-try",
+          "label": "Pit Boss — Cold smoking guide"
+        }
+      ]
     }
   ]
 }

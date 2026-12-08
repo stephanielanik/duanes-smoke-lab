@@ -65,6 +65,36 @@
       "food": "Sea salt",
       "wood": "Mesquite",
       "note": "Suggested by Pit Boss Kitchen; flavor preference only."
+    },
+    {
+      "food": "String cheese",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Cheddar",
+      "wood": "Hickory",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Gouda",
+      "wood": "Cherry",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Smoked ice",
+      "wood": "Cherry",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Smoked ice",
+      "wood": "Maple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Olive oil",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing; not a safety rating."
     }
   ],
   "safety": [
