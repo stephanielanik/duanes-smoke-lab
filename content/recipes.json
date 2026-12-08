@@ -1,5 +1,89 @@
 {
   "schemaVersion": 1,
-  "reviewStatus": "pending",
-  "recipes": []
+  "reviewStatus": "reviewed",
+  "recipes": [
+    {
+      "id": "cherry-black-pepper-smoked-cream-cheese",
+      "title": "Cherry & Black Pepper Smoked Cream Cheese",
+      "category": "Appetizers",
+      "wood": "Cherry",
+      "description": "A warm, soft smoked-cream-cheese appetizer topped with cherry preserves. This is a hot-smoked recipe, not cold smoking.",
+      "equipment": "Pellet grill capable of maintaining the recipe temperature; small foil-lined baking sheet or cast-iron pan; clean serving plate; refrigerator.",
+      "ingredients": "1 (8-ounce) block cream cheese\n1 teaspoon olive oil\n1/2 teaspoon freshly ground black pepper\n1/4 cup cherry preserves\nCrackers or crostini, for serving",
+      "steps": "1. Preheat the pellet grill, lid closed, to 200°F; allow about 15 minutes.\n2. Place the cream cheese on a foil-lined baking sheet or in a cast-iron pan. Score shallow crosshatch cuts about 1/2 inch deep into the top.\n3. Brush with olive oil and sprinkle with black pepper.\n4. Place the pan on the grill grates, close the lid and smoke for 2 hours using cherry pellets.\n5. Top with cherry preserves. If the preserves are cold, warm them briefly on the cheese on the grill, or serve them on the side.\n6. Serve warm with crackers. Keep the cheese refrigerated before preparation; do not leave the finished perishable appetizer at room temperature for more than 2 hours (1 hour above 90°F). Refrigerate leftovers promptly.",
+      "parameters": "Grill set point: 200°F.\nRecipe cook time: 2 hours.\nThis is the Traeger Kitchen recipe as published; it is not a validated process for preservation or shelf-stable storage. Follow the pellet grill manufacturer's operating instructions.",
+      "storage": "Cream cheese is perishable. Keep refrigerated at 40°F or below before preparation. After serving, refrigerate promptly; discard food left out more than 2 hours, or more than 1 hour when ambient temperature is above 90°F. The smoke step does not preserve the cheese. Source: FDA seafood/perishable-food serving guidance for the time-temperature rule; use standard perishable-food handling.",
+      "notes": "Source recipe specifies 1 block (8 oz), olive oil, black pepper, cherry preserves, crackers/crostini, 200°F and 2 hours. Experiment later with other toppings only after keeping the same safe handling practices.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.traeger.com/recipes/smoked-cheese",
+          "label": "Traeger Kitchen — Cherry and Black Pepper Smoked Cream Cheese"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "label": "FDA — Perishable food serving time limits"
+        }
+      ]
+    },
+    {
+      "id": "hot-smoked-alaskan-sockeye-salmon",
+      "title": "Hot-Smoked Alaskan Sockeye Salmon",
+      "category": "Fish",
+      "wood": "Alder",
+      "description": "A home hot-smoking method suitable for salmon. Brining and smoke add flavor, but the fish is not shelf-stable; the required measured heat treatment and cold storage are essential.",
+      "equipment": "Pellet grill or fish smoker capable of the described temperature process; refrigerator thermometer; clean non-reactive brining container; clean rack; instant-read or probe food thermometer; sanitized utensils and trays.",
+      "ingredients": "Good-quality sockeye salmon fillets, skin on\nKosher, pickling/canning, dairy or other pure non-iodized salt suitable for brining\nFresh potable water\nOptional flavor additions to the brine: brown sugar and/or the spices listed in the University of Alaska Fairbanks publication\nAlder pellets intended for food smoking",
+      "steps": "1. Thaw frozen salmon in the refrigerator. Keep fish cold during preparation. Use only good-quality fish; smoking will not improve poor-quality or freezer-burned fish.\n2. Clean and prepare the fish hygienically. Keep raw fish, hands, boards, knives and trays separate from cooked/ready-to-eat foods. Cut pieces uniformly. The University of Alaska Fairbanks home-smoking guide describes pieces no more than 1 inch thick and warns against pieces thinner than 1 inch for its process; follow that guide rather than improvising piece thickness.\n3. Prepare a fresh brine from the University of Alaska Fairbanks FNH-00325 instructions: 1 1/2 pounds salt per gallon of water. Chill brine to 38°F or below before use. Use a brine-to-fish ratio of 3:1 by weight. Brine for 20 minutes to 3 hours according to the desired salt level; do not reuse brine. If brining for an hour or longer, freshen by soaking in fresh water for 30 to 60 minutes; for less than an hour, rinse to remove excess brine.\n4. Refrigerate fish during equilibration and initial drying, below 38°F. The UAF guide notes equilibration can take 2 to 24 hours depending on thickness (6 to 8 hours for a 1-inch fillet). Do not leave fish unattended in a warm smoker while forming a pellicle; follow the source's limits and minimize warm drying time.\n5. Hot-smoke using a measured process. Insert a food thermometer into the thickest portion. The UAF home-smoking guidance requires the fish's internal temperature to reach 160°F and remain there for at least 30 minutes. The smoker set point and elapsed time alone do not establish doneness. If the grill cannot maintain the required heat treatment, the UAF guide describes transferring fish to a 300°F oven for the final heat treatment, ensuring the thickest part remains at 160°F for at least 30 minutes.\n6. Use clean, sanitized utensils and trays for cooked fish. Do not place cooked fish on surfaces that held raw fish.\n7. Refrigerate or freeze the finished fish promptly. Never treat brining, smoke, vacuum packaging or appearance as a preservation step. Keep refrigerated or frozen; never store at room temperature.",
+      "parameters": "Critical home-smoking endpoint from University of Alaska Fairbanks FNH-00325: internal fish temperature 160°F for at least 30 minutes, measured in the thickest portion with a food thermometer.\nUAF recommends holding raw/prepared fish below 38°F; chill brine to 38°F or below; brining and equilibration details are stated in the steps.\nDo not use a fixed grill cook time as a substitute for measuring internal temperature. UAF describes overall smoking cycles of 6 to 15 hours depending on product, but the measured internal endpoint controls.",
+      "storage": "Smoked fish is perishable and is not made shelf-stable by ordinary brining or smoking. Keep chilled and refrigerate below 38°F per UAF's smoked-fish guidance; UAF also warns that even vacuum-packaged smoked fish must remain refrigerated or frozen and must never be kept at room temperature. For longer storage, freeze. The UAF guide gives quality guidance of 2 to 3 months for properly protected smoked salmon in the freezer; that is a quality window, not permission to store thawed fish warm. For serving, FDA says never leave seafood/perishable food out more than 2 hours, or 1 hour above 90°F.",
+      "notes": "Alder is included as a suggested flavor pairing for salmon, not as a safety requirement. Recipe content is based on University of Alaska Fairbanks home-smoking guidance and its salt-brine instructions. No cold-smoked or ready-to-eat raw salmon directions are provided. Do not can this recipe using an ordinary recipe; smoked-fish canning requires a separate tested pressure-canning process.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks Cooperative Extension — Smoking Fish at Home (FNH-00325)"
+        },
+        {
+          "url": "https://wpcdn.web.wsu.edu/wp-extension/uploads/sites/2053/2021/06/Smoking-Fish-at-Home-Safely-PNW0238.pdf",
+          "label": "Pacific Northwest Extension — Smoking Fish at Home—Safely (PNW 238)"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "label": "FDA — Selecting and Serving Fresh and Frozen Seafood Safely"
+        }
+      ]
+    },
+    {
+      "id": "smoked-salmon-dill-spread",
+      "title": "Hot-Smoked Salmon & Dill Spread",
+      "category": "Appetizers",
+      "wood": "Alder",
+      "description": "A chilled spread made with fully hot-smoked salmon. Prepare the salmon using the reviewed hot-smoked sockeye recipe first; this spread does not cook or preserve the fish.",
+      "equipment": "Mixer or mixing bowl; clean utensils; refrigerator; covered food-safe container.",
+      "ingredients": "6 ounces fully cooked, chilled hot-smoked salmon\n8 ounces cream cheese\n1/2 cup sour cream\n1 tablespoon fresh lemon juice\n1 1/2 teaspoons fresh dill, roughly chopped\n1 1/2 teaspoons drained horseradish\n1/2 teaspoon kosher salt\n1/4 teaspoon freshly ground black pepper",
+      "steps": "1. Prepare and fully cook the salmon using the reviewed Hot-Smoked Alaskan Sockeye Salmon recipe. Chill it promptly and keep it refrigerated.\n2. Beat the cream cheese until smooth.\n3. Add sour cream, lemon juice, dill, horseradish, salt and pepper; mix until combined.\n4. Flake the chilled smoked salmon and fold it into the mixture. Leave larger flakes or break them smaller, as preferred.\n5. Keep refrigerated until serving. Use clean utensils and do not leave the spread at room temperature for more than 2 hours (1 hour above 90°F).",
+      "parameters": "No additional smoking step. The salmon ingredient must already have been fully hot-smoked and heat-treated according to the linked UAF method.",
+      "storage": "This is a perishable cream-cheese, sour-cream and fish mixture. Keep refrigerated at 40°F or below and return to refrigeration promptly after serving. FDA's general serving guidance says do not leave seafood or other perishable foods out longer than 2 hours, or 1 hour above 90°F. Do not vacuum package for room-temperature storage.",
+      "notes": "The ingredient proportions and mixing steps are based on Traeger Kitchen's Smoked Salmon Spread recipe. Use only previously cooked, properly chilled salmon. It is not a recipe for cold-smoked raw salmon.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.traeger.com/recipes/smoked-salmon-spread",
+          "label": "Traeger Kitchen — Smoked Salmon Spread"
+        },
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "label": "FDA — Seafood safety and serving"
+        }
+      ]
+    }
+  ]
 }

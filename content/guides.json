@@ -1,6 +1,152 @@
 {
   "schemaVersion": 1,
-  "equipment": [],
-  "safety": [],
-  "woodPairings": []
+  "woodPairings": [
+    {
+      "food": "Sockeye salmon",
+      "wood": "Alder",
+      "note": "A traditional, mild wood pairing for salmon; flavor preference only, not a food-safety control."
+    },
+    {
+      "food": "Sockeye salmon",
+      "wood": "Apple",
+      "note": "Fruitwood option for a lighter smoke profile; flavor suggestion only."
+    },
+    {
+      "food": "Cream cheese",
+      "wood": "Cherry",
+      "note": "Traeger Kitchen uses cherry pellets in its cherry and black pepper cream-cheese recipe."
+    },
+    {
+      "food": "Cream cheese",
+      "wood": "Apple",
+      "note": "Milder fruitwood option described by Traeger as suitable for cream cheese."
+    },
+    {
+      "food": "Pistachios",
+      "wood": "Pecan",
+      "note": "Suggested flavor experiment; not yet a validated recipe."
+    },
+    {
+      "food": "Macadamia nuts",
+      "wood": "Maple",
+      "note": "Suggested flavor experiment; not yet a validated recipe."
+    },
+    {
+      "food": "Chex Mix",
+      "wood": "Maple-Hickory-Cherry",
+      "note": "Suggested flavor experiment; not yet a validated recipe."
+    }
+  ],
+  "safety": [
+    {
+      "title": "Smoke is flavor, not preservation",
+      "body": "Ordinary home smoking and light brining do not make fish shelf-stable. Harmful bacteria, including Clostridium botulinum, can remain a concern. Keep smoked fish refrigerated or frozen, including vacuum-packaged fish. Never store it at room temperature. Do not create a shelf-life claim from smoke color, taste, salt level or vacuum packaging.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        },
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/mailing-alaska-fish.php",
+          "label": "University of Alaska Fairbanks — Mailing Alaska Fish"
+        }
+      ]
+    },
+    {
+      "title": "Keep seafood cold during preparation and storage",
+      "body": "FDA says store seafood in a clean refrigerator at 40°F or below. University of Alaska Fairbanks recommends holding fish below 38°F during smoking preparation and keeping its smoked-fish products refrigerated below 38°F or frozen. Use a refrigerator thermometer; do not assume the dial setting equals the actual temperature. Thaw frozen seafood in the refrigerator, or in a sealed bag in cold water when it will be cooked immediately. Do not thaw fish on the counter.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "label": "FDA — Selecting and Serving Fresh and Frozen Seafood Safely"
+        },
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        }
+      ]
+    },
+    {
+      "title": "Prevent raw-to-cooked cross-contamination",
+      "body": "Wash hands after handling raw fish. Wash cutting boards, dishes, utensils and countertops with soap and hot water between raw seafood and ready-to-eat food; sanitize nonporous surfaces as appropriate. Use separate clean trays, tongs and serving platters for finished smoked fish. Never place cooked fish on a surface that held raw fish without cleaning and sanitizing it first.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "label": "FDA — Seafood handling and separation for safety"
+        },
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        }
+      ]
+    },
+    {
+      "title": "Cold-smoked fish is not cooked",
+      "body": "Cold smoking keeps fish below 90°F and produces raw smoked fish. It does not provide the pathogen-reducing heat treatment used in hot smoking and can allow bacteria to grow. University of Alaska Fairbanks warns that the entire cold-smoking process takes place in the 40°F to 140°F danger zone. This app does not provide a beginner home cold-smoked salmon recipe. Do not assume ordinary home freezer history, brining or smoking makes wild-caught salmon safe to eat raw or cold-smoked.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        },
+        {
+          "url": "https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-5-Download.pdf",
+          "label": "FDA — Fish and Fishery Products Hazards and Controls Guidance, Chapter 5"
+        }
+      ]
+    },
+    {
+      "title": "Serve perishable food promptly",
+      "body": "FDA says seafood and other perishable foods should not remain out of refrigeration for more than 2 hours, or more than 1 hour when outside temperatures are above 90°F. Keep chilled smoked fish and cream-cheese spreads cold during serving; use ice or return food to refrigeration promptly.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "label": "FDA — Serving seafood safely"
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "title": "Food thermometer and measuring the fish",
+      "body": "For hot-smoked fish, insert a food thermometer into the thickest part of the fish. The University of Alaska Fairbanks home-smoking guidance calls for the internal temperature to reach 160°F and remain there at least 30 minutes. Do not use grill set point, elapsed time, appearance or flaking alone as a substitute for measuring the internal fish temperature. If the grill cannot achieve the required heat treatment, the UAF publication gives a specific oven-finish alternative; follow that publication's full instructions.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        },
+        {
+          "url": "https://wpcdn.web.wsu.edu/wp-extension/uploads/sites/2053/2021/06/Smoking-Fish-at-Home-Safely-PNW0238.pdf",
+          "label": "Pacific Northwest Extension — Smoking Fish at Home—Safely"
+        }
+      ]
+    },
+    {
+      "title": "Brining fish",
+      "body": "Use only suitable pure salt for fish brines: kosher, vacuum-dried, dairy, pickling/canning or flake salt. University of Alaska Fairbanks advises avoiding rock salt, sea salt and iodized salt for brines, and avoiding curing salts/nitrites under home conditions because even distribution is difficult. Chill brine to 38°F or below. Use a fresh brine for each batch; never reuse it. The UAF guide gives a recommended brine of 1½ pounds salt per gallon of water and a 3:1 brine-to-fish ratio by weight.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        }
+      ]
+    },
+    {
+      "title": "Pellet grill and smoke tube",
+      "body": "Use the pellet grill and smoke tube only as directed by their own manufacturer manuals. The smoke tube is for adding smoke; it does not provide the measured hot-smoking heat treatment needed for fish. Never treat a smoke tube alone as a cooking or preservation appliance. The grill must be able to maintain the heat needed to bring the thickest part of fish to the required internal temperature. Confirm the exact grill model and tube manufacturer before adding model-specific instructions.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "University of Alaska Fairbanks — Smoking Fish at Home"
+        }
+      ]
+    }
+  ]
 }
