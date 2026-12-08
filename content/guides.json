@@ -140,6 +140,76 @@
       "food": "Granulated sugar",
       "wood": "Apple",
       "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "String cheese",
+      "wood": "Cherry",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "String cheese",
+      "wood": "Maple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Cheddar",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Gouda",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Swiss",
+      "wood": "Maple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Pepper Jack",
+      "wood": "Pecan",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Pistachios",
+      "wood": "Hickory",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Macadamia nuts",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Party mix",
+      "wood": "Maple-Hickory-Cherry",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Party mix",
+      "wood": "Hickory",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Pretzels",
+      "wood": "Pecan",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Brown sugar",
+      "wood": "Maple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Smoked ice",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Sockeye salmon",
+      "wood": "Maple",
+      "note": "Suggested flavor pairing; not a safety rating."
     }
   ],
   "safety": [
@@ -395,6 +465,17 @@
         {
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
           "label": "FDA — Outdoor food handling"
+        }
+      ]
+    },
+    {
+      "title": "Duane's equipment and tray setup",
+      "body": "Your equipment: Blaz'n Grid Iron pellet grill, 12-inch smoke tube, 15 × 11-inch stainless mesh tray, Lumber Jack pellet sampler and food thermometer. The tray fits within the manufacturer's listed 36 × 19.5-inch cooking surface; check actual clearances before lighting. Use the mesh tray for cheese, nuts and dry snacks; use solid shallow food-safe pans for salt, sugar, spices, oil and ice. For chocolate or chilled cheese, use a separate ice pan without allowing meltwater to contact food. Use outdoors, keep exhaust unobstructed and follow both equipment manuals. Powered-off tube operation has not been confirmed by the grill manufacturer; check the manual before use. Keep the tube stable and away from food, grease and heat-sensitive components. Monitor the session throughout.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://mgrills.com/products/grid-iron",
+          "label": "M Grills — Grid Iron specifications"
         }
       ]
     }
