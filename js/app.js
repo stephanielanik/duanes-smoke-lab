@@ -1,6 +1,6 @@
 import {
   backupCounts, blankRecord, decodeBackup, encodeBackup, experimentFields, fixtureRecipe,
-  recipeFields, remainingSeconds, reviewedRecipes, themes, webUrl
+  recipeFields, remainingSeconds, reviewedRecipes, smokingMethods, themes, webUrl
 } from './data.js';
 import { openStorage, readPhotos, readStorage, writeStorage } from './storage.js';
 import {
@@ -72,6 +72,7 @@ function libraryView() {
   const search = el('input', { type: 'search', placeholder: 'Search recipes' });
   const choices = key => [['', 'All'], ...[...new Set(recipes.map(item => item[key]).filter(Boolean))]
     .sort().map(value => [value, value])];
+  const method = select('method', [['', 'All methods'], ...Object.entries(smokingMethods)]);
   const category = select('category', choices('category'));
   const wood = select('wood', choices('wood'));
   const favorites = check('Favorites only');
@@ -84,6 +85,7 @@ function libraryView() {
   function filter() {
     const query = search.value.trim().toLowerCase();
     const visible = recipes.filter(recipe =>
+      (!method.value || recipe.method === method.value) &&
       (!category.value || recipe.category === category.value) &&
       (!wood.value || recipe.wood === wood.value) &&
       (!favorites.firstElementChild.checked || snapshot.data.favorites.includes(keyFor(recipe))) &&
@@ -102,10 +104,11 @@ function libraryView() {
     }))] : [p(recipes.length ? 'No recipes match these filters.' : 'The reviewed library is pending. Add a personal recipe to get started.')]));
   }
   search.addEventListener('input', filter);
-  for (const control of [category, wood, favorites]) control.addEventListener('change', filter);
+  for (const control of [method, category, wood, favorites]) control.addEventListener('change', filter);
   filter();
   return [actions(link('New personal recipe', 'recipe-edit', true), collection),
-    el('div', { class: 'fields' }, field('Search', search), field('Category', category), field('Wood', wood)),
+    el('div', { class: 'fields' }, field('Search', search), field('Smoking method', method),
+      field('Category', category), field('Wood', wood)),
     favorites, results];
 }
 
@@ -162,7 +165,8 @@ function experimentView(record) {
     ...experimentBody(record),
     actions(button('Create personal recipe', () => {
       draft = blankRecord(recipeFields, {
-        title: record.title, wood: record.wood, ingredients: [record.food, record.seasoning].filter(Boolean).join('\n'),
+        title: record.title, method: record.method, wood: record.wood,
+        ingredients: [record.food, record.seasoning].filter(Boolean).join('\n'),
         parameters: [record.duration && 'Recorded duration: ' + record.duration,
           record.temperature && 'Recorded temperature: ' + record.temperature].filter(Boolean).join('\n'),
         notes: [record.notes, record.next && 'Next changes: ' + record.next].filter(Boolean).join('\n\n'),

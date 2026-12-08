@@ -1,5 +1,5 @@
 # Duane's Smoke Lab
-A personalized iPhone-first cold-smoking recipe and experimentation companion, created as a Christmas gift. Experiment. Smoke. Share.
+A personalized iPhone-first cold- and hot-smoking recipe and experimentation companion, created as a Christmas gift. Experiment. Smoke. Share.
 Development specifications: [AGENTS.md](AGENTS.md), [REQUIREMENTS.md](REQUIREMENTS.md), [ROADMAP.md](ROADMAP.md), [design](docs/DESIGN.md), [food safety](docs/FOOD_SAFETY.md).
 Status: core app in development. Approved branding is integrated. Reviewed recipes and guidance are pending. Proposed hosting: GitHub Pages or equivalent static HTTPS host, subject to owner approval of visibility.
 
@@ -24,7 +24,7 @@ When updating bundled files, update the cache version and asset list in
 `sw.js`. A new worker takes over after clients of the previous version close.
 Keep the IndexedDB version and backup schema stable unless a change requires
 an explicit migration. Version 1 initializes a fresh database and rejects
-unsupported backup versions.
+unsupported backup versions. The optional smoking method is compatible with existing version 1 records and backups.
 
 ## Release checks
 

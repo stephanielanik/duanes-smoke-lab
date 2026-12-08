@@ -2,20 +2,21 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   backupCounts, blankRecord, decodeBackup, emptyData, encodeBackup,
-  recipeFields, remainingSeconds, reviewedRecipes, validateData
+  experimentFields, recipeFields, remainingSeconds, reviewedRecipes, validateData
 } from '../js/data.js';
 
 test('backup preserves photos, favorites, settings and recipe data', () => {
   const data = emptyData();
   const recipe = blankRecord(recipeFields, {
-    title: '<b>Paper swatches</b>',
+    title: '<b>Paper swatches</b>', method: 'hot',
     photos: ['data:image/png;base64,aGVsbG8=']
   });
   data.recipes.push(recipe);
+  data.experiments.push(blankRecord(experimentFields, { title: 'Layout trial', method: 'cold' }));
   data.favorites.push('personal:' + recipe.id);
   data.settings.theme = 'dark';
   assert.deepEqual(decodeBackup(encodeBackup(data)), data);
-  assert.deepEqual(backupCounts(data), { recipes: 1, experiments: 0, favorites: 1, photos: 1 });
+  assert.deepEqual(backupCounts(data), { recipes: 1, experiments: 1, favorites: 1, photos: 1 });
 });
 
 test('reject malformed backups, future versions and unsafe photo URLs', () => {
@@ -47,4 +48,35 @@ test('timer derives remaining seconds from wall-clock time', () => {
   assert.equal(remainingSeconds(11_000, 9_999), 2);
   assert.equal(remainingSeconds(11_000, 11_001), 0);
   assert.equal(remainingSeconds(null, 9_999), 0);
+});
+
+test('legacy version 1 records and backups retain an unspecified smoking method', () => {
+  const data = emptyData();
+  const recipe = blankRecord(recipeFields, { title: 'Old layout' });
+  const experiment = blankRecord(experimentFields, { title: 'Old trial' });
+  delete recipe.method;
+  delete experiment.method;
+  data.recipes.push(recipe);
+  data.experiments.push(experiment);
+  const stored = validateData(data);
+  const restored = decodeBackup(JSON.stringify({ format: 'duanes-smoke-lab', data }));
+  assert.deepEqual(stored, restored);
+  assert.deepEqual(restored.recipes[0], { ...recipe, method: '' });
+  assert.deepEqual(restored.experiments[0], { ...experiment, method: '' });
+  recipe.method = 'steam';
+  assert.throws(() => validateData(data), /Invalid smoking method/);
+});
+
+test('catalog entries support both methods and a missing legacy method', () => {
+  const recipe = {
+    title: 'Paper swatches', reviewStatus: 'reviewed', sources: [{ url: 'https://example.invalid' }]
+  };
+  const recipes = [
+    { ...recipe, id: 'cold', method: 'cold' },
+    { ...recipe, id: 'hot', method: 'hot' },
+    { ...recipe, id: 'unknown' },
+    { ...recipe, id: 'invalid', method: 'toString' }
+  ];
+  assert.deepEqual(reviewedRecipes({ schemaVersion: 1, recipes }).map(entry => [entry.id, entry.method]),
+    [['cold', 'cold'], ['hot', 'hot'], ['unknown', '']]);
 });

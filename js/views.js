@@ -1,4 +1,4 @@
-import { experimentFields, recipeFields, webUrl } from './data.js';
+import { experimentFields, recipeFields, smokingMethods, webUrl } from './data.js';
 
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -35,6 +35,8 @@ export function recordForm(record, fields, save, cancel) {
   const photos = el('input', { type: 'file', name: 'photos', multiple: true,
     accept: 'image/jpeg,image/png,image/webp,image/gif' });
   const parts = Object.entries(fields).map(([key, label]) => {
+    if (key === 'method') return field(label, select(key, [['', 'Not specified'],
+      ...Object.entries(smokingMethods)], record[key]));
     if (key === 'rating') return field(label, select(key, [['', 'Unrated'],
       ...[1, 2, 3, 4, 5].map(rating => [String(rating), String(rating)])], record[key]));
     if (longFields.includes(key)) return field(label, el('textarea', { name: key, maxlength: 20000 }, record[key]));
@@ -69,8 +71,9 @@ export function recipeStatus(recipe) {
 }
 
 function sections(record, fields) {
-  return Object.entries(fields).filter(([key]) => key !== 'title' && record[key]).map(([key, label]) =>
-    el('section', {}, heading(label, 3), el('p', { class: 'detail' }, record[key])));
+  return Object.entries(fields).filter(([key]) => key !== 'title' && (key === 'method' || record[key]))
+    .map(([key, label]) => el('section', {}, heading(label, 3), el('p', { class: 'detail' },
+      key === 'method' ? smokingMethods[record.method] || 'Not specified' : record[key])));
 }
 
 export function sources(items = [], printing = false) {

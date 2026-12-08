@@ -10,6 +10,14 @@ includes the portrait and cattle brand. The layout uses the full-color master on
 the home screen and in the header, and the dedicated circular logo on printed recipes
 and collections. Keep these assets at their existing paths when updating the artwork.
 
+## Smoking methods
+
+Recipe entries use the string field `method` with `"cold"` for Cold Smoking or `"hot"` for Hot Smoking. Specify the method for newly reviewed content. Omit the field or use `""` when the method is unknown. The library accepts older entries that omit it; other values are invalid. Legacy personal recipes and experiment records with no method appear as **Not specified** in the app.
+
+Personal recipes and experiments use the same field and values in version 1 backups. Example field fragments are `{"method":"cold"}` and `{"method":"hot"}`; an unknown method exports as `{"method":""}`. Changing a method does not change any recipe instructions or experiment measurements.
+
+Food-specific safety guidance belongs in the reviewed `safety` list. Keep source-backed recipe requirements in recipe fields such as `parameters` and `storage`, scoped to the specific food and method. Keep `woodPairings[].note` for flavor. Wood pairings carry no temperature or safety requirements.
+
 ## Recipes
 
 Save a JSON object in `content/recipes.json` with `schemaVersion` set to the number `1` and a `recipes` array. Each visible entry needs a unique, stable `id` of 1–120 ASCII letters, digits, underscores or hyphens. Favorites use this ID, so keep it stable when revising a recipe. Each entry also needs a nonblank `title`, `reviewStatus` equal to `"reviewed"`, and a nonempty `sources` array. An optional catalog-level `reviewStatus` may describe the catalog for maintainers. The app uses individual recipe status to determine visibility.
@@ -23,6 +31,7 @@ All display fields below are strings. Omit optional fields when they do not appl
     {
       "id": "example-paper-swatches",
       "title": "Paper swatches",
+      "method": "hot",
       "category": "Layout example",
       "wood": "Sample A",
       "description": "Non-food example for the handoff.",
@@ -89,4 +98,4 @@ For safety and equipment, use the same source objects as recipes. Write `body` a
 
 ## Integration check
 
-After replacing an image or changing bundled JSON, bump the cache version in `sw.js` so existing installs receive the new files. The listed paths are already cached. Run the local server from the [README](../README.md), check recipe filters and source links, both wood filters, both guidance screens, and the icon in the header and print view. Check the Home Screen icon and offline content after an update on iPhone. Hosting and release remain subject to owner approval.
+After changing bundled app files, bump the cache version in `sw.js` so existing installs receive the new files. The listed paths are already cached. Run the local server from the [README](../README.md), check recipe filters and source links, both wood filters, both guidance screens, and the icon in the header and print view. Check the Home Screen icon and offline content after an update on iPhone. Hosting and release remain subject to owner approval.

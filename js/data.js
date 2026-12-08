@@ -1,12 +1,14 @@
 export const schemaVersion = 1;
 export const themes = ['system', 'light', 'dark'];
+export const smokingMethods = Object.freeze({ cold: 'Cold Smoking', hot: 'Hot Smoking' });
+
 export const recipeFields = {
-  title: 'Recipe name', category: 'Category', wood: 'Wood', description: 'Description',
+  title: 'Recipe name', method: 'Smoking method', category: 'Category', wood: 'Wood', description: 'Description',
   equipment: 'Equipment', ingredients: 'Ingredients and quantities', steps: 'Steps',
   parameters: 'Smoking parameters', storage: 'Storage', notes: 'Notes'
 };
 export const experimentFields = {
-  title: 'Batch name', food: 'Food', wood: 'Wood', date: 'Batch date',
+  title: 'Batch name', method: 'Smoking method', food: 'Food', wood: 'Wood', date: 'Batch date',
   duration: 'Recorded duration', temperature: 'Recorded temperature',
   seasoning: 'Seasoning', rating: 'Rating', notes: 'Notes', next: 'Next changes'
 };
@@ -23,6 +25,10 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function isSmokingMethod(value) {
+  return value === '' || (typeof value === 'string' && Object.hasOwn(smokingMethods, value));
+}
+
 function validateRecords(records, fields, label) {
   assert(Array.isArray(records), `Missing ${label} list.`);
   const ids = new Set();
@@ -32,10 +38,11 @@ function validateRecords(records, fields, label) {
     ids.add(record.id);
     const result = { id: record.id };
     for (const key of Object.keys(fields)) {
-      const value = record[key];
+      const value = key === 'method' && !Object.hasOwn(record, key) ? '' : record[key];
       assert(typeof value === 'string' && value.length <= 20000, `Invalid ${fields[key]}.`);
       result[key] = value;
     }
+    assert(isSmokingMethod(result.method), 'Invalid smoking method.');
     assert(result.title.trim(), `A ${label} name is required.`);
     assert(Array.isArray(record.photos) && record.photos.length <= 8 &&
       record.photos.every(photo => typeof photo === 'string' &&
@@ -107,11 +114,12 @@ export function reviewedRecipes(content) {
   return content.recipes.filter(recipe => {
     if (!recipe || recipe.reviewStatus !== 'reviewed' || typeof recipe.title !== 'string' ||
         !recipe.title.trim() || typeof recipe.id !== 'string' || !/^[\w-]{1,120}$/.test(recipe.id) ||
-        seen.has(recipe.id) || !Array.isArray(recipe.sources) || !recipe.sources.length ||
+        seen.has(recipe.id) || (Object.hasOwn(recipe, 'method') && !isSmokingMethod(recipe.method)) ||
+        !Array.isArray(recipe.sources) || !recipe.sources.length ||
         !recipe.sources.every(source => source && webUrl(source.url))) return false;
     seen.add(recipe.id);
     return true;
-  }).map(recipe => ({ ...recipe, kind: 'library' }));
+  }).map(recipe => ({ ...recipe, method: recipe.method ?? '', kind: 'library' }));
 }
 
 export const fixtureRecipe = {
