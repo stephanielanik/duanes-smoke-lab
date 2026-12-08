@@ -50,6 +50,21 @@
       "food": "Chex Party Mix",
       "wood": "Hickory",
       "note": "Traeger Kitchen selects hickory for its Chex Party Mix; flavor pairing only."
+    },
+    {
+      "food": "Sea salt",
+      "wood": "Apple",
+      "note": "Suggested by Pit Boss Kitchen; flavor preference only."
+    },
+    {
+      "food": "Sea salt",
+      "wood": "Hickory",
+      "note": "Suggested by Pit Boss Kitchen; flavor preference only."
+    },
+    {
+      "food": "Sea salt",
+      "wood": "Mesquite",
+      "note": "Suggested by Pit Boss Kitchen; flavor preference only."
     }
   ],
   "safety": [

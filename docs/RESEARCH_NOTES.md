@@ -45,3 +45,7 @@ Traeger Kitchen Smoked Salmon Spread supplies the ingredient ratio (6 oz smoked 
 - Yoder Smokers' tube-smoker method describes a different process using a tube and an idle fan on a specific Yoder grill, with its own ambient temperature and timing recommendations. It also suggests extended vacuum-sealed resting; that is not adopted as a general home storage method.
 - Ontario's cheese-smoking guidance states smoke-vapour temperature should remain below 29–32°C (85–90°F) and identifies PAHs as a concern, emphasizing low smoke temperatures. UC Davis also explains PAHs can form during smoking and other thermal processes.
 - Do not merge these separate methods into a single universal Smoke Lab recipe until the exact smoke chamber, tube placement, actual food/chamber temperature measurement, and safe storage instructions are validated for Duane's equipment. Do not advise extended vacuum-packed refrigerator storage based solely on hobbyist instructions.
+
+
+## Cold-smoked sea salt
+Pit Boss Kitchen documents a smoke-tube method at 80°F or below, 20–40 minutes, stirring every 10–15 minutes, with apple, hickory or mesquite and sealed storage. This is a flavor method for dry salt, not a general safety temperature for perishable foods. Source: https://www.pitboss-grills.com/pages/recipes/smoked-sea-salt

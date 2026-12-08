@@ -161,6 +161,45 @@
           "label": "FDA — General perishable food handling and serving"
         }
       ]
+    },
+    {
+      "id": "cold-smoked-sea-salt",
+      "title": "Cold-Smoked Sea Salt",
+      "method": "cold",
+      "category": "Seasonings",
+      "wood": "Apple",
+      "description": "A beginner smoke-tube experiment using dry granular salt.",
+      "prepTime": "2 minutes",
+      "pelletRecommendations": [
+        {
+          "wood": "Apple",
+          "intensity": 1
+        },
+        {
+          "wood": "Hickory",
+          "intensity": 4
+        },
+        {
+          "wood": "Mesquite",
+          "intensity": 5
+        }
+      ],
+      "equipment": "Smoke tube, compatible outdoor grill, shallow baking pan, chamber thermometer.",
+      "ingredients": "Coarse sea salt, enough to spread in a shallow layer\nFood-grade smoking pellets",
+      "steps": "1. Outdoors, set up and light the smoke tube according to its instructions and the grill manual.\n2. Spread salt in a shallow pan.\n3. Keep chamber at 80°F or below for this method. Smoke 20–40 minutes, stirring every 10–15 minutes.\n4. Extend smoking if desired while maintaining the recipe conditions.\n5. Cool completely and transfer to a clean, dry, sealed container.",
+      "parameters": "Chamber: 80°F or below. Initial smoke time: 20–40 minutes. Stir every 10–15 minutes.",
+      "criticalSafety": "Use only food-grade pellets and compatible equipment outdoors. Keep salt dry and avoid contamination. This is flavoring, not a preservation treatment.",
+      "storage": "Store dry in a sealed food-safe container.",
+      "servingIdeas": "Season steaks, popcorn, eggs or BBQ rubs. Try a pinch on chocolate desserts. Make separate apple, hickory and mesquite batches for a gift sampler.",
+      "notes": "Wood intensity ratings and serving ideas are subjective flavor suggestions.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.pitboss-grills.com/pages/recipes/smoked-sea-salt",
+          "label": "Pit Boss Kitchen — Smoked Sea Salt"
+        }
+      ]
     }
   ]
 }
