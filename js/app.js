@@ -317,6 +317,7 @@ function render() {
   };
   const [label, build] = Object.hasOwn(routes, page) && routes[page] ||
     ['Page unavailable', () => link('Return home', 'home')];
+  document.querySelector('#home-logo').hidden = page !== 'home';
   title.textContent = label;
   document.title = label + ' · Duane’s Smoke Lab';
   document.documentElement.dataset.theme = snapshot.data.settings.theme;

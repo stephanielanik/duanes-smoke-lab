@@ -91,7 +91,7 @@ export function experimentBody(experiment) {
     el('img', { class: 'photo', src, alt: 'Batch photo ' + (index + 1), loading: 'lazy' }))];
 }
 
-export function printRecipes(recipes, layout) {
+export async function printRecipes(recipes, layout) {
   const printing = document.querySelector('#print');
   printing.classList.toggle('card-print', layout === 'card');
   printing.replaceChildren(...recipes.map(recipe => el('article', {},
@@ -103,10 +103,11 @@ export function printRecipes(recipes, layout) {
     page.remove();
     printing.replaceChildren();
   }, { once: true });
+  await Promise.allSettled([...printing.querySelectorAll('img')].map(image => image.decode()));
   window.print();
 }
 
 function pWithLogo() {
-  return el('p', {}, el('img', { src: './assets/icon-192.png', alt: '', width: 26, height: 26 }),
+  return el('p', { class: 'print-brand' }, el('img', { src: './assets/print-logo.png', alt: '', width: 72, height: 72 }),
     'Duane’s Smoke Lab');
 }

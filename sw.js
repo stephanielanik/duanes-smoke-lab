@@ -1,8 +1,9 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'duanes-smoke-lab-' + encodeURIComponent(scope.pathname) + '-';
-const cacheName = cachePrefix + 'shell-v1';
+const cacheName = cachePrefix + 'shell-v2';
 const shell = [
   './', './index.html', './offline.html', './style.css', './manifest.webmanifest',
+  './assets/logo.png', './assets/print-logo.png',
   './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png',
   './js/app.js', './js/data.js', './js/storage.js', './js/views.js',
   './content/recipes.json', './content/guides.json'

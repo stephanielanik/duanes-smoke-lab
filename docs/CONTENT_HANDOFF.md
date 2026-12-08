@@ -4,15 +4,11 @@ Paths below are relative to the repository root. This contract describes what th
 
 ## Branding
 
-Replace these three placeholder files in place. Export each at its actual pixel size as a square PNG in sRGB. Use the same approved design across sizes, with an opaque background and enough space around the artwork for platform cropping. Check the mark at 42 and 26 pixels as well as at full size.
-
-| Path | Dimensions | Format | Where it appears |
-| --- | --- | --- | --- |
-| `assets/icon-180.png` | 180 × 180 px | PNG | Safari Add to Home Screen via the Apple touch icon |
-| `assets/icon-192.png` | 192 × 192 px | PNG | Web app manifest, in-app header and printed recipes |
-| `assets/icon-512.png` | 512 × 512 px | PNG | Large web app manifest icon |
-
-The current app reads the portrait and cattle brand only if they are incorporated into these icon exports. There are no separate portrait, standalone cattle-brand, or print-logo image slots. A separate asset would need an agreed placement and code integration. Use approved artwork and likeness only.
+The approved artwork is integrated. See the [branding asset inventory](../assets/README.md)
+for exact PNG paths, pixel dimensions, placements, colors and typography. The artwork
+includes the portrait and cattle brand. The layout uses the full-color master on
+the home screen and in the header, and the dedicated circular logo on printed recipes
+and collections. Keep these assets at their existing paths when updating the artwork.
 
 ## Recipes
 
@@ -93,4 +89,4 @@ For safety and equipment, use the same source objects as recipes. Write `body` a
 
 ## Integration check
 
-After replacing an icon or changing bundled JSON, bump the cache version in `sw.js` so existing installs receive the new files. The listed paths are already cached. Run the local server from the [README](../README.md), check recipe filters and source links, both wood filters, both guidance screens, and the icon in the header and print view. Check the Home Screen icon and offline content after an update on iPhone. Hosting and release remain subject to owner approval.
+After replacing an image or changing bundled JSON, bump the cache version in `sw.js` so existing installs receive the new files. The listed paths are already cached. Run the local server from the [README](../README.md), check recipe filters and source links, both wood filters, both guidance screens, and the icon in the header and print view. Check the Home Screen icon and offline content after an update on iPhone. Hosting and release remain subject to owner approval.
