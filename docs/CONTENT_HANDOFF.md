@@ -128,7 +128,7 @@ and style selected. Blank writing space is always available.
 | `pelletRecommendations` | Optional array with `wood`, optional `intensity` from 1–5, and optional boolean `preferred`. Legacy `wood` is a fallback. These are flavor ratings. |
 | `criticalSafety`, `parameters`, `storage`, `supplementalSafety`, `supplementalStorage` | Optional safety and storage guidance. |
 | `servingIdeas`, `flavorVariations`, `servingImages` | Optional ideas, variations, and illustrative serving photos. Photos require Full Color with photographs enabled. |
-| `notes`, `personalNotes` | Optional recipe and personal notes. |
+| `notes` | Editorial tips shown in the recipe’s **Tips** section. |
 | `requiredSources` | References essential to following the instructions, using the same `url` and `label` objects as sources. They appear with instructions in the app and print, including Recipe Only. |
 | `sources` | Optional reference links. Review dates stay in the digital recipe. |
 
@@ -143,7 +143,7 @@ Illustrative non-food schema fragment:
   "supplementalSafety": "Optional fixture marker.",
   "supplementalStorage": "Optional fixture storage marker.",
   "servingIdeas": "Try a two-by-two arrangement.",
-  "personalNotes": "Use the cream paper for the next sample."
+  "notes": "Use the cream paper for the next sample."
 }
 ```
 
@@ -154,6 +154,16 @@ decoded on-device and compressed to JPEG at a maximum 1600-pixel long edge and
 700,000 data-URL characters. HEIC/HEIF conversion requires native browser
 decoding. If decoding fails, select or export a JPEG. Existing stored photos
 are kept in their original formats.
+
+## My Recipe Notes
+
+Personal notes are entered on each recipe’s detail screen and autosaved locally
+by stable recipe key. In version 1 backups they live in the optional
+`data.recipeNotes` object, such as `{"library:example-paper-swatches":"Try another layout."}`.
+Personal recipe copies have their own `personal:<id>` keys. Existing personal
+recipe `personalNotes` values migrate into this object on load or restore.
+The **Personal notes** print option uses these notes, separate from editorial
+`notes` shown as **Tips**.
 
 ## Wood pairings, safety guidance and equipment guides
 

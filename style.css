@@ -294,3 +294,6 @@ main[data-page="settings"] { max-width: 51rem; }
   .settings-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); align-items: start; }
   .experiment-record { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.my-recipe-notes textarea { min-height: 7rem; resize: vertical; }
+.recipe-disclosure .note-save-status { color: var(--muted); font-size: .8rem; min-height: 1.25rem; margin: .2rem 0 .45rem; }

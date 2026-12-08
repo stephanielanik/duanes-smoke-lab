@@ -29,6 +29,76 @@ function announce(message) {
   status.textContent = message;
 }
 
+let writes = Promise.resolve();
+let noteSave;
+let noteTimer;
+const pendingNotes = new Map();
+
+function persist(update) {
+  const write = writes.then(async () => {
+    const data = structuredClone(snapshot.data);
+    await update(data);
+    snapshot = await writeStorage(db, data, snapshot.revision);
+  });
+  writes = write.catch(() => {});
+  return write;
+}
+
+function flushNotes() {
+  clearTimeout(noteTimer);
+  if (!noteSave && pendingNotes.size) {
+    noteSave = (async () => {
+      while (pendingNotes.size) {
+        const batch = [...pendingNotes];
+        try {
+          await persist(data => {
+            for (const [key, { text }] of batch) {
+              if (text.trim()) data.recipeNotes[key] = text;
+              else delete data.recipeNotes[key];
+            }
+          });
+        } catch (error) {
+          for (const entry of pendingNotes.values()) {
+            entry.message = 'Not saved. ' + error.message;
+            entry.feedback(entry.message);
+          }
+          throw error;
+        }
+        for (const [key, entry] of batch) {
+          if (pendingNotes.get(key) !== entry) continue;
+          pendingNotes.delete(key);
+          entry.feedback('Saved');
+        }
+      }
+    })().finally(() => { noteSave = undefined; });
+  }
+  return noteSave || Promise.resolve();
+}
+
+function notesPanel(key) {
+  const pending = pendingNotes.get(key);
+  const initial = pending?.text ?? snapshot.data.recipeNotes[key] ?? '';
+  const indicator = el('p', { class: 'note-save-status', role: 'status' }, pending?.message || '');
+  const feedback = message => { indicator.textContent = message; };
+  if (pending) pending.feedback = feedback;
+  const flush = () => { flushNotes().catch(() => {}); };
+  const input = el('textarea', { rows: 4, maxlength: 20000,
+    placeholder: 'What would you do again or change next time?',
+    oninput: event => {
+      const text = event.currentTarget.value;
+      const message = 'Saving…';
+      pendingNotes.set(key, { text, feedback, message });
+      feedback(message);
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(flush, 400);
+    },
+    onblur: flush
+  }, initial);
+  return el('details', { class: 'recipe-disclosure my-recipe-notes', ontoggle: event => {
+    if (!event.currentTarget.open) flush();
+  } }, el('summary', {}, 'My Recipe Notes'), field(el('span', { class: 'sr-only' }, 'My recipe notes'), input), indicator);
+}
+
 async function change(update, message, route, refresh = render) {
   if (busy) {
     announce('A save is already in progress.');
@@ -36,9 +106,8 @@ async function change(update, message, route, refresh = render) {
   }
   busy = true;
   try {
-    const data = structuredClone(snapshot.data);
-    await update(data);
-    snapshot = await writeStorage(db, data, snapshot.revision);
+    await flushNotes();
+    await persist(update);
     if (route && location.hash !== '#' + route) {
       history.pushState(null, '', '#' + route);
       render();
@@ -54,17 +123,23 @@ async function change(update, message, route, refresh = render) {
   }
 }
 
-function setupPrint(recipes) {
-  openPrintSetup(recipes, snapshot.data.settings.print, async preferences => {
-    if (busy) throw new Error('A save is in progress. Try again in a moment.');
-    busy = true;
-    try {
-      const data = { ...snapshot.data, settings: { ...snapshot.data.settings, print: preferences } };
-      snapshot = await writeStorage(db, data, snapshot.revision);
-    } finally {
-      busy = false;
-    }
-  });
+async function setupPrint(recipes) {
+  try {
+    await flushNotes();
+    if (document.querySelector('.print-setup[open]')) return;
+    const withNotes = recipes.map(recipe => ({ ...recipe, myNote: snapshot.data.recipeNotes[keyFor(recipe)] }));
+    openPrintSetup(withNotes, snapshot.data.settings.print, async preferences => {
+      if (busy) throw new Error('A save is in progress. Try again in a moment.');
+      busy = true;
+      try {
+        await persist(data => { data.settings.print = preferences; });
+      } finally {
+        busy = false;
+      }
+    });
+  } catch (error) {
+    announce(error.message || 'Could not open print settings.');
+  }
 }
 
 function allRecipes() {
@@ -239,7 +314,7 @@ function recipeView(recipe) {
   syncFavorite();
   const print = button('Print recipe', () => setupPrint([recipe]));
   print.prepend(icon('print'));
-  return [recipeDetails(recipe, favorite, print),
+  return [recipeDetails(recipe, favorite, print, notesPanel(key)),
   actions(recipe.kind === 'personal' ? link('Edit recipe', 'recipe-edit/' + recipe.id, true) :
     recipe.kind === 'library' ? button('Duplicate as personal recipe', () => {
       const fields = Object.fromEntries(Object.keys(recipeFields).map(key => [key, recipe[key] || '']));
@@ -256,6 +331,7 @@ function recipeView(recipe) {
       change(data => {
         data.recipes = data.recipes.filter(item => item.id !== recipe.id);
         data.favorites = data.favorites.filter(id => id !== key);
+        delete data.recipeNotes[key];
       }, 'Recipe deleted.', 'recipes');
     }
   }) || null)];
@@ -405,9 +481,9 @@ function settings() {
       const restored = decodeBackup(await file.text());
       if (importFile.files[0] !== file || !preview.isConnected) return;
       const counts = backupCounts(restored);
-      preview.replaceChildren(p(`Backup contains ${counts.recipes} recipes, ${counts.experiments} experiments, ${counts.favorites} favorites and ${counts.photos} photos. Restoring replaces local data and settings.`),
+      preview.replaceChildren(p(`Backup contains ${counts.recipes} recipes, ${counts.experiments} experiments, ${counts.favorites} favorites, ${counts.notes} recipe notes and ${counts.photos} photos. Restoring replaces local data and settings.`),
         button('Replace local data', () => {
-          if (confirm('Replace all current local recipes, experiments, favorites, photos and settings with this backup?')) {
+          if (confirm('Replace all current local recipes, recipe notes, experiments, favorites, photos and settings with this backup?')) {
             change(data => { Object.assign(data, restored); }, 'Backup restored.');
           }
         }));
@@ -415,7 +491,13 @@ function settings() {
       if (importFile.files[0] === file) preview.replaceChildren(p('Backup could not be opened. ' + error.message));
     }
   } });
-  function exportBackup() {
+  async function exportBackup() {
+    try {
+      await flushNotes();
+    } catch (error) {
+      announce(error.message || 'Could not save your recipe notes before exporting.');
+      return;
+    }
     const blob = new Blob([encodeBackup(snapshot.data)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const download = el('a', { href: url, download: 'smoke-lab-' + new Date().toISOString().slice(0, 10) + '.json' });
@@ -430,7 +512,7 @@ function settings() {
   return [el('div', { class: 'settings-grid' },
     el('section', { class: 'card settings-data' },
       el('span', { class: 'workspace-icon' }, icon('download')), heading('Backup and restore'),
-      p('Your recipes, experiments and photos stay in this browser. Keep a backup in Files so you can recover them or move them to another device.'),
+      p('Your recipes, notes, experiments and photos stay in this browser. Keep a backup in Files so you can recover them or move them to another device.'),
       el('div', { class: 'settings-action' }, exportButton),
       el('div', { class: 'settings-restore' }, heading('Restore a backup', 3), field('Choose a backup to preview', importFile), preview)),
     el('section', { class: 'card settings-install' },
@@ -510,8 +592,12 @@ try {
   document.querySelector('#startup').hidden = true;
   render();
   window.addEventListener('hashchange', () => {
+    flushNotes().catch(error => announce(error.message));
     render();
     main.focus();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushNotes().catch(() => {});
   });
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() =>

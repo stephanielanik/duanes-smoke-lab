@@ -117,10 +117,10 @@ export function pelletList(recipe, style = 'screen') {
 export function recordForm(record, fields, save, cancel) {
   const isRecipe = fields === recipeFields;
   const { pelletRecommendations, ...extraFields } = extraRecipeFields;
-  const formFields = isRecipe ? { ...fields, ...extraFields } : fields;
+  const formFields = isRecipe ? { ...fields, notes: 'Tips', ...extraFields } : fields;
   const pellets = isRecipe ? pelletEditor(pelletOptions(record)) : null;
   const longFields = ['description', 'equipment', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next', 'criticalSafety', 'supplementalSafety',
-    'supplementalStorage', 'servingIdeas', 'flavorVariations', 'personalNotes'];
+    'supplementalStorage', 'servingIdeas', 'flavorVariations'];
   const photos = el('input', { type: 'file', name: 'photos', multiple: true,
     accept: 'image/jpeg,image/png,image/webp,image/gif' });
   const parts = Object.entries(formFields).map(([key, label]) => {
@@ -321,7 +321,7 @@ export function instructions(value) {
   ]);
 }
 
-export function recipeDetails(recipe, favorite, print) {
+export function recipeDetails(recipe, favorite, print, notes) {
   const serving = recipe.servingImages || [];
   const primaryIndex = primaryPhotoIndex(recipe);
   const cell = (label, value) => value ? el('div', {}, el('dt', {}, label), el('dd', {}, value)) : null;
@@ -364,7 +364,8 @@ export function recipeDetails(recipe, favorite, print) {
       recipeDisclosure('Serving Ideas & Variations', prose(recipe.servingIdeas, true), prose(recipe.flavorVariations, true),
         serving.length ? servingGallery(serving) : null),
       recipeDisclosure('Equipment', equipmentItems(recipe.equipment)),
-      recipeDisclosure('Recipe Notes', prose(recipe.notes), prose(recipe.personalNotes)),
+      recipeDisclosure('Tips', prose(recipe.notes)),
+      notes,
       recipeDisclosure('References', recipe.kind === 'library' ? p(recipeStatus(recipe)) : null, references)));
 }
 

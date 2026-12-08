@@ -27,7 +27,7 @@ const safetyText = recipe => [
   recipe.criticalSafety, recipe.parameters, recipe.storage, recipe.supplementalSafety, recipe.supplementalStorage
 ];
 const servingText = recipe => [recipe.servingIdeas, recipe.flavorVariations];
-const notesText = recipe => [recipe.notes, recipe.personalNotes];
+const notesText = recipe => recipe.myNote;
 
 function relevantSections(recipes, style) {
   const hasText = values => values.some(value => value?.trim());
@@ -39,7 +39,7 @@ function relevantSections(recipes, style) {
     supplemental: recipes.some(recipe => hasText(safetyText(recipe))),
     serving: recipes.some(recipe => hasText(servingText(recipe)) ||
       (style === 'color' && recipe.servingImages?.length)),
-    notes: recipes.some(recipe => hasText(notesText(recipe))),
+    notes: recipes.some(recipe => hasText([notesText(recipe)])),
     handwriting: true,
     sources: recipes.some(recipe => recipe.sources?.some(item => item && webUrl(item.url)))
   };
@@ -69,7 +69,7 @@ function printRecipe(recipe, options) {
     ...(photos ? (recipe.servingImages || []).map(image => photoFigure(image, 'print-photo', true)) : [])
   ] : [];
   const safety = options.supplemental ? safetyText(recipe).flatMap(value => prose(value)) : [];
-  const notes = options.notes ? notesText(recipe).flatMap(value => prose(value)) : [];
+  const notes = options.notes && notesText(recipe)?.trim() ? [el('p', { class: 'detail' }, notesText(recipe))] : [];
   const twoColumns = options.size === 'letter' && style !== 'text';
   return el('article', { class: 'print-recipe' },
     el('header', { class: 'print-header' },
@@ -86,7 +86,7 @@ function printRecipe(recipe, options) {
       serving.length || safety.length ? el('div', {
         class: twoColumns && serving.length && safety.length ? 'print-below-columns' : null
       }, section('Serving ideas & variations', serving), section('Safety & storage', safety, 'print-safety')) : null,
-      section('Recipe notes', notes),
+      section('My Recipe Notes', notes),
       photosAfter.map((src, index) => el('img', { class: 'print-photo', src, alt: 'Recipe photo ' + (index + 2) })),
       options.handwriting ? el('section', { class: 'print-handwriting' }, heading('Handwritten notes', 3),
         ...Array.from({ length: 3 }, () => el('div', { 'aria-hidden': 'true' }))) : null,

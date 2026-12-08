@@ -16,7 +16,7 @@ test('backup preserves photos, favorites, settings and recipe data', () => {
   data.favorites.push('personal:' + recipe.id);
   data.settings.theme = 'dark';
   assert.deepEqual(decodeBackup(encodeBackup(data)), data);
-  assert.deepEqual(backupCounts(data), { recipes: 1, experiments: 1, favorites: 1, photos: 1 });
+  assert.deepEqual(backupCounts(data), { recipes: 1, experiments: 1, favorites: 1, notes: 0, photos: 1 });
 });
 
 test('reject malformed backups, future versions and unsafe photo URLs', () => {
@@ -106,7 +106,7 @@ test('print settings and primary photo survive a backup round trip', () => {
   const second = 'data:image/jpeg;base64,Qg==';
   data.recipes.push(blankRecord(recipeFields, {
     title: 'Old layout', photos: [first, second], primaryPhoto: 1,
-    criticalSafety: 'Required fixture text', personalNotes: 'Optional text',
+    criticalSafety: 'Required fixture text',
     pelletRecommendations: [{ wood: 'A', intensity: 2 }, { wood: 'B', intensity: null }]
   }));
   data.settings.print.size = 'card';
@@ -151,4 +151,29 @@ test('required instruction references survive a personal recipe backup', () => {
   assert.deepEqual(decodeBackup(encodeBackup(data)).recipes[0], recipe);
   recipe.requiredSources[0].url = 'javascript:alert(1)';
   assert.throws(() => validateData(data), /Invalid required references/);
+});
+
+test('recipe notes round-trip separately from bundled and personal recipe data', () => {
+  const data = emptyData();
+  const recipe = blankRecord(recipeFields, { title: 'Paper swatches', notes: 'Original editorial tip' });
+  data.recipes.push(recipe);
+  data.recipeNotes['library:sample'] = 'Dad’s first batch\nTry the other sample.';
+  data.recipeNotes['personal:' + recipe.id] = 'A personal copy has its own notes.';
+  assert.deepEqual(decodeBackup(encodeBackup(data)), data);
+  data.recipeNotes['library:sample'] = { note: 'Unexpected object' };
+  assert.throws(() => validateData(data), /Invalid recipe note/);
+});
+
+test('legacy personal notes migrate without moving tips or reviving cleared notes', () => {
+  const data = emptyData();
+  delete data.recipeNotes;
+  const recipe = blankRecord(recipeFields, { title: 'Old recipe', notes: 'Keep as a tip', personalNotes: 'Legacy note' });
+  data.recipes.push(recipe);
+  const key = 'personal:' + recipe.id;
+  const restored = decodeBackup(JSON.stringify({ format: 'duanes-smoke-lab', data }));
+  assert.equal(restored.recipeNotes[key], 'Legacy note');
+  assert.equal(restored.recipes[0].notes, 'Keep as a tip');
+  assert.equal(Object.hasOwn(restored.recipes[0], 'personalNotes'), false);
+  delete restored.recipeNotes[key];
+  assert.equal(decodeBackup(encodeBackup(restored)).recipeNotes[key], undefined);
 });

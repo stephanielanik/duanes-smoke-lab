@@ -6,7 +6,7 @@ export const extraRecipeFields = {
   servings: 'Servings', prepTime: 'Prep time', smokeTime: 'Smoking time', smokeTemperature: 'Smoking temperature',
   criticalSafety: 'Essential safety limits and handling',
   supplementalSafety: 'Supplemental safety', supplementalStorage: 'Supplemental storage',
-  servingIdeas: 'Serving ideas', flavorVariations: 'Flavor variations', personalNotes: 'Personal notes',
+  servingIdeas: 'Serving ideas', flavorVariations: 'Flavor variations',
   pelletRecommendations: 'Pellet recommendations'
 };
 
@@ -70,7 +70,7 @@ const photoPattern = /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={
 
 export function emptyData() {
   return {
-    schemaVersion, recipes: [], experiments: [], favorites: [],
+    schemaVersion, recipes: [], experiments: [], favorites: [], recipeNotes: {},
     settings: { theme: 'system', showFixtures: false, timerEnd: null, print: { ...defaultPrint } }
   };
 }
@@ -136,10 +136,29 @@ function validateRecords(records, fields, label) {
   });
 }
 
+function validateRecipeNotes(records, stored) {
+  assert(stored && typeof stored === 'object' && !Array.isArray(stored), 'Invalid recipe notes.');
+  const notes = {};
+  for (const [key, text] of Object.entries(stored)) {
+    assert(/^(personal|library|fixture):[\w-]{1,120}$/.test(key) &&
+      typeof text === 'string' && text.length <= 20000, 'Invalid recipe note.');
+    if (text.trim()) notes[key] = text;
+  }
+  for (const record of records) {
+    if (!Object.hasOwn(record, 'personalNotes')) continue;
+    const text = record.personalNotes;
+    assert(typeof text === 'string' && text.length <= 20000, 'Invalid recipe note.');
+    const key = 'personal:' + record.id;
+    if (!Object.hasOwn(stored, key) && text.trim()) notes[key] = text;
+  }
+  return notes;
+}
+
 export function validateData(data) {
   assert(data?.schemaVersion === schemaVersion, 'Unsupported data version.');
   const recipes = validateRecords(data.recipes, recipeFields, 'recipe');
   const experiments = validateRecords(data.experiments, experimentFields, 'experiment');
+  const recipeNotes = validateRecipeNotes(data.recipes, Object.hasOwn(data, 'recipeNotes') ? data.recipeNotes : {});
   assert(Array.isArray(data.favorites) && data.favorites.every(id => typeof id === 'string' &&
     /^(personal|library|fixture):[\w-]{1,120}$/.test(id)), 'Invalid favorites.');
   const settings = data.settings;
@@ -147,7 +166,7 @@ export function validateData(data) {
     (settings.timerEnd === null || Number.isSafeInteger(settings.timerEnd) &&
       settings.timerEnd > 0 && settings.timerEnd <= 8.64e15), 'Invalid settings.');
   return {
-    schemaVersion, recipes, experiments, favorites: [...new Set(data.favorites)],
+    schemaVersion, recipes, experiments, recipeNotes, favorites: [...new Set(data.favorites)],
     settings: { theme: settings.theme, showFixtures: settings.showFixtures, timerEnd: settings.timerEnd,
       print: printPreferences(settings.print) }
   };
@@ -166,6 +185,7 @@ export function decodeBackup(input) {
 export function backupCounts(data) {
   return {
     recipes: data.recipes.length, experiments: data.experiments.length, favorites: data.favorites.length,
+    notes: Object.keys(data.recipeNotes).length,
     photos: [...data.recipes, ...data.experiments].reduce((sum, record) => sum + record.photos.length, 0)
   };
 }
