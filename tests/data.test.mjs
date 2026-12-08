@@ -80,3 +80,22 @@ test('catalog entries support both methods and a missing legacy method', () => {
   assert.deepEqual(reviewedRecipes({ schemaVersion: 1, recipes }).map(entry => [entry.id, entry.method]),
     [['cold', 'cold'], ['hot', 'hot'], ['unknown', '']]);
 });
+
+test('catalog photography accepts only local WebP paths with descriptive alt text', () => {
+  const primary = { src: 'assets/recipes/swatches/primary.webp', alt: 'Paper swatches in a fan' };
+  const serving = { src: 'assets/recipes/swatches/grid.webp', alt: 'Paper swatches in a grid' };
+  const [recipe] = reviewedRecipes({ schemaVersion: 1, recipes: [{
+    id: 'swatches', title: 'Paper swatches', reviewStatus: 'reviewed',
+    sources: [{ url: 'https://example.invalid' }],
+    primaryImage: primary,
+    servingImages: [
+      serving,
+      { ...serving, src: 'https://example.invalid/grid.webp' },
+      { ...serving, src: 'assets/recipes/swatches/../grid.webp' },
+      { ...serving, alt: ' ' },
+      { ...serving, src: 'assets/recipes/swatches/grid.png' }
+    ]
+  }] });
+  assert.deepEqual(recipe.primaryImage, primary);
+  assert.deepEqual(recipe.servingImages, [serving]);
+});

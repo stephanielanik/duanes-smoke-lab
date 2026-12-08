@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'duanes-smoke-lab-' + encodeURIComponent(scope.pathname) + '-';
-const cacheName = cachePrefix + 'shell-v3';
+const cacheName = cachePrefix + 'shell-v4';
 const shell = [
   './', './index.html', './offline.html', './style.css', './manifest.webmanifest',
   './assets/logo.png', './assets/print-logo.png',
@@ -9,10 +9,29 @@ const shell = [
   './content/recipes.json', './content/guides.json'
 ];
 
+async function cacheRelease() {
+  const cache = await caches.open(cacheName);
+  const requestFor = path => new Request(new URL(path, scope), { cache: 'reload' });
+  await cache.addAll(shell.map(requestFor));
+
+  const catalog = await cache.match(new URL('./content/recipes.json', scope));
+  const { recipes } = await catalog.json();
+  const paths = new Set();
+  for (const recipe of Array.isArray(recipes) ? recipes : []) {
+    if (recipe?.reviewStatus !== 'reviewed') continue;
+    const serving = Array.isArray(recipe.servingImages) ? recipe.servingImages : [];
+    for (const image of [recipe.primaryImage, ...serving]) {
+      // Keep this path constraint aligned with bundledImage in js/data.js.
+      if (typeof image?.src === 'string' &&
+          /^assets\/recipes\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(image.src) &&
+          typeof image.alt === 'string' && image.alt.trim()) paths.add(image.src);
+    }
+  }
+  await cache.addAll([...paths].map(requestFor));
+}
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll(shell.map(path => new Request(new URL(path, scope), { cache: 'reload' })))
-  ));
+  event.waitUntil(cacheRelease());
 });
 
 self.addEventListener('activate', event => {

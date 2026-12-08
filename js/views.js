@@ -83,10 +83,52 @@ export function sources(items = [], printing = false) {
   return links.length ? el('section', {}, heading('Sources', 3), el('ul', {}, links)) : null;
 }
 
-export function recipeBody(recipe, printing = false) {
-  return [p(recipeStatus(recipe)), ...sections(recipe, recipeFields), sources(recipe.sources, printing),
-    ...(printing ? [] : (recipe.photos || []).map((src, index) =>
-      el('img', { class: 'photo', src, alt: 'Recipe photo ' + (index + 1), loading: 'lazy' })))];
+const illustration = 'Illustrative image · Not a tested recipe result';
+
+function bundledPhoto(image, className, printing = false) {
+  return el('img', { class: className, src: './' + image.src,
+    alt: image.alt, loading: printing ? 'eager' : 'lazy' });
+}
+
+function photoFigure(image, className, printing = false) {
+  return el('figure', { class: 'recipe-figure' }, bundledPhoto(image, className, printing),
+    el('figcaption', {}, illustration));
+}
+
+export function recipeThumbnail(recipe) {
+  return recipe.primaryImage && photoFigure(recipe.primaryImage, 'recipe-thumbnail');
+}
+
+export function hasRecipePhotos(recipe) {
+  return Boolean(recipe.primaryImage || recipe.servingImages?.length || recipe.photos?.length);
+}
+
+function servingGallery(images) {
+  const preview = el('div');
+  const close = button('Close image', () => dialog.close());
+  const dialog = el('dialog', { class: 'recipe-preview', 'aria-label': 'Serving idea preview' },
+    actions(close), preview);
+  dialog.addEventListener('close', () => preview.replaceChildren());
+  return el('section', {}, heading('Serving ideas', 3), p('Illustrative images · Not tested recipe results'),
+    el('div', { class: 'recipe-gallery' }, images.map(image =>
+      el('button', { type: 'button', 'aria-label': 'Enlarge image: ' + image.alt, onclick: () => {
+        preview.replaceChildren(photoFigure(image, 'recipe-enlarged'));
+        dialog.showModal();
+      } }, bundledPhoto(image, 'recipe-thumbnail')))), dialog);
+}
+
+export function recipeBody(recipe, printing = false, includePhotos = false) {
+  const primary = recipe.primaryImage && (!printing || includePhotos) ?
+    photoFigure(recipe.primaryImage, 'recipe-primary', printing) : null;
+  const serving = recipe.servingImages || [];
+  const gallery = serving.length && (!printing || includePhotos) ?
+    (printing ? el('section', {}, heading('Serving ideas', 3),
+      serving.map(image => photoFigure(image, 'recipe-primary', true))) : servingGallery(serving)) : null;
+  const personal = (!printing || includePhotos) ? (recipe.photos || []).map((src, index) =>
+    el('img', { class: 'photo', src, alt: 'Recipe photo ' + (index + 1),
+      loading: printing ? 'eager' : 'lazy' })) : [];
+  return [p(recipeStatus(recipe)), primary, ...sections(recipe, recipeFields),
+    sources(recipe.sources, printing), gallery, ...personal];
 }
 
 export function experimentBody(experiment) {
@@ -94,11 +136,11 @@ export function experimentBody(experiment) {
     el('img', { class: 'photo', src, alt: 'Batch photo ' + (index + 1), loading: 'lazy' }))];
 }
 
-export async function printRecipes(recipes, layout) {
+export async function printRecipes(recipes, layout, includePhotos = false) {
   const printing = document.querySelector('#print');
   printing.classList.toggle('card-print', layout === 'card');
   printing.replaceChildren(...recipes.map(recipe => el('article', {},
-    pWithLogo(), heading(recipe.title), recipeBody(recipe, true))));
+    pWithLogo(), heading(recipe.title), recipeBody(recipe, true, includePhotos))));
   const page = el('style', {}, layout === 'card' ? '@page { size: 4in 6in; margin: .3in; }' :
     '@page { size: Letter; margin: .55in; }');
   document.head.append(page);

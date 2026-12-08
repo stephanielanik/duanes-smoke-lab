@@ -108,6 +108,13 @@ export function webUrl(value) {
   }
 }
 
+function bundledImage(image) {
+  if (typeof image?.src !== 'string' ||
+      !/^assets\/recipes\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(image.src) ||
+      typeof image.alt !== 'string' || !image.alt.trim()) return null;
+  return { src: image.src, alt: image.alt.trim() };
+}
+
 export function reviewedRecipes(content) {
   if (content?.schemaVersion !== 1 || !Array.isArray(content.recipes)) return [];
   const seen = new Set();
@@ -119,7 +126,11 @@ export function reviewedRecipes(content) {
         !recipe.sources.every(source => source && webUrl(source.url))) return false;
     seen.add(recipe.id);
     return true;
-  }).map(recipe => ({ ...recipe, method: recipe.method ?? '', kind: 'library' }));
+  }).map(recipe => ({
+    ...recipe, method: recipe.method ?? '', kind: 'library', photos: [],
+    primaryImage: bundledImage(recipe.primaryImage),
+    servingImages: Array.isArray(recipe.servingImages) ? recipe.servingImages.map(bundledImage).filter(Boolean) : []
+  }));
 }
 
 export const fixtureRecipe = {

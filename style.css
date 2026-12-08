@@ -82,3 +82,20 @@ form { display: grid; gap: .8rem; }
   #print a { color: black; }
   #print.card-print { font-size: 10pt; }
 }
+
+.recipe-figure { margin: .75rem 0; }
+.recipe-figure figcaption { font-size: .875rem; color: var(--muted); margin-top: .3rem; }
+.recipe-thumbnail, .recipe-primary, .recipe-enlarged { display: block; border-radius: .5rem; }
+.recipe-thumbnail { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.recipe-primary { width: min(100%, 42rem); height: auto; }
+.recipe-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: .65rem; }
+.recipe-gallery button { padding: .2rem; }
+.recipe-preview { max-width: min(calc(100% - 2rem), 64rem); max-height: calc(100% - 2rem); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: .8rem; }
+.recipe-preview::backdrop { background: rgb(0 0 0 / .7); }
+.recipe-enlarged { max-width: 100%; max-height: 68vh; object-fit: contain; }
+@media print {
+  #print .recipe-figure { break-inside: avoid; }
+  #print .recipe-figure figcaption { color: #222; }
+  #print .recipe-primary, #print .photo { width: auto; max-width: 100%; max-height: 2.5in; object-fit: contain; }
+  #print.card-print .recipe-primary, #print.card-print .photo { max-height: 1.35in; }
+}

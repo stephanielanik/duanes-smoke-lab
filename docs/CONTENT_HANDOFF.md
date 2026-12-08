@@ -51,6 +51,45 @@ All display fields below are strings. Omit optional fields when they do not appl
 
 The optional `parameters` and `storage` keys are omitted in this example because it contains no food directions.
 
+## Bundled recipe images
+
+Place generated artwork in `assets/recipes/<recipe-id>/`. Use lowercase letters,
+digits and hyphens for the folder name and each filename. Use local WebP only
+and avoid third-party recipe photography. Use the same primary file for the
+library thumbnail and detail view. A 4:3 composition at about 1200 × 900 px
+works for both. Use about 1200 × 900 px for serving ideas as well, with room
+around the subject for thumbnail cropping. Aim for 100–250 KB per image so the
+library can download for offline use. Strip unnecessary metadata on export.
+
+Add either field independently to the recipe object. `primaryImage` is one
+object. `servingImages` is an array in display order. Each image has a
+repository-relative `src` and required descriptive `alt` text. Describe the
+visible subject. The app labels the artwork as illustrative in the library,
+details, enlarged preview and print. The paths below are examples.
+
+```json
+{
+  "primaryImage": {
+    "src": "assets/recipes/example-paper-swatches/primary.webp",
+    "alt": "Cream and amber paper swatches arranged in a fan"
+  },
+  "servingImages": [
+    {
+      "src": "assets/recipes/example-paper-swatches/layout-grid.webp",
+      "alt": "Four paper swatches arranged in a two-by-two grid"
+    }
+  ]
+}
+```
+
+The service worker reads the catalog and precaches its reviewed local image
+references. Commit the WebPs, catalog edits, and cache version bump together.
+A missing referenced file prevents the new offline cache from installing.
+Verify the images with networking off after the app finishes its first online
+load. Printing includes photos only when **Include photos** is checked on
+the recipe or collection screen. Bundled images stay in the app bundle.
+Personal photo storage and backup formats are unchanged.
+
 ## Wood pairings, safety guidance and equipment guides
 
 Save all three lists together in `content/guides.json` with the numeric `schemaVersion` set to `1`. Use an empty array for any list still pending.

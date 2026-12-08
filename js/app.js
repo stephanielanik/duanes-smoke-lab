@@ -4,8 +4,8 @@ import {
 } from './data.js';
 import { openStorage, readPhotos, readStorage, writeStorage } from './storage.js';
 import {
-  actions, button, card, check, el, experimentBody, field, heading, keyFor, link, p,
-  printRecipes, recipeBody, recipeStatus, recordForm, select, sources
+  actions, button, card, check, el, experimentBody, field, hasRecipePhotos, heading, keyFor, link, p,
+  printRecipes, recipeBody, recipeStatus, recipeThumbnail, recordForm, select, sources
 } from './views.js';
 
 const view = document.querySelector('#view');
@@ -77,8 +77,9 @@ function libraryView() {
   const wood = select('wood', choices('wood'));
   const favorites = check('Favorites only');
   const results = el('div');
+  const includePhotos = check('Include photos');
   const collection = button('Print selected', () => {
-    printRecipes(recipes.filter(recipe => selection.has(keyFor(recipe))), 'letter');
+    printRecipes(recipes.filter(recipe => selection.has(keyFor(recipe))), 'letter', includePhotos.firstElementChild.checked);
   });
   collection.disabled = !recipes.some(recipe => selection.has(keyFor(recipe)));
 
@@ -93,7 +94,7 @@ function libraryView() {
         String(value || '').toLowerCase().includes(query)));
     results.replaceChildren(...(visible.length ? [el('div', { class: 'grid' }, visible.map(recipe => {
       const key = keyFor(recipe);
-      return card(heading(recipe.title), p(recipeStatus(recipe)),
+      return card(heading(recipe.title), recipeThumbnail(recipe), p(recipeStatus(recipe)),
         recipe.description && p(recipe.description),
         actions(link('Open recipe', 'recipe/' + key)),
         check('Include in print collection', { checked: selection.has(key), onchange: event => {
@@ -106,7 +107,8 @@ function libraryView() {
   search.addEventListener('input', filter);
   for (const control of [method, category, wood, favorites]) control.addEventListener('change', filter);
   filter();
-  return [actions(link('New personal recipe', 'recipe-edit', true), collection),
+  return [actions(link('New personal recipe', 'recipe-edit', true), collection,
+    recipes.some(hasRecipePhotos) ? includePhotos : null),
     el('div', { class: 'fields' }, field('Search', search), field('Smoking method', method),
       field('Category', category), field('Wood', wood)),
     favorites, results];
@@ -115,12 +117,14 @@ function libraryView() {
 function recipeView(recipe) {
   const key = keyFor(recipe);
   const favorite = snapshot.data.favorites.includes(key);
+  const includePhotos = check('Include photos');
+  const print = layout => printRecipes([recipe], layout, includePhotos.firstElementChild.checked);
   return [actions(link('Recipes', 'recipes'), button(favorite ? 'Remove favorite' : 'Add favorite', () =>
     change(data => {
       data.favorites = favorite ? data.favorites.filter(id => id !== key) : [...data.favorites, key];
     }, favorite ? 'Favorite removed.' : 'Favorite saved.'))),
-  actions(button('Print Letter', () => printRecipes([recipe], 'letter')),
-    button('Print 4×6 card', () => printRecipes([recipe], 'card'))),
+  actions(button('Print Letter', () => print('letter')),
+    button('Print 4×6 card', () => print('card')), hasRecipePhotos(recipe) ? includePhotos : null),
   ...recipeBody(recipe),
   actions(recipe.kind === 'personal' ? link('Edit recipe', 'recipe-edit/' + recipe.id, true) :
     recipe.kind === 'library' ? button('Duplicate as personal recipe', () => {
