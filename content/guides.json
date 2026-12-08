@@ -382,6 +382,25 @@
           "label": "FDA — Homemade ice cream safety"
         }
       ]
+    },
+    {
+      "title": "Build a freezer pantry with portion trays",
+      "body": "Freeze safely handled ingredients promptly in clean covered freezer-safe trays, leaving room for expansion. Once solid, transfer to airtight freezer packaging and label food, wood, portion and date. Maintain 0°F or below and thaw in the refrigerator. Freezing does not sanitize food. Suggested portions: 1/4 cup plain smoked butter, 1/2 cup shredded hard cheese, 1 cup dry smoked nuts. Ordinary unsmoked food quality references: butter 6–9 months, shredded cheese 3–4 months, salted nuts 6–8 months, unsalted nuts 9–12 months. These are not tested smoked-product shelf lives. Ordinary heavy cream has a 2–4 month quality reference, but the experimental smoked cream recipe requires immediate cooked use; freeze the safely cooked sauce instead, rather than extending that recipe's storage instructions.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://extension.illinois.edu/food-safety/freezer-storage",
+          "label": "Illinois Extension — Freezer Storage"
+        },
+        {
+          "url": "https://food.unl.edu/free-resource/food-storage/",
+          "label": "UNL Extension — Home Food Storage"
+        },
+        {
+          "url": "https://extension.illinois.edu/food-preservation/freezing-faq",
+          "label": "Illinois Extension — Freezing FAQ"
+        }
+      ]
     }
   ],
   "equipment": [

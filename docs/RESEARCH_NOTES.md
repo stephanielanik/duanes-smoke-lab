@@ -115,3 +115,8 @@ Family card and owner-confirmed ingredient interpretation and raw egg tradition 
 Epicurious and Bradley Smoker document ice-cooled dairy smoking; Bradley blends smoked and fresh cream before cooking custard. The short tube trial and family ratio are original adaptations, not validated equivalents. Require continuous cold holding and immediate cooked use. https://www.epicurious.com/recipes/food/views/smoked-condiments-374132
 https://www.bradleysmoker.com/blogs/recipes-desserts/smoked-bourbon-ice-cream-recipe
 https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection
+
+
+## Freezer pantry
+Illinois and UNL Extension ordinary food freezer quality windows are reference values, not validated smoked-food storage periods. Keep the smoked cream recipe's immediate cooked use restriction; freeze cooked sauce instead. https://extension.illinois.edu/food-safety/freezer-storage
+https://food.unl.edu/free-resource/food-storage/
