@@ -391,11 +391,11 @@
       "category": "Beverages",
       "wood": "Cherry",
       "description": "A little campfire flavor in your whiskey on the rocks. Try cherry or maple smoke with large ice cubes.",
-      "equipment": "Compatible grill, smoke tube, clean shallow food-safe pan, clean ice molds.",
-      "ingredients": "Ice made from potable water\nFood-grade pellets",
-      "steps": "1. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Place ice in a clean shallow pan away from ash and the tube.\n3. Keep chamber at or below 80°F. Start with a brief smoke exposure and adjust future batches to taste; the cited general guide does not specify duration.\n4. Transfer melted ice to clean molds and freeze promptly.",
-      "criticalSafety": "Use potable water and sanitized food-contact equipment. Freezing does not sanitize contaminated water. Discard if ash or other contamination enters the pan.\n\nStorage: Keep frozen in a clean sealed container.",
-      "servingIdeas": "A large cube in whiskey on the rocks, an Old Fashioned, iced tea or lemonade.",
+      "equipment": "Compatible outdoor grill and smoke tube\nShallow pan\nIce molds\nChamber thermometer",
+      "ingredients": "Ice made from drinking water\nFood-grade smoking pellets",
+      "steps": "1. Set up: Light your smoke tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Arrange: Place ice in a clean shallow pan away from the tube and ash.\n3. Smoke: Keep the chamber at 80°F or below. Start with a brief flavor trial.\n4. Freeze: Pour the melted ice into clean molds and freeze promptly.",
+      "criticalSafety": "Discard if ash or other contamination enters the pan. Freezing does not sanitize water. Store frozen in a sealed container.",
+      "servingIdeas": "Whiskey on the rocks: Add one large smoked cube to your favorite whiskey.\n\nOld Fashioned: Try cherry or maple smoke.\n\nAlcohol-free: Try a cube in iced tea or lemonade.",
       "pelletRecommendations": [
         {
           "wood": "Cherry",
@@ -429,11 +429,11 @@
       "category": "Seasonings",
       "wood": "Apple",
       "description": "A small-batch flavor experiment for plain olive oil, perfect for bread dipping, dressings and finishing grilled vegetables.",
-      "equipment": "Compatible grill, smoke tube, clean dry shallow food-safe dish.",
-      "ingredients": "Plain commercially bottled olive oil\nFood-grade pellets",
-      "steps": "1. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Pour a small amount of oil into a clean dry shallow dish.\n3. Keep chamber at or below 80°F and try a brief exposure; adjust future batches to taste. The general source does not specify a duration.\n4. Transfer to a clean dry sealed container.",
-      "criticalSafety": "Use plain oil only. Do not add fresh garlic, herbs or other moist ingredients for storage. Avoid water and ash contamination. Smoking does not establish a new shelf life.\n\nStorage: Make small batches for prompt use; follow original oil storage instructions. No validated shelf life for the modified oil is claimed.",
-      "servingIdeas": "Drizzle on grilled vegetables, steak or bread; add to salad dressing immediately before serving.",
+      "equipment": "Compatible outdoor grill and smoke tube\nShallow pan\nChamber thermometer",
+      "ingredients": "Plain bottled olive oil\nFood-grade smoking pellets",
+      "steps": "1. Set up: Light your smoke tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Pour: Spread a small amount of oil in a clean, dry shallow pan away from the tube and ash.\n3. Smoke: Keep the chamber at 80°F or below. Start with a brief flavor trial.\n4. Bottle: Transfer to a clean, dry sealed container.",
+      "criticalSafety": "Make small batches for prompt use and follow the original oil storage instructions. Keep water and ash out. Do not add fresh garlic, herbs or other moist ingredients to oil for storage.",
+      "servingIdeas": "Bread dipping: Serve with herbs added just before eating.\n\nFinishing oil: Drizzle over grilled vegetables or steak.\n\nSalad dressing: Add to your favorite dressing just before serving.",
       "pelletRecommendations": [
         {
           "wood": "Apple",
@@ -460,10 +460,10 @@
       "category": "Seasonings",
       "wood": "Apple",
       "description": "Stock your pantry with smoked paprika, garlic, onion and peppercorns, then mix your own signature BBQ rubs.",
-      "equipment": "Compatible outdoor grill, smoke tube, shallow clean dry food-safe pans.",
-      "ingredients": "Commercially packaged dry paprika, garlic powder, onion powder or whole black peppercorns\nFood-grade smoking pellets",
-      "steps": "1. Follow your grill and tube manuals; use outdoors with the grill heat off only if permitted. Maintain ventilation.\n2. Spread each dry spice in its own shallow pan, away from the tube and ash.\n3. The A-MAZE-N manual suggests starting with two hours for dry spices and mixing about every 30 minutes. This is a flavor reference for that equipment, not a required time or validated equivalent for your tube. Check flavor and conditions during the session; stop earlier if desired.\n4. Cool completely and transfer to clean dry airtight containers. Label each spice, wood and batch date.",
-      "criticalSafety": "Use commercially packaged dry seasonings only, not fresh garlic or herbs. Keep dry and avoid ash and cross-contamination. Cold smoking does not sanitize spices or extend their shelf life.\n\nStorage: Store sealed, dry and away from heat and light. Follow original package storage guidance.",
+      "equipment": "Compatible outdoor grill and smoke tube\nShallow dry pans",
+      "ingredients": "Packaged dry paprika, garlic powder, onion powder or whole black peppercorns\nFood-grade smoking pellets",
+      "steps": "1. Set up: Light your smoke tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Spread: Place each spice in its own shallow, dry pan away from the tube and ash.\n3. Smoke: For ground spices, try up to 2 hours, stirring about every 30 minutes. Check flavor and stop earlier if desired. Start with a short trial for whole peppercorns.\n4. Store: Cool completely, seal in dry jars and label with spice, wood and date.",
+      "criticalSafety": "Use dry packaged spices, not fresh garlic or herbs. Keep dry and sealed away from heat and light. Follow original package storage guidance; smoking does not sanitize spices or extend shelf life.",
       "servingIdeas": "Smoked paprika on deviled eggs; smoked garlic and onion in party mix; grind smoked peppercorns over steak. Blend smoked paprika, garlic, onion and pepper with your smoked salt to taste for a signature rub.\n\nSignature rub experiments (parts by volume; use teaspoons for small batches):\nSteakhouse: 2 smoked salt, 2 black pepper, 1 garlic powder, 1 onion powder.\nSweet BBQ: 4 brown sugar, 2 smoked paprika, 1 smoked salt, 1 garlic powder, 1 onion powder.\nSweet Heat: 4 brown sugar, 2 smoked paprika, 1 smoked salt, 1/2 cayenne.\nSmoky Garlic: 2 smoked garlic powder, 1 smoked onion powder, 1 smoked salt, 1 black pepper.\nSalmon finishing blend: 2 brown sugar, 1 smoked pepper, 1 garlic powder, 1 dried dill.\nThese are original flavor suggestions for seasoning, not curing or brining formulas. Use dry ingredients only; store clean, dry and sealed, following original ingredient storage guidance. Label ingredients when sharing.\n\nTry replacing regular garlic powder, onion powder or seasoned salt in your usual party mix with smoked equivalents. Adjust salt to taste; do not replace curing salts or change a validated brine.",
       "pelletRecommendations": [
         {
@@ -482,7 +482,7 @@
           "preferred": false
         }
       ],
-      "notes": "Apple is the manual author's preference; other woods and serving ideas are subjective. Whole peppercorns are listed as suitable, but no separate timing is specified.",
+      "notes": "Apple is a gentle starting wood. The two-hour suggestion comes from a reference smoke-tube manual; adjust to your equipment and taste.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "sources": [
@@ -503,11 +503,11 @@
       "category": "Sweets",
       "wood": "Cherry",
       "description": "Add a hint of smoke to chocolate chips or bars for cookies, brownies, ice cream and homemade candy.",
-      "equipment": "Compatible outdoor grill, smoke tube, two nesting food-safe pans, ice, chamber thermometer.",
-      "ingredients": "12 ounces commercially packaged semisweet chocolate chips or plain chocolate bars\nIce for cooling (about 6 cups for chips)\nFood-grade cherry or apple pellets",
-      "steps": "1. Use clean equipment outdoors. Follow the grill and tube manuals; use the grill with its heat off only if permitted, and maintain ventilation.\n2. Nest a dry shallow pan above a pan of ice. Spread chocolate in the dry pan, keeping it away from the tube, ash and meltwater.\n3. Smoke chips for up to 30 minutes as a flavor trial, stirring occasionally and monitoring chamber temperature. Stop early if chocolate softens or condensation forms. For bars, begin with a short trial rather than assuming the same timing.\n4. Transfer dry chocolate to a clean airtight container once cool. Taste and adjust future batches.",
-      "criticalSafety": "Use ready-to-eat chocolate. Cold smoke does not sanitize food. Avoid ash, meltwater and cross-contamination; do not claim a longer shelf life.\n\nStorage: Keep cool and dry in a clean sealed container according to the original chocolate package. No extended shelf life is established.",
-      "servingIdeas": "Chocolate chip cookies, brownies, s'mores, or melted chocolate bark with smoked nuts and a pinch of smoked sea salt.",
+      "equipment": "Compatible outdoor grill and smoke tube\nTwo nesting pans\nIce\nChamber thermometer",
+      "ingredients": "12 oz ready-to-eat semisweet chocolate chips or plain chocolate bars\nAbout 6 cups ice for chips\nFood-grade cherry or apple pellets",
+      "steps": "1. Set up: Light your smoke tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Arrange: Nest a dry shallow pan over ice. Spread chocolate in the dry pan away from the tube, ash and meltwater.\n3. Smoke: Try up to 30 minutes for chips, stirring occasionally and checking chamber temperature. Stop if chocolate softens or condensation forms. Start with a shorter trial for bars.\n4. Store: Once cool and dry, transfer to an airtight container.",
+      "criticalSafety": "Keep chocolate cool and dry, away from ash and meltwater. Follow the original package storage guidance.",
+      "servingIdeas": "Baking: Try smoked chips in cookies or brownies.\n\nChocolate bark: Combine melted smoked chocolate with smoked nuts and a pinch of smoked sea salt.\n\nDessert: Add to homemade ice cream or s'mores.",
       "pelletRecommendations": [
         {
           "wood": "Cherry",
@@ -520,7 +520,7 @@
           "preferred": false
         }
       ],
-      "notes": "The 30-minute chip method is a published culinary reference, not a validated safety process. Ice is for preventing melting, not a pathogen control. Bar variation is a flavor experiment.",
+      "notes": "Ice helps prevent melting. Start with a small batch.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "sources": [
@@ -590,11 +590,11 @@
       "category": "Seasonings",
       "wood": "Pecan",
       "description": "Experiment with smoky brown sugar for BBQ rubs and desserts, or granulated sugar for drinks and baking.",
-      "equipment": "Compatible outdoor grill, smoke tube, clean dry shallow pan.",
-      "ingredients": "1 cup brown, granulated or coarse decorating sugar\nFood-grade pellets",
-      "steps": "1. Set up tube outdoors according to both equipment manuals; keep grill heating system off only if permitted.\n2. Spread sugar thinly in a dry shallow pan away from ash and the tube. Break up clumps.\n3. Begin with a short flavor trial, stir periodically and compare later batches. The source's 3–4 hours and stirring every 30–45 minutes apply to its heated 160–180°F method, not a verified cold-smoking schedule.\n4. Keep sugar dry; omit water misting for this adaptation. Transfer to a clean dry airtight jar once cool.",
-      "criticalSafety": "Use clean dry equipment and avoid ash or moisture contamination. Do not use powdered sugar near airflow or ignition sources. Cold smoking does not sanitize sugar or establish a longer shelf life.\n\nStorage: Keep sealed and dry according to original sugar packaging. No extended shelf life is claimed.",
-      "servingIdeas": "Brown sugar for BBQ rubs and cookies; granulated sugar for lemonade; coarse sugar for cocktail rims.\n\nTry smoked brown sugar in the Sweet BBQ or Sweet Heat dry rub, or in a warm bourbon pecan dessert sauce.",
+      "equipment": "Compatible outdoor grill and smoke tube\nShallow dry pan",
+      "ingredients": "1 cup brown, granulated or coarse decorating sugar, clumps broken up\nFood-grade smoking pellets",
+      "steps": "1. Set up: Light your smoke tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Spread: Pour sugar into a thin layer in a dry shallow pan away from the tube and ash.\n3. Smoke: Start with a brief flavor trial, stirring periodically. Keep sugar dry; do not mist with water.\n4. Store: Cool and seal in a dry airtight jar.",
+      "criticalSafety": "Keep dry and follow original package storage guidance. Do not use powdered sugar near airflow or ignition sources.",
+      "servingIdeas": "Brown sugar: Try in BBQ rubs, cookies or bourbon pecan sauce.\n\nGranulated sugar: Stir into lemonade.\n\nCoarse sugar: Use on cocktail rims.",
       "pelletRecommendations": [
         {
           "wood": "Pecan",
@@ -612,7 +612,7 @@
           "preferred": false
         }
       ],
-      "notes": "Cold-tube adaptation is a flavor experiment, not a tested equivalent of the heated recipe.",
+      "notes": "The source's longer smoking time is for a heated method. Start small with the cold tube.",
       "sources": [
         {
           "url": "https://www.cravethegood.com/smoked-sugar/",
@@ -627,11 +627,11 @@
       "category": "Dairy",
       "wood": "Maple",
       "description": "A versatile smoked pantry staple for steaks, popcorn, mashed potatoes, Chex Mix and even dessert sauces.",
-      "equipment": "Compatible outdoor grill, smoke tube, two nesting food-safe pans, ice and food thermometer.",
-      "ingredients": "1 pound commercially produced pasteurized butter, salted or unsalted\nIce\nFood-grade smoking pellets",
-      "steps": "1. Start with chilled butter. Slice and arrange in a clean shallow pan nested over ice, keeping meltwater out.\n2. Set up the smoke tube outdoors following both equipment manuals; keep grill heat off if permitted and maintain ventilation.\n3. Try 20–30 minutes of smoke, monitoring butter temperature and replenishing ice as needed. Stop if you cannot maintain 40°F or below. This short trial is an adaptation, not a tested equivalent of either source setup.\n4. Transfer promptly to a clean covered container and refrigerate.",
-      "criticalSafety": "Keep butter chilled at 40°F or below as a conservative rule. Count all unrefrigerated handling time; discard perishable mixtures after two hours (one hour above 90°F). Cold smoke does not sanitize or preserve butter. Prevent ash and meltwater contamination.\n\nStorage: Refrigerate plain butter according to original package instructions. For fresh garlic or herb compound butter, refrigerate promptly and use within four days or freeze; never store at room temperature.",
-      "servingIdeas": "Maple or apple butter for popcorn, bread, corn and potatoes. Try cinnamon and brown sugar, or chopped smoked pecans. For savory butter add roasted garlic, rosemary or dill immediately before use. For Grandpa Neil's Campfire Sundae, try smoked butter in a warm bourbon brown sugar pecan sauce; start with just one smoked ingredient to avoid overpowering the dessert.\n\nUse smoked butter in your usual oven-baked Chex Mix in place of regular butter; no separate smoking step is necessary.\n\nCampfire sundae sauce (original flavor experiment): melt 4 tbsp butter (smoked or regular), stir in 1/2 cup brown sugar and 1/2 cup pasteurized heavy cream, simmer gently 3–5 minutes, stirring. Remove from heat and away from flame before adding 2 tbsp bourbon and 1/2 tsp vanilla. Stir in 1/2 cup chopped ready-to-eat smoked pecans and a pinch of salt. Serve warm over ice cream. Alcohol remains; omit bourbon for an alcohol-free version. Refrigerate leftovers promptly and use within 3–4 days. For smoky mashed potatoes, substitute smoked butter for regular butter in your usual cooked potato recipe; serve hot or refrigerate promptly.",
+      "equipment": "Compatible outdoor grill and smoke tube\nTwo nesting pans\nIce\nFood thermometer",
+      "ingredients": "1 lb pasteurized butter, salted or unsalted, sliced and chilled\nIce\nFood-grade smoking pellets",
+      "steps": "1. Set up: Light your smoke tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Arrange: Place butter in a shallow pan nested over ice, away from the tube and ash. Keep meltwater out.\n3. Smoke: Start with 20–30 minutes. Keep butter at 40°F or below, replenishing ice as needed. Stop if you cannot keep it cold.\n4. Chill: Transfer to a covered container and refrigerate promptly.",
+      "criticalSafety": "Follow original butter package storage guidance. Count cumulative unrefrigerated time; discard perishable mixtures at 2 hours (1 hour above 90°F). Refrigerate fresh garlic or herb compound butter promptly and use within 4 days or freeze. Never store those mixtures at room temperature.",
+      "servingIdeas": "Everyday: Try maple or apple butter on popcorn, bread, corn or mashed potatoes.\n\nSweet butter: Mix with cinnamon and brown sugar or chopped smoked pecans.\n\nSavory butter: Add roasted garlic, rosemary or dill just before serving.\n\nChex Mix shortcut: Replace regular butter with smoked butter and bake as usual. No extra smoking needed.\n\nCampfire Sundae sauce: Melt 4 tbsp butter (smoked or regular). Stir in ½ cup brown sugar and ½ cup pasteurized heavy cream. Simmer gently for 3–5 minutes, stirring. Remove from heat and away from flame before adding 2 tbsp bourbon and ½ tsp vanilla. Stir in ½ cup chopped ready-to-eat smoked pecans and a pinch of salt. Serve warm over ice cream. Alcohol remains; omit bourbon for an alcohol-free version. Refrigerate leftovers promptly and use within 3–4 days.",
       "pelletRecommendations": [
         {
           "wood": "Maple",
@@ -659,7 +659,7 @@
           "preferred": false
         }
       ],
-      "notes": "Western BBQ uses charcoal and chips over ice for 20–30 minutes; All Things Barbecue uses a tube and ice for a longer session in different equipment. The short tube trial is our conservative adaptation. Wood pairings are subjective.",
+      "notes": "Start with one smoked ingredient in the sundae sauce and adjust to taste. The short butter smoking time is a starting trial adapted from the linked methods.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "sources": [
