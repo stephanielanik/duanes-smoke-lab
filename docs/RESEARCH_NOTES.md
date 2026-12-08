@@ -101,3 +101,7 @@ Original flavor substitutions connect existing recipes, including smoked butter 
 Pit Boss documents 5–10 minutes of tube smoke on filled hard-boiled eggs; Yoder documents smoking peeled eggs before filling in its own equipment. Use short exposure and FDA egg refrigeration/time limits, no shelf-life extension. Whole-egg short trial and pantry toppings are adaptations. https://www.pitboss-grills.com/pages/recipes/cold-smoked-deviled-eggs
 https://www.yodersmokers.com/2023/11/smoked-deviled-eggs/
 https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety
+
+
+## Dessert and potato pantry variations
+Original bourbon pecan sauce and smoked butter potato substitution are serving ideas, not tested recipes. Family ice cream remains pending clarification. FDA recommends pasteurized dairy and a cooked egg base for optimal safety, especially for older adults; heat egg base to 160°F and chill before churning. UNL Extension provides a cooked custard reference: https://food.unl.edu/article/how-make-homemade-ice-cream-without-raw-eggs/ . FDA: https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection .
