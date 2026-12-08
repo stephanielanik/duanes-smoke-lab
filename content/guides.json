@@ -255,7 +255,7 @@
   "safety": [
     {
       "title": "Smoke is flavor, not preservation",
-      "body": "Ordinary home smoking and light brining do not make fish shelf-stable. Harmful bacteria, including Clostridium botulinum, can remain a concern. Keep smoked fish refrigerated or frozen, including vacuum-packaged fish. Never store it at room temperature. Do not create a shelf-life claim from smoke color, taste, salt level or vacuum packaging.",
+      "body": "Think of smoked ingredients as their original foods with extra flavor. Home smoking and light brining do not make fish shelf-stable. Refrigerate or freeze smoked fish, even when vacuum-packed; smoke intensity and saltiness are not measures of storage life.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -270,7 +270,7 @@
     },
     {
       "title": "Keep seafood cold during preparation and storage",
-      "body": "FDA says store seafood in a clean refrigerator at 40°F or below. University of Alaska Fairbanks recommends holding fish below 38°F during smoking preparation and keeping its smoked-fish products refrigerated below 38°F or frozen. Use a refrigerator thermometer; do not assume the dial setting equals the actual temperature. Thaw frozen seafood in the refrigerator. Remove vacuum-packed fish from its original reduced-oxygen packaging before refrigerator thawing. Do not thaw fish on the counter.",
+      "body": "The UAF smoked-fish method uses a stricter temperature target than ordinary seafood storage: below 38°F during preparation and storage. Check with a refrigerator thermometer. Remove vacuum packaging before thawing frozen fish in the refrigerator.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -289,7 +289,7 @@
     },
     {
       "title": "Prevent raw-to-cooked cross-contamination",
-      "body": "Wash hands after handling raw fish. Wash cutting boards, dishes, utensils and countertops with soap and hot water between raw seafood and ready-to-eat food; sanitize nonporous surfaces as appropriate. Use separate clean trays, tongs and serving platters for finished smoked fish. Never place cooked fish on a surface that held raw fish without cleaning and sanitizing it first.",
+      "body": "When smoking fish, set aside a separate tray and utensils for the finished batch. Keep raw-fish equipment separate from the mesh tray and tools you use for ready-to-eat cheese, nuts and snacks; wash and sanitize between uses.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -304,7 +304,7 @@
     },
     {
       "title": "Cold-smoked fish is not cooked",
-      "body": "Cold smoking keeps fish below 90°F and produces raw smoked fish. It does not provide the pathogen-reducing heat treatment used in hot smoking and can allow bacteria to grow. University of Alaska Fairbanks warns that the entire cold-smoking process takes place in the 40°F to 140°F danger zone. This app does not provide a beginner home cold-smoked salmon recipe. Do not assume ordinary home freezer history, brining or smoking makes wild-caught salmon safe to eat raw or cold-smoked.",
+      "body": "Cold-smoked salmon remains raw. Unlike hot smoking, the traditional fish cold-smoking process does not provide a cooking step and takes place in temperatures that allow bacterial growth. Ordinary freezer history, brining and smoke are not enough to establish safety for wild-caught sockeye. Use the hot-smoked sockeye recipe instead.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -315,11 +315,14 @@
           "url": "https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-5-Download.pdf",
           "label": "FDA — Fish and Fishery Products Hazards and Controls Guidance, Chapter 5"
         }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-alaskan-sockeye-salmon"
       ]
     },
     {
       "title": "Serve perishable food promptly",
-      "body": "FDA says seafood and other perishable foods should not remain out of refrigeration for more than 2 hours, or more than 1 hour when outside temperatures are above 90°F. Keep chilled smoked fish and cream-cheese spreads cold during serving; use ice or return food to refrigeration promptly.",
+      "body": "For a party platter, serve small portions of smoked fish, cheese or spread and replenish from the fridge. Keep chilled dishes on ice as needed. Count all time out of refrigeration toward the 2-hour limit (1 hour above 90°F).",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -330,13 +333,18 @@
     },
     {
       "title": "Cold-smoking cooked potatoes, eggs and cream",
-      "body": "These foods are perishable even when cooked or pasteurized. Keep at 40°F or below; count cumulative unrefrigerated handling time and discard at two hours (one hour above 90°F). Cold smoke is not a kill step. See the deviled egg recipe for a short culinary method. The experimental cream recipe requires continuous cold holding and immediate cooked use; discard if temperature control fails. For potatoes, use smoked butter in a normal cooked recipe.",
+      "body": "Cold smoking adds flavor without cooking. Keep these ingredients at 40°F or below; count cumulative unrefrigerated time and discard at 2 hours (1 hour above 90°F). For eggs, try the short deviled egg recipe. For potatoes, use smoked butter instead. Smoked cream is a separate experiment: keep it at 40°F or below continuously, discard if temperature control fails, and cook immediately.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
           "label": "FoodSafety.gov — Safe food handling"
         }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-deviled-eggs",
+        "cold-smoked-butter",
+        "cold-smoked-cream"
       ]
     },
     {
@@ -404,7 +412,7 @@
     },
     {
       "title": "Packaging and sharing smoked food",
-      "body": "Use clean food-safe containers. Package dry snacks only when cool and dry. Keep perishable foods refrigerated at 40°F or below (below 38°F for the UAF smoked-fish method). Transport chilled foods in an insulated cooler with sufficient ice or frozen packs and a thermometer. Tell recipients to refrigerate immediately. For cooked leftovers, USDA recommends shallow covered containers, refrigeration within two hours (one hour above 90°F), and use within three to four days or freezing; follow any stricter recipe-specific instructions. Smoking and vacuum packaging do not establish shelf stability. Label the batch date and storage instructions.",
+      "body": "A jar of smoked salt or a bag of party mix makes an easy gift. Let dry snacks cool before sealing. For chilled gifts, use an insulated cooler with ice packs and a thermometer: 40°F or below, or below 38°F for UAF smoked fish. Label the batch date and storage instructions. Ordinary cooked leftovers should be refrigerated within 2 hours (1 hour above 90°F) and used within 3–4 days or frozen; follow stricter recipe limits where applicable. Vacuum packaging does not make smoked food shelf-stable.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -419,7 +427,7 @@
     },
     {
       "title": "Label ingredients and allergens",
-      "body": "For gifts, list every ingredient and identify allergens from the actual packages used. The nine major US allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soy and sesame. Name the specific nuts and fish. Check seasoning blends, Worcestershire sauce and snack mixes each time. Shared baskets and utensils can transfer allergens; clean thoroughly and disclose possible cross-contact. Do not promise allergen-free food from shared equipment. These are practical gift-label suggestions, not a determination of commercial labeling compliance.",
+      "body": "When sharing a batch, include an ingredient label and name any allergens, including specific nuts and fish. Check packaged seasonings and sauces for hidden ingredients. Shared smoking trays can transfer allergens, so disclose possible cross-contact rather than promising an allergen-free batch. The nine major US allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soy and sesame.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -430,13 +438,17 @@
     },
     {
       "title": "Homemade ice cream safety",
-      "body": "Use pasteurized milk and cream. Choose an egg-free base or a cooked egg base reaching 160°F, then chill thoroughly before churning. Pasteurized eggs are an alternative to ordinary raw shell eggs; FDA favors a cooked base for optimal safety, particularly for vulnerable people. Freezing is not a pathogen kill step. Smoked dry mix-ins are the simpler option. The experimental smoked cream recipe requires continuous cold holding and immediate use in a cooked custard; it is not a validated process.",
+      "body": "Grandpa Neil's original recipe used raw eggs. A cooked custard reaching 160°F preserves the family ingredients while reducing the egg safety risk. Use pasteurized dairy and chill the base thoroughly before churning. For a no-cook version, choose commercially pasteurized eggs suitable for uncooked recipes. Freezing does not kill Salmonella. Smoked nuts and chocolate are easy flavor additions; smoked cream must be held at 40°F or below and used immediately in a cooked custard.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection",
           "label": "FDA — Homemade ice cream safety"
         }
+      ],
+      "relatedRecipes": [
+        "grandpa-neils-ice-cream",
+        "cold-smoked-cream"
       ]
     },
     {
@@ -539,13 +551,16 @@
     },
     {
       "title": "Make your own smoked seasoning blends",
-      "body": "Smoke individual dry spices using the dry-spice master recipe, then mix small batches to taste. Use clean dry utensils and containers. Keep blends dry and airtight; label ingredients and batch date. These are flavor seasonings, not curing mixtures or fish brines. See the dry-spice recipe for suggested blend ratios.",
+      "body": "Smoke dry spices separately so you can adjust each flavor in your finished rub. Mix small batches, label the wood and date, and store dry and airtight. The five signature rubs in Smoked Spices & Peppercorns are finishing and cooking seasonings, not curing mixtures or fish brines.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf",
           "label": "A-MAZE-N manual — dry smoked seasonings and storage"
         }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-dry-spices"
       ]
     },
     {
