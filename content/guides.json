@@ -35,6 +35,21 @@
       "food": "Chex Mix",
       "wood": "Maple-Hickory-Cherry",
       "note": "Suggested flavor experiment; not yet a validated recipe."
+    },
+    {
+      "food": "Mixed nuts",
+      "wood": "Pecan",
+      "note": "Traeger Kitchen selects pecan for its mixed-nut recipe; flavor pairing only."
+    },
+    {
+      "food": "Mixed nuts",
+      "wood": "Hickory",
+      "note": "Traeger Kitchen selects hickory for its savory smoked-nut recipe; flavor pairing only."
+    },
+    {
+      "food": "Chex Party Mix",
+      "wood": "Hickory",
+      "note": "Traeger Kitchen selects hickory for its Chex Party Mix; flavor pairing only."
     }
   ],
   "safety": [

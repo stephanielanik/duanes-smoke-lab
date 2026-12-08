@@ -97,6 +97,70 @@
           "label": "FDA — Seafood safety and serving"
         }
       ]
+    },
+    {
+      "id": "smoked-nut-mix",
+      "title": "Hot-Smoked Sweet & Savory Nut Mix",
+      "method": "hot",
+      "category": "Snacks",
+      "wood": "Pecan",
+      "description": "A sweet, savory and lightly spicy hot-smoked mixed-nut recipe. Begin with commercially ready-to-eat roasted nuts; the short smoking step adds flavor and is not a validated pathogen-reduction treatment.",
+      "equipment": "Pellet grill capable of maintaining 250°F; parchment-lined rimmed baking sheet or shallow grill-safe tray; mixing bowl; clean utensils; airtight food-safe storage container.",
+      "ingredients": "3 cups commercially roasted, ready-to-eat mixed nuts (include pistachios and macadamias if desired)\n1 1/2 tablespoons brown sugar\n1 teaspoon dried thyme\n1/4 teaspoon cayenne pepper\n1/4 teaspoon mustard powder\n1 tablespoon extra-virgin olive oil\nOptional: additional salt to taste",
+      "steps": "1. Use commercially roasted, ready-to-eat nuts. Do not use this short smoking method as a substitute for a validated treatment of raw nuts.\n2. Preheat the pellet grill to 250°F with the lid closed for 15 minutes, following the grill manufacturer's instructions.\n3. Combine the nuts, brown sugar, thyme, cayenne, mustard powder and olive oil in a large bowl; toss to coat.\n4. Spread the nuts in a single layer on a parchment-lined baking sheet.\n5. Place the sheet in the grill and smoke for 20 minutes.\n6. Remove carefully and cool. Taste once cool and add salt if desired.\n7. Store only after completely cool in a clean, dry, airtight container. Protect from heat, moisture and light; refrigerate or freeze for longer quality storage.",
+      "parameters": "Published Traeger Kitchen method: 250°F grill setting, preheated 15 minutes; nuts on a parchment-lined cookie sheet for 20 minutes. The recipe source specifies mixed nuts, brown sugar, thyme, cayenne, mustard powder and olive oil. The smoke step is for flavor; it is not a validated Salmonella reduction process.",
+      "storage": "This recipe begins with commercially roasted, ready-to-eat nuts and adds oil and seasonings. Cool completely before sealing to limit condensation. Store in a clean, dry, airtight container and protect from heat, moisture and light. For best quality, refrigerate or freeze nuts; UC Davis notes nuts retain quality longer at 40°F or below or frozen at 0°F. No validated shelf-life claim is made for this smoked, seasoned mixture. Discard if it becomes damp, moldy or rancid.",
+      "notes": "MASTER RECIPE — suitable for a mix that includes Dad's favorites, pistachios and macadamias. The cited Traeger recipe gives a 3-cup mixed-nut base. The nut types and mix are flexible flavor choices; smoke intensity and pellet selection are preference, not safety controls.\n\nFLAVOR VARIATIONS:\n• Pistachio-forward: use mostly roasted pistachios; try pecan or hickory pellets and garlic/black pepper.\n• Macadamia-forward: use mostly roasted macadamias; try maple pellets with a little brown sugar and sea salt.\n• Sweet heat: add honey powder, cayenne and cinnamon before smoking, based on the published Diva Q variation.\n• Savory: use thyme, mustard, cayenne and brown sugar as in the master recipe.\n\nSafety note: only use ready-to-eat commercially roasted nuts in this 250°F/20-minute flavor recipe. Extension guidance for home roasting raw tree nuts describes a separate 300°F oven treatment for at least 10 minutes in a single layer; that separate suggestion is not validated for this smoker recipe.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.traeger.com/recipes/traeger-smoked-mixed-nuts",
+          "label": "Traeger Kitchen — Traeger Smoked Nut Mix"
+        },
+        {
+          "url": "https://www.traeger.com/recipes/savory-smoked-nuts",
+          "label": "Traeger Kitchen — Diva Q's Savory Smoked Nuts"
+        },
+        {
+          "url": "https://ask.extension.org/kb/faq.php?id=778836",
+          "label": "Ask Extension — Home roasting nuts and Salmonella risk"
+        },
+        {
+          "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/44384_1.pdf",
+          "label": "UC Davis Food Safety — Safe handling and storage of nuts"
+        }
+      ]
+    },
+    {
+      "id": "smoked-chex-party-mix",
+      "title": "Hot-Smoked Chex Party Mix",
+      "method": "hot",
+      "category": "Snacks",
+      "wood": "Hickory",
+      "description": "A savory hot-smoked snack mix with Chex cereals, nuts, pretzels and bagel chips, adapted from Traeger Kitchen's published Chex Party Mix.",
+      "equipment": "Pellet grill capable of maintaining 250°F; large grill-safe roasting pan; heat-safe spoon or spatula; paper towels or cooling tray; airtight storage container.",
+      "ingredients": "6 tablespoons butter or margarine\n2 tablespoons Worcestershire sauce\n1 1/2 teaspoons seasoned salt\n3/4 teaspoon garlic powder\n1/2 teaspoon onion powder\n3 cups Corn Chex\n3 cups Rice Chex\n3 cups Wheat Chex\n1 cup commercially ready-to-eat mixed nuts\n1 cup bite-size pretzels\n1 cup garlic or regular bagel chips, broken into bite-size pieces",
+      "steps": "1. Preheat the pellet grill to 250°F with the lid closed for 15 minutes, following the grill manufacturer's instructions.\n2. Melt the butter in a large grill-safe roasting pan. Stir in Worcestershire sauce, seasoned salt, garlic powder and onion powder.\n3. Add the Corn Chex, Rice Chex, Wheat Chex, ready-to-eat nuts, pretzels and bagel chips. Toss until evenly coated.\n4. Close the grill lid and cook for 1 hour, stirring every 15 minutes so the mix heats and browns evenly.\n5. Spread the mix on paper towels or a clean tray to cool completely before packaging.\n6. Store in a clean, dry, airtight container. Label the mix with ingredients and allergens when sharing.",
+      "parameters": "Published Traeger Kitchen method: 250°F grill setting, preheated with lid closed for 15 minutes; cook the coated mix in a roasting pan for 1 hour, stirring every 15 minutes. The recipe specifies hickory pellets. Traeger's page labels the cook time as 1 hour.",
+      "storage": "Traeger's recipe states the cooled mix may be stored in a resealable bag or airtight container at room temperature for up to one week. For this app, use a clean, dry, airtight container and cool the mix completely before sealing to avoid condensation. Label ingredients and allergens when sharing. Discard if it becomes damp, moldy or develops an off odor or taste. The one-week period is the source recipe's quality/storage instruction, not a validated preservation claim.",
+      "notes": "VARIATIONS:\n• Ranch: toss with a dry ranch seasoning blend before cooking; check the seasoning label for milk and other allergens.\n• Spicy: add cayenne or chipotle powder to the butter mixture.\n• Extra savory: increase garlic or add onion granules.\n• Everything: add everything bagel seasoning to the coated mix before cooking.\n\nUse commercially ready-to-eat nuts rather than raw nuts. This is a cooked snack mix recipe; it does not validate a pathogen-reduction process for raw nuts. For packaged gifts, list wheat, milk, soy and any nut/peanut ingredients present; check each product label for exact allergens.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.traeger.com/recipes/smoked-chex-party-mix",
+          "label": "Traeger Kitchen — Traeger Chex Party Mix"
+        },
+        {
+          "url": "https://www.chex.com/recipes/original-chex-mix/",
+          "label": "Chex — Original Homemade Chex Party Mix"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "label": "FDA — General perishable food handling and serving"
+        }
+      ]
     }
   ]
 }

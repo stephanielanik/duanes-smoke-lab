@@ -31,3 +31,17 @@ Traeger Kitchen Smoked Salmon Spread supplies the ingredient ratio (6 oz smoked 
 - FDA, Fish and Fishery Products Hazards and Controls Guidance, Chapter 5: https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-5-Download.pdf
 - Traeger Kitchen, Cherry and Black Pepper Smoked Cream Cheese: https://www.traeger.com/recipes/smoked-cheese
 - Traeger Kitchen, Smoked Salmon Spread: https://www.traeger.com/recipes/smoked-salmon-spread
+
+
+## Hot-smoked snacks (December 8, 2026)
+- Traeger Kitchen's Smoked Nut Mix gives a defined 250°F / 20-minute method using 3 cups mixed nuts, brown sugar, thyme, cayenne, mustard powder and olive oil. Use commercially roasted, ready-to-eat nuts in this short flavor-smoking method. Do not describe the smoke cycle as a validated Salmonella treatment.
+- Ask Extension's answer to a home-roasting question says a single layer of raw nuts at or above 300°F for 10 minutes or more is a home-roasting risk-reduction suggestion. It explicitly distinguishes commercial process validation; this is not a validated smoker recipe and is not substituted into the 250°F / 20-minute Traeger method.
+- FDA notes that Salmonella contamination has caused tree-nut recalls and outbreaks; UC Davis Nut Safety Handbook says commercial process lethality needs process/product/equipment validation. The Smoke Lab nut recipe therefore uses ready-to-eat commercially roasted nuts.
+- Traeger Kitchen's Chex Party Mix gives 250°F for one hour, stirring every 15 minutes, with Chex cereals, nuts, pretzels, bagel chips, butter, Worcestershire and seasonings. Keep this a single master method; flavor variations are seasoning options.
+- Traeger notes up to one week at room temperature for its cooled Chex mix in a resealable bag/airtight container. Use clean, dry packaging and do not imply shelf-stability beyond the source recipe. Label allergens when gifting.
+
+## Cold-smoked cheese — source limitations
+- Traeger's page titled Cold Smoked Cheese actually sets the Traeger grill to 165°F and surrounds a smaller cheese pan with ice in a larger pan; it smokes for two one-hour periods with a flip and replenished ice, then refrigerates the parchment-wrapped cheese 2–3 days. This is an ice-assisted grill recipe, not a smoke-tube-only process.
+- Yoder Smokers' tube-smoker method describes a different process using a tube and an idle fan on a specific Yoder grill, with its own ambient temperature and timing recommendations. It also suggests extended vacuum-sealed resting; that is not adopted as a general home storage method.
+- Ontario's cheese-smoking guidance states smoke-vapour temperature should remain below 29–32°C (85–90°F) and identifies PAHs as a concern, emphasizing low smoke temperatures. UC Davis also explains PAHs can form during smoking and other thermal processes.
+- Do not merge these separate methods into a single universal Smoke Lab recipe until the exact smoke chamber, tube placement, actual food/chamber temperature measurement, and safe storage instructions are validated for Duane's equipment. Do not advise extended vacuum-packed refrigerator storage based solely on hobbyist instructions.
