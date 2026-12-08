@@ -1,11 +1,11 @@
 import {
   backupCounts, blankRecord, decodeBackup, encodeBackup, experimentFields, extraRecipeFields, fixtureRecipe, isReviewedGuide, pelletOptions,
-  recipeFields, remainingSeconds, reviewedRecipes, smokingMethods, themes
+  recipeFields, remainingSeconds, reviewedRecipes, smokingMethods
 } from './data.js';
 import { openStorage, readPhotos, readStorage, writeStorage } from './storage.js';
 import {
-  actions, button, card, check, el, experimentBody, field, heading, keyFor, link, p,
-  recipeBody, recipeStatus, recipeThumbnail, recordForm, select, sources
+  actions, button, card, check, el, experimentBody, field, heading, icon, keyFor, link, p,
+  recipeBody, recipeThumbnail, recordForm, select, sources
 } from './views.js';
 import { openPrintSetup } from './printing.js';
 
@@ -22,12 +22,13 @@ document.querySelector('.skip').addEventListener('click', event => {
 });
 let stopClock;
 const selection = new Set();
+for (const anchor of document.querySelectorAll('nav [data-icon]')) anchor.prepend(icon(anchor.dataset.icon));
 
 function announce(message) {
   status.textContent = message;
 }
 
-async function change(update, message, route) {
+async function change(update, message, route, refresh = render) {
   if (busy) {
     announce('A save is already in progress.');
     return;
@@ -42,7 +43,7 @@ async function change(update, message, route) {
       render();
       main.focus();
     } else {
-      render();
+      refresh();
     }
     announce(message);
   } catch (error) {
@@ -82,71 +83,139 @@ function featuredGuide(key) {
     isReviewedGuide(entry) && featuredGuides[key][1].test(normalizedTitle(entry.title)));
 }
 
-function featuredGuideCard(key, fallback) {
-  const guide = featuredGuide(key);
-  const [title] = featuredGuides[key];
-  return el('article', { class: 'card home-feature' }, heading(guide?.title || title),
-    guide ? link('Open guide', 'featured-guide/' + key, key === 'first') : actions(
-      p('This guide is unavailable in the bundled library.'), link(fallback[0], fallback[1])));
+function homeShortcut(label, route, glyph) {
+  return el('a', { href: '#' + route, class: 'home-shortcut' }, icon(glyph), label);
 }
 
 function home() {
-  const salt = library.find(recipe => normalizedTitle(recipe.title) === 'cold smoked sea salt');
-  const family = library.find(recipe => recipe.id === 'grandpa-neils-ice-cream');
-  return [p('Explore cold-smoking recipes and guides, then keep notes on your own batches.'), el('div', { class: 'grid' },
-    featuredGuideCard('first', ['Browse guides', 'guides']),
-    card(heading('Cold-Smoked Sea Salt'), salt ? actions(p('Suggested beginner recipe.'),
-      link('Open recipe', 'recipe/' + keyFor(salt))) : actions(
-      p('This beginner recipe is unavailable in the bundled library.'), link('Cold-smoking recipes', 'recipes/cold'))),
-    featuredGuideCard('pantry', ['Open wood guide', 'wood']),
-    card(heading('More recipes'), p('Find hot-smoking and family recipes in the library.'),
-      actions(link('Browse all recipes', 'recipes'), link('Hot-smoking recipes', 'recipes/hot'),
-        family ? link('Grandpa Neil’s ice cream', 'recipe/' + keyFor(family)) : null)),
-    card(heading('Experiment journal'), link('Open journal', 'journal')),
-    card(heading('Set up Smoke Lab'), actions(link('Equipment', 'equipment'), link('Install', 'settings'))))];
+  const start = featuredGuide('first');
+  return [el('div', { class: 'home-welcome' },
+    p('Find a cold-smoking recipe, pick your pellets, and make it your own.'),
+    el('a', { href: '#recipes', class: 'button primary home-browse' }, icon('recipes'), 'Browse Recipes', icon('arrow'))),
+    el('div', { class: 'home-shortcuts' },
+      homeShortcut('New Experiment', 'experiment-edit', 'plus'),
+      homeShortcut('Favorites', 'recipes/favorites', 'heart')),
+    el('a', { class: 'home-start', href: start ? '#featured-guide/first' : '#guides' },
+      el('span', { class: 'home-start-icon' }, icon('guides')),
+      el('div', {}, heading('Getting Started'), p(start ? start.title : 'Browse the Smoke Lab guides')),
+      icon('arrow'))];
 }
 
-function libraryView(initialMethod) {
-  const recipes = allRecipes();
-  const search = el('input', { type: 'search', placeholder: 'Search recipes' });
-  const choices = key => [['', 'All'], ...[...new Set(recipes.flatMap(item => key === 'wood' ? pelletOptions(item).map(pellet => pellet.wood) : [item[key]]).filter(Boolean))]
-    .sort().map(value => [value, value])];
-  const method = select('method', [['', 'All methods'], ...Object.entries(smokingMethods)], Object.hasOwn(smokingMethods, initialMethod) ? initialMethod : '');
+function libraryView(initialFilter) {
+  const recipes = allRecipes().sort((a, b) => Number(b.method === 'cold') - Number(a.method === 'cold'));
+  const available = new Set(recipes.map(keyFor));
+  for (const key of selection) if (!available.has(key)) selection.delete(key);
+  const search = el('input', { type: 'search', placeholder: 'Search recipes', 'aria-label': 'Search recipes' });
+  const choices = key => [['', 'All'], ...[...new Set(recipes.flatMap(item => key === 'wood' ?
+    pelletOptions(item).map(pellet => pellet.wood) : [item[key]]).filter(Boolean))].sort().map(value => [value, value])];
   const category = select('category', choices('category'));
   const wood = select('wood', choices('wood'));
-  const favorites = check('Favorites only');
-  const results = el('div');
-  const collection = button('Print selected', () => setupPrint(recipes.filter(recipe => selection.has(keyFor(recipe)))));
-  collection.disabled = !recipes.some(recipe => selection.has(keyFor(recipe)));
+  const scope = select('scope', [['', 'All recipes'], ['favorites', 'Favorites'], ['personal', 'Personal recipes']],
+    ['favorites', 'personal'].includes(initialFilter) ? initialFilter : '');
+  scope.id = 'recipe-scope';
+  let method = Object.hasOwn(smokingMethods, initialFilter) ? initialFilter : '';
+  let selecting = false;
+  const results = el('div', { class: 'recipe-grid' });
+  const methodChoices = [['', 'All'], ['cold', 'Cold Smoking'], ['hot', 'Hot Smoking']];
+  const chips = methodChoices.map(([value, label]) => {
+    const chip = button(label, () => { method = value; filter(); });
+    chip.className = 'method-chip';
+    return chip;
+  });
+  const collection = button('Print selected', () =>
+    setupPrint(recipes.filter(recipe => selection.has(keyFor(recipe)))), true);
+  const begin = button('Select to print', () => { selecting = true; filter(); cancel.focus(); });
+  const cancel = button('Cancel selection', () => {
+    selecting = false;
+    selection.clear();
+    filter();
+    begin.focus();
+  });
+  const selectionStatus = el('span', { class: 'selection-count', 'aria-live': 'polite' });
+  const filters = el('details', { class: 'library-filter' },
+    el('summary', {}, icon('filter'), 'Filter'),
+    el('div', { class: 'library-filter-panel' }, field('Category', category), field('Wood', wood)));
+
+  function updateSelection() {
+    collection.disabled = !selection.size;
+    selectionStatus.textContent = `${selection.size} selected`;
+  }
+
+  function favoriteButton(recipe, key) {
+    const heart = button('', () => {
+      const next = !snapshot.data.favorites.includes(key);
+      change(data => {
+        data.favorites = next ? [...data.favorites, key] : data.favorites.filter(id => id !== key);
+      }, next ? 'Favorite saved.' : 'Favorite removed.', undefined, () => {
+        if (scope.value === 'favorites' && !next) {
+          filter();
+          search.focus();
+        } else {
+          syncHeart();
+        }
+      });
+    });
+    heart.className = 'recipe-heart';
+    heart.append(icon('heart'));
+    function syncHeart() {
+      const active = snapshot.data.favorites.includes(key);
+      heart.setAttribute('aria-pressed', String(active));
+      heart.setAttribute('aria-label', (active ? 'Remove favorite: ' : 'Add favorite: ') + recipe.title);
+    }
+    syncHeart();
+    return heart;
+  }
+
+  function recipeTile(recipe) {
+    const key = keyFor(recipe);
+    const meta = recipe.kind === 'personal' ? 'Personal · Unreviewed' : recipe.kind === 'fixture' ?
+      'Test fixture' : smokingMethods[recipe.method] || recipe.category;
+    const content = [el('div', { class: 'recipe-card-media' }, recipeThumbnail(recipe)),
+      el('div', { class: 'recipe-card-copy' }, meta ? el('span', { class: 'recipe-card-meta' }, meta) : null,
+        heading(recipe.title))];
+    if (!selecting) return el('article', { class: 'recipe-card' },
+      el('a', { class: 'recipe-card-link', href: '#recipe/' + key }, content), favoriteButton(recipe, key));
+    const pick = el('input', { type: 'checkbox', checked: selection.has(key), onchange: event => {
+      if (event.target.checked) selection.add(key);
+      else selection.delete(key);
+      updateSelection();
+    } });
+    return el('article', { class: 'recipe-card' }, content,
+      el('label', { class: 'recipe-pick' }, el('span', { class: 'sr-only' }, 'Select ' + recipe.title), pick));
+  }
 
   function filter() {
     const query = search.value.trim().toLowerCase();
     const visible = recipes.filter(recipe =>
-      (!method.value || recipe.method === method.value) &&
+      (!method || recipe.method === method) &&
       (!category.value || recipe.category === category.value) &&
       (!wood.value || pelletOptions(recipe).some(pellet => pellet.wood === wood.value)) &&
-      (!favorites.firstElementChild.checked || snapshot.data.favorites.includes(keyFor(recipe))) &&
+      (scope.value !== 'favorites' || snapshot.data.favorites.includes(keyFor(recipe))) &&
+      (scope.value !== 'personal' || recipe.kind === 'personal') &&
       [recipe.title, recipe.category, ...pelletOptions(recipe).map(pellet => pellet.wood), recipe.description].some(value =>
         String(value || '').toLowerCase().includes(query)));
-    results.replaceChildren(...(visible.length ? [el('div', { class: 'grid' }, visible.map(recipe => {
-      const key = keyFor(recipe);
-      return card(heading(recipe.title), recipeThumbnail(recipe), p(recipeStatus(recipe)),
-        recipe.description && p(recipe.description),
-        actions(link('Open recipe', 'recipe/' + key)),
-        check('Include in print collection', { checked: selection.has(key), onchange: event => {
-          if (event.target.checked) selection.add(key);
-          else selection.delete(key);
-          collection.disabled = !recipes.some(item => selection.has(keyFor(item)));
-        } }));
-    }))] : [p(recipes.length ? 'No recipes match these filters.' : 'The reviewed library is pending. Add a personal recipe to get started.')]));
+    chips.forEach((chip, index) => chip.setAttribute('aria-pressed', String(methodChoices[index][0] === method)));
+    filters.querySelector('summary').textContent = '';
+    filters.querySelector('summary').append(icon('filter'), category.value || wood.value ? 'Filter · On' : 'Filter');
+    begin.hidden = selecting;
+    cancel.hidden = collection.hidden = selectionStatus.hidden = !selecting;
+    updateSelection();
+    results.replaceChildren(...(visible.length ? visible.map(recipeTile) :
+      [p(scope.value === 'favorites' && !snapshot.data.favorites.length ? 'Tap a heart on a recipe to save it here.' :
+        scope.value === 'personal' && !snapshot.data.recipes.length ? 'Your personal recipes will appear here.' :
+        'No recipes match these filters.')]));
   }
+
   search.addEventListener('input', filter);
-  for (const control of [method, category, wood, favorites]) control.addEventListener('change', filter);
+  for (const control of [category, wood, scope]) control.addEventListener('change', filter);
   filter();
-  return [actions(link('New personal recipe', 'recipe-edit', true), collection),
-    el('div', { class: 'fields' }, field('Search', search), field('Smoking method', method),
-      field('Category', category), field('Wood', wood)),
-    favorites, results];
+  return [el('div', { class: 'library-tools' },
+    el('div', { class: 'library-search' }, search, filters),
+    el('div', { class: 'method-chips', role: 'group', 'aria-label': 'Smoking method' }, chips),
+    el('div', { class: 'library-scope' }, el('label', { class: 'sr-only', for: 'recipe-scope' }, 'Recipe collection'),
+      scope, link('New personal recipe', 'recipe-edit')),
+    el('div', { class: 'collection-tools' }, begin, selectionStatus, collection, cancel)),
+    results];
 }
 
 function recipeView(recipe) {
@@ -223,8 +292,14 @@ function experimentView(record) {
 }
 
 function guideIndex() {
-  return el('div', { class: 'grid' }, card(heading('Equipment'), link('Open equipment guide', 'equipment')),
-    card(heading('Wood'), link('Open wood guide', 'wood')), card(heading('Safety'), link('Open safety guide', 'safety')));
+  return el('div', { class: 'grid' },
+    ...Object.keys(featuredGuides).flatMap(key => {
+      const entry = featuredGuide(key);
+      return entry ? [card(heading(entry.title), link('Open guide', 'featured-guide/' + key))] : [];
+    }),
+    card(heading('Equipment'), link('Open equipment guide', 'equipment')),
+    card(heading('Wood'), link('Open wood guide', 'wood')),
+    card(heading('Safety'), link('Open safety guide', 'safety')));
 }
 
 function guideBody(entry) {
@@ -292,9 +367,6 @@ function timer() {
 }
 
 function settings() {
-  const theme = select('theme', themes.map(name => [name, name[0].toUpperCase() + name.slice(1)]),
-    snapshot.data.settings.theme);
-  theme.addEventListener('change', () => change(data => { data.settings.theme = theme.value; }, 'Appearance saved.'));
   const preview = el('div', { 'aria-live': 'polite' });
   const importFile = el('input', { type: 'file', accept: '.json,application/json', onchange: async event => {
     const file = event.currentTarget.files[0];
@@ -325,7 +397,7 @@ function settings() {
     announce('Backup prepared. Save the file somewhere you can find it again.');
   }
   return [card(heading('Install on iPhone'), p('In Safari, open Share, choose Add to Home Screen, then tap Add. Open the app online once before using it offline.')),
-    card(heading('Appearance'), field('Theme', theme)), card(heading('Backup and restore'),
+    card(heading('Backup and restore'),
       p('Your recipes, experiments and photos stay in this browser. Keep a backup in Files so you can recover them or move them to another device.'),
       actions(button('Export backup', exportBackup)), field('Choose a backup to preview', importFile), preview),
     card(heading('Development'), check('Show non-food test fixtures', {
@@ -348,7 +420,7 @@ function render() {
   const experiment = snapshot.data.experiments.find(item => item.id === id);
   const featured = page === 'featured-guide' && featuredGuide(id);
   const routes = {
-    home: ['Start cold smoking', home],
+    home: ['Welcome to the Lab', home],
     recipes: ['Recipes', () => libraryView(id)],
     journal: ['Experiment journal', journal],
     guides: ['Guides', guideIndex],
@@ -368,7 +440,7 @@ function render() {
   document.querySelector('#home-logo').hidden = page !== 'home';
   title.textContent = label;
   document.title = label + ' · Duane’s Smoke Lab';
-  document.documentElement.dataset.theme = snapshot.data.settings.theme;
+  main.dataset.page = page;
   const tab = ({ recipe: 'recipes', 'recipe-edit': 'recipes', experiment: 'journal',
     'experiment-edit': 'journal', 'featured-guide': 'guides', equipment: 'guides', wood: 'guides', safety: 'guides' })[page] || page;
   for (const anchor of document.querySelectorAll('nav a')) {

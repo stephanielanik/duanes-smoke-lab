@@ -12,6 +12,31 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+const iconPaths = {
+  home: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z',
+  recipes: 'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4Zm16 0h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z',
+  journal: 'M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18m3-12h5m-5 4h5',
+  guides: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.5 5.5-2 5-5 2 2-5Z',
+  timer: 'M12 8v5l2 2m-4-13h4m4 4 1-1m-7 0a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z',
+  heart: 'M20.8 8.8c0 4-8.8 9.7-8.8 9.7S3.2 12.8 3.2 8.8a4.5 4.5 0 0 1 8.8-1.4 4.5 4.5 0 0 1 8.8 1.4Z',
+  plus: 'M12 5v14M5 12h14',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  filter: 'M4 6h16M7 12h10m-7 6h4'
+};
+
+export function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  const path = document.createElementNS(ns, 'path');
+  for (const [key, value] of Object.entries({
+    viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+    'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true'
+  })) svg.setAttribute(key, value);
+  path.setAttribute('d', iconPaths[name]);
+  svg.append(path);
+  return svg;
+}
+
 export const p = text => el('p', {}, text);
 export const button = (text, action, primary = false) =>
   el('button', { type: 'button', onclick: action, class: primary && 'primary' }, text);
