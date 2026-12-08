@@ -18,14 +18,7 @@ and origin. Backups include photo data and can be moved between origins.
 
 ## Content and updates
 
-Keep recipe content in `content/recipes.json`. The version 1 catalog uses
-`recipes` with stable IDs, a `title`, `reviewStatus: "reviewed"`, and `sources`
-with `url` and optional `label`. Recipe display fields are `category`, `wood`,
-`description`, `equipment`, `ingredients`, `steps`, `parameters`, `storage`,
-`notes`, and `reviewedAt`, as applicable. Use newline-separated text for
-multiline fields. Keep equipment and safety entries in `content/guides.json`
-with `title`, `body`, review status and sources. Wood pairings use `food`,
-`wood`, and optional `note` for flavor descriptions.
+See the [branding and content handoff](docs/CONTENT_HANDOFF.md) for exact asset paths, image sizes, and JSON examples.
 
 When updating bundled files, update the cache version and asset list in
 `sw.js`. A new worker takes over after clients of the previous version close.
