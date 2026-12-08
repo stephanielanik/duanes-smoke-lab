@@ -65,6 +65,12 @@
       "notes": "Alder is a mild flavor pairing, not a safety requirement. Follow the full linked UAF method; overall smoking cycles may vary from 6–15 hours. This is a hot-smoking recipe, not a raw cold-smoked or canning method. Canning smoked fish requires a separate tested pressure-canning process.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
+      "requiredSources": [
+        {
+          "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+          "label": "UAF smoking schedule — Smoking Fish at Home (FNH-00325)"
+        }
+      ],
       "sources": [
         {
           "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",

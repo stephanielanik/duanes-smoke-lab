@@ -174,6 +174,10 @@ main[data-page="recipe"] { padding-top: .7rem; }
 .recipe-prep > section > h3 { font-size: 1.25rem; margin: .2rem 0 .55rem; }
 .recipe-prep .pellet-list { line-height: 1.75; margin-bottom: .25rem; }
 .recipe-ingredients, .recipe-instructions { scroll-margin-top: .75rem; }
+.recipe-bullets { list-style-type: disc; padding-inline-start: 1.15rem; }
+.recipe-bullets li::marker { font-size: .74em; color: var(--muted); }
+.recipe-bullets li + li { margin-top: .28em; }
+.recipe-bullets .ingredient-group { list-style: none; padding: .12rem 0; margin-inline-start: -.25rem; }
 .ingredient-list { list-style: none; padding: 0; margin: 0; }
 .ingredient-list > li + li { border-top: 1px solid var(--hairline); }
 .ingredient-list label { gap: .65rem; padding: .45rem 0; font-weight: 500; align-items: start; }
@@ -206,7 +210,10 @@ main[data-page="recipe"] { padding-top: .7rem; }
 .pellet-wood .pellet-star { font-size: 1.15rem; line-height: 1; }
 .pellet-flames { display: inline-flex; align-items: center; color: var(--accent); white-space: nowrap; }
 .pellet-flames svg { width: 21px; height: 24px; flex: none; }
-.pellet-flames svg.filled { fill: currentColor; }
+.pellet-flames .filled > path:first-child { fill: currentColor; }
+.pellet-flames .filled .flame-core { fill: var(--flame-core, var(--panel)); stroke: var(--flame-core, var(--panel)); }
+.required-instruction-links { margin-top: .65rem; font-size: .93rem; }
+.required-instruction-links ul { padding-inline-start: 1.1rem; margin-top: .25rem; }
 .recipe-disclosure ul, .recipe-disclosure ol { padding-inline-start: 1.4rem; }
 .recipe-disclosure li + li { margin-top: .35rem; }
 

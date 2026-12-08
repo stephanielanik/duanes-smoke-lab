@@ -41,3 +41,10 @@ test('bundled guides meet the local renderer and wood guide contracts', () => {
   assert.ok(guides.woodPairings.length);
   assert.ok(guides.woodPairings.every(entry => entry.food && entry.wood));
 });
+
+test('the sockeye recipe identifies its required smoking schedule outside optional sources', () => {
+  const recipe = reviewedRecipes(readContent('recipes'))
+    .find(entry => entry.id === 'hot-smoked-alaskan-sockeye-salmon');
+  assert.ok(recipe.requiredSources.some(link => link.url.includes('/food/smoking-fish.php')));
+  assert.match(recipe.steps, /UAF smoking schedule/);
+});

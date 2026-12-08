@@ -141,3 +141,14 @@ test('new print defaults leave notes and references off without changing saved c
   Object.assign(data.settings.print, { supplemental: false, notes: true, sources: true });
   assert.deepEqual(decodeBackup(encodeBackup(data)).settings.print, data.settings.print);
 });
+
+test('required instruction references survive a personal recipe backup', () => {
+  const data = emptyData();
+  const recipe = blankRecord(recipeFields, { title: 'Reference test', requiredSources: [
+    { url: 'https://example.invalid/reference', label: 'Required reference' }
+  ] });
+  data.recipes.push(recipe);
+  assert.deepEqual(decodeBackup(encodeBackup(data)).recipes[0], recipe);
+  recipe.requiredSources[0].url = 'javascript:alert(1)';
+  assert.throws(() => validateData(data), /Invalid required references/);
+});

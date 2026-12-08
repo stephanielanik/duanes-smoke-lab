@@ -2,8 +2,8 @@ import {
   defaultPrint, orderedRecipePhotos, pelletOptions, printPreferences, printSections, printSizes, printStyles, webUrl
 } from './data.js';
 import {
-  actions, button, check, el, field, heading, instructions, p, pelletList, photoFigure, prose,
-  recipePrimaryImage, sources
+  actions, button, check, el, equipmentItems, field, heading, ingredientItems, instructions, p, pelletList, photoFigure, prose,
+  recipePrimaryImage, requiredInstructionLinks, sources
 } from './views.js';
 
 const styleDescriptions = {
@@ -60,9 +60,10 @@ function printRecipe(recipe, options) {
   const fallback = primary?.classList.contains('recipe-placeholder');
   const photosAfter = photos ? orderedRecipePhotos(recipe).slice(1) : [];
   const summary = options.times ? cookingSummary(recipe) : [];
-  const ingredients = section('Ingredients', prose(recipe.ingredients || 'No ingredients recorded.'), 'print-ingredients');
+  const ingredients = section('Ingredients', [ingredientItems(recipe.ingredients)], 'print-ingredients');
   const pellets = options.pellets ? pelletList(recipe, style) : null;
-  const equipment = options.equipment ? section('Equipment', prose(recipe.equipment)) : null;
+  const equipmentList = options.equipment ? equipmentItems(recipe.equipment) : null;
+  const equipment = equipmentList ? section('Equipment', [equipmentList]) : null;
   const serving = options.serving ? [
     ...servingText(recipe).flatMap(value => prose(value, true)),
     ...(photos ? (recipe.servingImages || []).map(image => photoFigure(image, 'print-photo', true)) : [])
@@ -78,7 +79,8 @@ function printRecipe(recipe, options) {
         el('div', {}, el('dt', {}, label), el('dd', {}, value)))) : null),
     el('div', { class: twoColumns ? 'print-method print-columns' : 'print-method' },
       el('div', { class: 'print-sidebar' }, ingredients, twoColumns ? pellets : null, twoColumns ? equipment : null),
-      section('Instructions', instructions(recipe.steps), 'print-instructions')),
+      section('Instructions', [...instructions(recipe.steps), requiredInstructionLinks(recipe, true)].filter(Boolean),
+        'print-instructions')),
     twoColumns ? null : pellets, twoColumns ? null : equipment,
     el('div', { class: 'print-supplements' },
       serving.length || safety.length ? el('div', {
@@ -96,11 +98,27 @@ function renderPrint(destination, recipes, options) {
   destination.replaceChildren(...recipes.map(recipe => printRecipe(recipe, options)));
 }
 
+function printPageRules(recipes, options) {
+  const paper = options.size === 'card' ? 'size: 4in 6in; margin: .25in;' : 'size: Letter; margin: .4in;';
+  const title = recipes.length === 1 ? recipes[0].title.replace(/\s+/g, ' ').trim() : '';
+  const limit = options.size === 'card' ? 36 : 75;
+  const shortTitle = title.length > limit ? title.slice(0, limit - 1) + '…' : title;
+  const escaped = shortTitle.replace(/[\\"]/g, '\\$&');
+  // Browsers without margin box support still honor the paper size and margins.
+  return `@page { ${paper}
+    ${title ? `@top-left { content: "${escaped}"; font: 8pt Georgia, serif; color: #555; }` : ''}
+    @top-right { content: "Page " counter(page); font: 8pt system-ui, sans-serif; color: #555; }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }`;
+}
+
 async function openSystemPrint(recipes, options) {
   const printing = document.querySelector('#print');
   renderPrint(printing, recipes, options);
-  const page = el('style', {}, options.size === 'card' ?
-    '@page { size: 4in 6in; margin: .25in; }' : '@page { size: Letter; margin: .4in; }');
+  const page = el('style', {}, printPageRules(recipes, options));
   document.head.append(page);
   window.addEventListener('afterprint', () => {
     page.remove();

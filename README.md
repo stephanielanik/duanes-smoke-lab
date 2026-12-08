@@ -32,6 +32,10 @@ offline. Make and restore a backup in the installed app using Files, including
 a photo. In the recipe editor, take a photo and pick a HEIC image from the library, then set the primary photo and reorder the set. Repeat an update with saved records in place. Print a long personal
 recipe and a collection in Safari, and check Letter and 4×6 AirPrint output
 and the system PDF workflow. If the printer does not offer 4×6, use Letter.
-Confirm that the timer still shows the right time after locking the phone.
+Check continuation headers in Safari Print/PDF and AirPrint. When bundled
+recipe photography arrives, verify representative Full Color Letter and 4 × 6
+prints and confirm the photos load offline. On a physical iPhone, let a timer
+expire while the screen is locked, then unlock and confirm the elapsed state
+and countdown are correct. Check the Clock-app alternative for audible alarms.
 
 Bundled content and branding are integrated. Final source review, recipe verification, physical iPhone checks, and owner approval of hosting and likeness use are required before release.

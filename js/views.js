@@ -22,7 +22,7 @@ const iconPaths = {
   plus: 'M12 5v14M5 12h14',
   arrow: 'M4 12h15m-6-6 6 6-6 6',
   filter: 'M4 6h16M7 12h10m-7 6h4',
-  flame: 'M12.5 2c.5 4-2.1 5.3-2.1 8.3 0 1.1.6 1.8 1.4 2.2-.1-2.1 1.4-3.3 2.7-4.5.2 1.6.7 2.6 2.1 4.1a5.7 5.7 0 1 1-10 3.8c0-2.7 1.6-4.4 3.1-6.3 1.6-2 2.6-4.1 2.8-7.6Z',
+  flame: 'M12 2.3c.3 3.3 2.4 5.3 4.5 7.4 1.7 1.7 2.9 3.5 2.9 5.8a7.4 7.4 0 0 1-14.8 0c0-2.8 1.4-5 3.4-6.8-.2 2.3.8 3.5 1.9 3.8-.2-2 1.3-3.5 2-5.2.6-1.5.5-3.1.1-5Z',
   download: 'M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4',
   phone: 'M7 3h10v18H7Zm4 15h2',
   print: 'M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6Zm11-3h1'
@@ -38,6 +38,12 @@ export function icon(name) {
   })) svg.setAttribute(key, value);
   path.setAttribute('d', iconPaths[name]);
   svg.append(path);
+  if (name === 'flame') {
+    const core = document.createElementNS(ns, 'path');
+    core.setAttribute('class', 'flame-core');
+    core.setAttribute('d', 'M12 13.2c.5 1.5 3 2.8 3 4.7a3 3 0 0 1-6 0c0-1.4 1.2-2.4 1.8-3.5 0 .9.4 1.2.7 1.4.4-.8.6-1.6.5-2.6Z');
+    svg.append(core);
+  }
   return svg;
 }
 
@@ -169,6 +175,16 @@ export function sources(items = [], printing = false) {
   return links.length ? el('section', {}, heading('Sources', 3), el('ul', {}, links)) : null;
 }
 
+export function requiredInstructionLinks(recipe, printing = false) {
+  const links = Array.isArray(recipe.requiredSources) ?
+    recipe.requiredSources.filter(source => source && webUrl(source.url)) : [];
+  return links.length ? el('div', { class: 'required-instruction-links' },
+    el('strong', {}, 'Required reference'),
+    el('ul', {}, links.map(source => el('li', {},
+      el('a', { href: webUrl(source.url) }, source.label || source.url),
+      printing && source.label ? el('span', { class: 'required-instruction-url' }, source.url) : null)))) : null;
+}
+
 const illustration = 'Illustrative image · Not a tested recipe result';
 
 function bundledPhoto(image, className, printing = false) {
@@ -214,11 +230,22 @@ function recipeDisclosure(label, ...content) {
   return visible.length ? el('details', { class: 'recipe-disclosure' }, el('summary', {}, label), visible) : null;
 }
 
-function ingredientsList(value) {
-  const lines = (value || '').split('\n').map(line => line.trim()).filter(Boolean);
-  return lines.length ? el('ul', { class: 'ingredient-list' }, lines.map(line =>
-    line.endsWith(':') ? el('li', { class: 'ingredient-group' }, el('strong', {}, line)) :
-      el('li', {}, check(line.replace(/^[-•]\s+/, ''))))) : p('No ingredients recorded.');
+function recipeItems(value, separator, checklist = false) {
+  const lines = (value || '').split(separator).map(line => line.trim()).filter(Boolean);
+  if (!lines.length) return null;
+  return el('ul', { class: checklist ? 'ingredient-list' : 'recipe-bullets' }, lines.map(line => {
+    const item = line.replace(/^[-•*]\s+/, '');
+    if (item.endsWith(':')) return el('li', { class: 'ingredient-group' }, el('strong', {}, item));
+    return el('li', {}, checklist ? check(item) : inlineEmphasis(item));
+  }));
+}
+
+export function ingredientItems(value, checklist = false) {
+  return recipeItems(value, /\n/, checklist) || p('No ingredients recorded.');
+}
+
+export function equipmentItems(value) {
+  return recipeItems(value, /\n|(?<=;)\s+/);
 }
 
 export function inlineEmphasis(text) {
@@ -309,9 +336,9 @@ export function recipeDetails(recipe, favorite, print) {
   const photos = (recipe.photos || []).flatMap((src, index) => index === primaryIndex ? [] :
     [el('img', { class: 'photo', src, alt: 'Recipe photo ' + (index + 1), loading: 'lazy' })]);
   const ingredients = el('section', { class: 'recipe-ingredients', tabindex: -1 },
-    heading('Ingredients'), ingredientsList(recipe.ingredients));
+    heading('Ingredients'), ingredientItems(recipe.ingredients, true));
   const steps = el('section', { class: 'recipe-instructions', tabindex: -1 },
-    heading('Instructions'), instructions(recipe.steps));
+    heading('Instructions'), instructions(recipe.steps), requiredInstructionLinks(recipe));
   const jump = (label, section) => button(label, () => {
     section.focus({ preventScroll: true });
     section.scrollIntoView({ block: 'start' });
@@ -336,7 +363,7 @@ export function recipeDetails(recipe, favorite, print) {
       recipeDisclosure('Safety & Storage', safety),
       recipeDisclosure('Serving Ideas & Variations', prose(recipe.servingIdeas, true), prose(recipe.flavorVariations, true),
         serving.length ? servingGallery(serving) : null),
-      recipeDisclosure('Equipment', prose(recipe.equipment)),
+      recipeDisclosure('Equipment', equipmentItems(recipe.equipment)),
       recipeDisclosure('Recipe Notes', prose(recipe.notes), prose(recipe.personalNotes)),
       recipeDisclosure('References', recipe.kind === 'library' ? p(recipeStatus(recipe)) : null, references)));
 }

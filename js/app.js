@@ -247,6 +247,7 @@ function recipeView(recipe) {
         if (typeof recipe[key] === 'string') fields[key] = recipe[key];
       }
       fields.pelletRecommendations = pelletOptions(recipe);
+      if (recipe.requiredSources?.length) fields.requiredSources = recipe.requiredSources;
       draft = blankRecord(recipeFields, fields);
       location.hash = 'recipe-edit';
     }) : null,

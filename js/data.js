@@ -102,6 +102,12 @@ function validateRecords(records, fields, label) {
         assert(typeof record[key] === 'string' && record[key].length <= 20000, `Invalid ${caption}.`);
         result[key] = record[key];
       }
+      if (Object.hasOwn(record, 'requiredSources')) {
+        assert(Array.isArray(record.requiredSources) && record.requiredSources.length <= 30 &&
+          record.requiredSources.every(item => item && webUrl(item.url) && typeof item.label === 'string' &&
+            item.label.trim() && item.label.length <= 300), 'Invalid required references.');
+        result.requiredSources = record.requiredSources.map(({ url, label }) => ({ url, label }));
+      }
       if (Object.hasOwn(record, 'pelletRecommendations')) {
         assert(Array.isArray(record.pelletRecommendations) && record.pelletRecommendations.length <= 30 &&
           record.pelletRecommendations.every(item => typeof item?.wood === 'string' && item.wood.trim() &&

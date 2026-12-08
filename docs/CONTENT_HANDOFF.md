@@ -129,6 +129,7 @@ and style selected. Blank writing space is always available.
 | `criticalSafety`, `parameters`, `storage`, `supplementalSafety`, `supplementalStorage` | Optional safety and storage guidance. |
 | `servingIdeas`, `flavorVariations`, `servingImages` | Optional ideas, variations, and illustrative serving photos. Photos require Full Color with photographs enabled. |
 | `notes`, `personalNotes` | Optional recipe and personal notes. |
+| `requiredSources` | References essential to following the instructions, using the same `url` and `label` objects as sources. They appear with instructions in the app and print, including Recipe Only. |
 | `sources` | Optional reference links. Review dates stay in the digital recipe. |
 
 Illustrative non-food schema fragment:
