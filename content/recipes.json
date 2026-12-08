@@ -4,7 +4,7 @@
   "recipes": [
     {
       "id": "smoked-cream-cheese-master-method",
-      "title": "Hot-Smoked Cream Cheese: Master Method & Serving Ideas",
+      "title": "Smoked Cream Cheese",
       "method": "hot",
       "category": "Appetizers",
       "wood": "Cherry",
@@ -55,7 +55,7 @@
     },
     {
       "id": "hot-smoked-alaskan-sockeye-salmon",
-      "title": "Hot-Smoked Alaskan Sockeye Salmon",
+      "title": "Alaskan Sockeye Salmon",
       "category": "Fish",
       "wood": "Alder",
       "description": "Bring a taste of Alaska home with this traditional hot-smoking method for sockeye. Brining, measured heat and a mild wood bring out the rich flavor of the fish.",
@@ -105,7 +105,7 @@
     },
     {
       "id": "smoked-salmon-dill-spread",
-      "title": "Hot-Smoked Salmon & Dill Spread",
+      "title": "Salmon & Dill Spread",
       "category": "Appetizers",
       "wood": "Alder",
       "description": "Turn your chilled, fully hot-smoked sockeye into a creamy dill spread for crackers, bagels and sandwiches. No additional smoking needed.",
@@ -145,7 +145,7 @@
     },
     {
       "id": "smoked-nut-mix",
-      "title": "Hot-Smoked Sweet & Savory Nut Mix",
+      "title": "Sweet & Savory Nuts",
       "method": "hot",
       "category": "Snacks",
       "wood": "Pecan",
@@ -196,7 +196,7 @@
     },
     {
       "id": "smoked-chex-party-mix",
-      "title": "Hot-Smoked Chex Party Mix",
+      "title": "Smoked Chex Mix",
       "method": "hot",
       "category": "Snacks",
       "wood": "Hickory",
@@ -243,7 +243,7 @@
     },
     {
       "id": "cold-smoked-sea-salt",
-      "title": "Cold-Smoked Sea Salt",
+      "title": "Smoked Sea Salt",
       "method": "cold",
       "category": "Seasonings",
       "wood": "Apple",
@@ -287,7 +287,7 @@
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "id": "cold-smoked-cheese",
-      "title": "Cold-Smoked Cheese & String Cheese",
+      "title": "Smoked Cheese & String Cheese",
       "category": "Cheese",
       "wood": "Apple",
       "description": "Give your favorite pasteurized cheeses a smoky twist. Try string cheese, cheddar, Gouda or Pepper Jack in a small, chilled batch.",
@@ -344,7 +344,7 @@
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "id": "cold-smoked-ready-to-eat-nuts",
-      "title": "Cold-Smoked Pistachios, Macadamias & Mixed Nuts",
+      "title": "Smoked Nuts",
       "category": "Snacks",
       "wood": "Pecan",
       "description": "Give roasted, ready-to-eat pistachios, macadamias and mixed nuts a new layer of flavor with a short smoke-tube experiment.",
@@ -424,7 +424,7 @@
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "id": "cold-smoked-olive-oil",
-      "title": "Smoke-Infused Olive Oil",
+      "title": "Smoked Olive Oil",
       "category": "Seasonings",
       "wood": "Apple",
       "description": "A small-batch flavor experiment for plain olive oil, perfect for bread dipping, dressings and finishing grilled vegetables.",
@@ -454,7 +454,7 @@
     },
     {
       "id": "cold-smoked-dry-spices",
-      "title": "Cold-Smoked Dry Spices & Peppercorns",
+      "title": "Smoked Spices & Peppercorns",
       "method": "cold",
       "category": "Seasonings",
       "wood": "Apple",
@@ -497,7 +497,7 @@
     },
     {
       "id": "cold-smoked-chocolate",
-      "title": "Cold-Smoked Chocolate Chips & Bars",
+      "title": "Smoked Chocolate",
       "method": "cold",
       "category": "Sweets",
       "wood": "Cherry",
@@ -542,7 +542,7 @@
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "id": "cold-smoked-snack-mix",
-      "title": "Cold-Smoked Party Mix, Pretzels & Crackers",
+      "title": "Smoked Party Mix & Pretzels",
       "category": "Snacks",
       "wood": "Pecan",
       "description": "Give homemade party mix or your favorite ready-to-eat pretzels and crackers an extra layer of smoky flavor.",
@@ -585,7 +585,7 @@
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "id": "cold-smoked-sugar",
-      "title": "Cold-Smoked Brown & Granulated Sugar",
+      "title": "Smoked Sugar",
       "category": "Seasonings",
       "wood": "Pecan",
       "description": "Experiment with smoky brown sugar for BBQ rubs and desserts, or granulated sugar for drinks and baking.",
@@ -621,7 +621,7 @@
     },
     {
       "id": "cold-smoked-butter",
-      "title": "Cold-Smoked Butter & Compound Butter",
+      "title": "Smoked Butter",
       "method": "cold",
       "category": "Dairy",
       "wood": "Maple",
@@ -678,7 +678,7 @@
     },
     {
       "id": "cold-smoked-deviled-eggs",
-      "title": "Cold-Smoked Deviled Eggs",
+      "title": "Smoked Deviled Eggs",
       "method": "cold",
       "category": "Appetizers",
       "wood": "Pecan",
@@ -752,7 +752,7 @@
     },
     {
       "id": "cold-smoked-cream",
-      "title": "Cold-Smoked Heavy Cream for Cooking",
+      "title": "Smoked Heavy Cream",
       "method": "cold",
       "category": "Dairy",
       "wood": "Cherry",

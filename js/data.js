@@ -6,7 +6,7 @@ export const extraRecipeFields = {
   servings: 'Servings', prepTime: 'Prep time', smokeTime: 'Smoking time',
   criticalSafety: 'Essential safety limits and handling',
   supplementalSafety: 'Supplemental safety', supplementalStorage: 'Supplemental storage',
-  servingIdeas: 'Serving ideas', personalNotes: 'Personal notes',
+  servingIdeas: 'Serving ideas', flavorVariations: 'Flavor variations', personalNotes: 'Personal notes',
   pelletRecommendations: 'Pellet recommendations'
 };
 

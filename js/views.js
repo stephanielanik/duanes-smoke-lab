@@ -21,7 +21,8 @@ const iconPaths = {
   heart: 'M20.8 8.8c0 4-8.8 9.7-8.8 9.7S3.2 12.8 3.2 8.8a4.5 4.5 0 0 1 8.8-1.4 4.5 4.5 0 0 1 8.8 1.4Z',
   plus: 'M12 5v14M5 12h14',
   arrow: 'M4 12h15m-6-6 6 6-6 6',
-  filter: 'M4 6h16M7 12h10m-7 6h4'
+  filter: 'M4 6h16M7 12h10m-7 6h4',
+  print: 'M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6Zm11-3h1'
 };
 
 export function icon(name) {
@@ -106,7 +107,7 @@ export function recordForm(record, fields, save, cancel) {
   const formFields = isRecipe ? { ...fields, notes: 'Recipe notes (always printed)', ...extraFields } : fields;
   const pellets = isRecipe ? pelletEditor(pelletOptions(record)) : null;
   const longFields = ['description', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next', 'criticalSafety', 'supplementalSafety',
-    'supplementalStorage', 'servingIdeas', 'personalNotes'];
+    'supplementalStorage', 'servingIdeas', 'flavorVariations', 'personalNotes'];
   const photos = el('input', { type: 'file', name: 'photos', multiple: true,
     accept: 'image/jpeg,image/png,image/webp,image/gif' });
   const parts = Object.entries(formFields).map(([key, label]) => {
@@ -193,7 +194,7 @@ function servingGallery(images) {
   const dialog = el('dialog', { class: 'recipe-preview', 'aria-label': 'Serving idea preview' },
     actions(close), preview);
   dialog.addEventListener('close', () => preview.replaceChildren());
-  return el('section', {}, heading('Serving ideas', 3), p('Illustrative images · Not tested recipe results'),
+  return el('div', {}, p('Illustrative images · Not tested recipe results'),
     el('div', { class: 'recipe-gallery' }, images.map(image =>
       el('button', { type: 'button', 'aria-label': 'Enlarge image: ' + image.alt, onclick: () => {
         preview.replaceChildren(photoFigure(image, 'recipe-enlarged'));
@@ -201,17 +202,100 @@ function servingGallery(images) {
       } }, bundledPhoto(image, 'recipe-thumbnail')))), dialog);
 }
 
-export function recipeBody(recipe) {
-  const { pelletRecommendations, ...extraFields } = extraRecipeFields;
+function recipeDisclosure(label, ...content) {
+  const visible = content.flat().filter(Boolean);
+  return visible.length ? el('details', { class: 'recipe-disclosure' }, el('summary', {}, label), visible) : null;
+}
+
+function ingredientsList(value) {
+  const lines = (value || '').split('\n').map(line => line.trim()).filter(Boolean);
+  return lines.length ? el('ul', { class: 'ingredient-list' }, lines.map(line =>
+    line.endsWith(':') ? el('li', { class: 'ingredient-group' }, el('strong', {}, line)) :
+      el('li', {}, check(line.replace(/^[-•]\s+/, ''))))) : p('No ingredients recorded.');
+}
+
+function stepContent(text) {
+  const action = /^\*\*([^*\n]+)\*\*([\s\S]*)$/.exec(text);
+  return action ? el('p', { class: 'detail' }, el('strong', {}, action[1]), action[2]) :
+    el('p', { class: 'detail' }, text);
+}
+
+function instructions(value) {
+  const lines = (value || '').trim().split('\n');
+  if (!lines.some(line => line.trim())) return [p('No instructions recorded.')];
+  const number = /^\s*(\d+)[.)]\s+(.*)$/;
+  if (!lines.some(line => number.test(line))) {
+    return [el('ol', { class: 'recipe-steps' }, lines.filter(line => line.trim()).map(line =>
+      el('li', {}, stepContent(line.trim()))))];
+  }
+
+  const groups = [];
+  let group = { intro: [], steps: [] };
+  for (const line of lines) {
+    const match = number.exec(line);
+    if (match) {
+      group.steps.push({ number: Number(match[1]), text: match[2] });
+    } else if (group.steps.length && line.trim().endsWith(':') && !group.steps.at(-1).text.endsWith(':')) {
+      groups.push(group);
+      group = { intro: [line], steps: [] };
+    } else if (group.steps.length) {
+      group.steps.at(-1).text += '\n' + line;
+    } else {
+      group.intro.push(line);
+    }
+  }
+  groups.push(group);
+  return groups.flatMap(({ intro, steps }) => [
+    intro.join('\n').trim() ? el('p', { class: 'step-intro detail' }, intro.join('\n').trim()) : null,
+    steps.length ? el('ol', { class: 'recipe-steps' }, steps.map(step =>
+      el('li', { value: step.number }, stepContent(step.text.trim())))) : null
+  ]);
+}
+
+export function recipeDetails(recipe, favorite, print) {
   const serving = recipe.servingImages || [];
   const primaryIndex = primaryPhotoIndex(recipe);
-  return [p(recipeStatus(recipe)), recipePrimaryImage(recipe, 'recipe-primary'),
-    ...sections(recipe, recipeFields), ...sections(recipe, extraFields),
-    pelletList(recipe),
-    sources(recipe.sources), serving.length ? servingGallery(serving) : null,
-    ...(recipe.photos || []).map((src, index) => index === primaryIndex ? null : el('img', {
-      class: 'photo', src, alt: 'Recipe photo ' + (index + 1), loading: 'lazy'
-    }))];
+  const cell = (label, value) => value ? el('div', {}, el('dt', {}, label), el('dd', {}, value)) : null;
+  const text = value => value ? el('p', { class: 'detail' }, value) : null;
+  const summary = [
+    cell('Servings', recipe.servings), cell('Prep', recipe.prepTime), cell('Smoking time', recipe.smokeTime)
+  ].filter(Boolean);
+  const safety = [text(recipe.criticalSafety), text(recipe.parameters), text(recipe.storage)].filter(Boolean);
+  const references = sources(recipe.sources);
+  const photos = (recipe.photos || []).flatMap((src, index) => index === primaryIndex ? [] :
+    [el('img', { class: 'photo', src, alt: 'Recipe photo ' + (index + 1), loading: 'lazy' })]);
+  const ingredients = el('section', { class: 'recipe-ingredients', tabindex: -1 },
+    heading('Ingredients'), ingredientsList(recipe.ingredients));
+  const steps = el('section', { class: 'recipe-instructions', tabindex: -1 },
+    heading('Instructions'), instructions(recipe.steps));
+  const jump = (label, section) => button(label, () => {
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start' });
+  });
+  return el('article', { class: 'recipe-detail' },
+    el('a', { class: 'back-recipes', href: '#recipes' }, icon('arrow'), 'Back to recipes'),
+    el('header', { class: 'recipe-detail-header' },
+      el('div', { class: 'recipe-detail-photo' }, recipePrimaryImage(recipe, 'recipe-primary')),
+      el('div', { class: 'recipe-detail-intro' },
+        el('div', { class: 'recipe-detail-labels' },
+          smokingMethods[recipe.method] ? el('span', { class: 'recipe-method' }, smokingMethods[recipe.method]) : null,
+          recipe.kind !== 'library' ? el('span', {}, recipeStatus(recipe)) : null),
+        heading(recipe.title, 1),
+        summary.length ? el('dl', { class: 'recipe-summary' }, summary) : null,
+        el('div', { class: 'recipe-detail-actions' }, favorite, print),
+        el('div', { class: 'recipe-jumps' }, jump('Ingredients', ingredients), jump('Instructions', steps)),
+        recipe.description ? el('p', { class: 'recipe-introduction detail' }, recipe.description) : null)),
+    safety.length ? el('section', { class: 'recipe-safety' }, heading('Safety & storage'), safety) : null,
+    el('div', { class: 'recipe-cooking' },
+      el('div', { class: 'recipe-prep' }, ingredients, pelletList(recipe)), steps),
+    el('div', { class: 'recipe-disclosures' },
+      recipeDisclosure('Equipment', text(recipe.equipment)),
+      recipeDisclosure('Serving ideas', text(recipe.servingIdeas), serving.length ? servingGallery(serving) : null),
+      recipeDisclosure('Flavor variations', text(recipe.flavorVariations)),
+      recipeDisclosure('Supplemental safety & storage', text(recipe.supplementalSafety), text(recipe.supplementalStorage)),
+      recipeDisclosure('Recipe notes', text(recipe.notes), text(recipe.personalNotes)),
+      recipeDisclosure('Photos', photos),
+      recipeDisclosure('References', recipe.kind === 'library' ? p(recipeStatus(recipe)) : null, references)));
 }
 
 export function experimentBody(experiment) {

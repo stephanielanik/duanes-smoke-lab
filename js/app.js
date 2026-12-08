@@ -5,7 +5,7 @@ import {
 import { openStorage, readPhotos, readStorage, writeStorage } from './storage.js';
 import {
   actions, button, card, check, el, experimentBody, field, heading, icon, keyFor, link, p,
-  recipeBody, recipeThumbnail, recordForm, select, sources
+  recipeDetails, recipeThumbnail, recordForm, select, sources
 } from './views.js';
 import { openPrintSetup } from './printing.js';
 
@@ -220,13 +220,23 @@ function libraryView(initialFilter) {
 
 function recipeView(recipe) {
   const key = keyFor(recipe);
-  const favorite = snapshot.data.favorites.includes(key);
-  return [actions(link('Recipes', 'recipes'), button(favorite ? 'Remove favorite' : 'Add favorite', () =>
+  const favorite = button('', () => {
+    const next = !snapshot.data.favorites.includes(key);
     change(data => {
-      data.favorites = favorite ? data.favorites.filter(id => id !== key) : [...data.favorites, key];
-    }, favorite ? 'Favorite removed.' : 'Favorite saved.'))),
-  actions(button('Print recipe', () => setupPrint([recipe]))),
-  ...recipeBody(recipe),
+      data.favorites = next ? [...data.favorites, key] : data.favorites.filter(id => id !== key);
+    }, next ? 'Favorite saved.' : 'Favorite removed.', undefined, syncFavorite);
+  });
+  favorite.className = 'detail-favorite';
+  const heart = icon('heart');
+  function syncFavorite() {
+    const active = snapshot.data.favorites.includes(key);
+    favorite.setAttribute('aria-pressed', String(active));
+    favorite.replaceChildren(heart, active ? 'Favorited' : 'Favorite');
+  }
+  syncFavorite();
+  const print = button('Print recipe', () => setupPrint([recipe]));
+  print.prepend(icon('print'));
+  return [recipeDetails(recipe, favorite, print),
   actions(recipe.kind === 'personal' ? link('Edit recipe', 'recipe-edit/' + recipe.id, true) :
     recipe.kind === 'library' ? button('Duplicate as personal recipe', () => {
       const fields = Object.fromEntries(Object.keys(recipeFields).map(key => [key, recipe[key] || '']));
@@ -439,6 +449,7 @@ function render() {
     ['Page unavailable', () => link('Return home', 'home')];
   document.querySelector('#home-logo').hidden = page !== 'home';
   title.textContent = label;
+  title.hidden = Boolean(recipe);
   document.title = label + ' · Duane’s Smoke Lab';
   main.dataset.page = page;
   const tab = ({ recipe: 'recipes', 'recipe-edit': 'recipes', experiment: 'journal',

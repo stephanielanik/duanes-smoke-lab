@@ -51,6 +51,14 @@ All display fields below are strings. Omit optional fields when they do not appl
 
 The optional `parameters` and `storage` keys are omitted in this example because it contains no food directions.
 
+Use one ingredient per line for the cooking checklist. A standalone line
+ending in a colon appears as a group label. Number instruction lines with
+`1.`, `2.`, and so on. To add a bold action heading in the on-screen
+instructions, start the step text with `**Action heading:**`. For example,
+`1. **Sort the swatches:** Arrange them by color.` Use the optional
+`flavorVariations` string for a separate expandable section. Keep essential
+limits and handling in `criticalSafety` and in the applicable instructions.
+
 ## Bundled recipe images
 
 Place generated artwork in `assets/recipes/<recipe-id>/`. Use lowercase letters,
