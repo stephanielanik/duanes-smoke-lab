@@ -120,6 +120,26 @@
       "food": "Chocolate",
       "wood": "Apple",
       "note": "Mild fruitwood flavor suggestion."
+    },
+    {
+      "food": "Pretzels",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Party mix",
+      "wood": "Pecan",
+      "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Brown sugar",
+      "wood": "Pecan",
+      "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Granulated sugar",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing only."
     }
   ],
   "safety": [
@@ -191,6 +211,17 @@
         {
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
           "label": "FDA — Serving seafood safely"
+        }
+      ]
+    },
+    {
+      "title": "Cold-smoking cooked potatoes, eggs and cream",
+      "body": "These are perishable even when fully cooked or pasteurized. Keep at 40°F or below; count all unrefrigerated preparation, smoking and serving time together. Refrigerate promptly and discard after two hours out of refrigeration (one hour above 90°F). Cold smoke is not a kill step. No food-specific tube method has been reviewed for these foods yet.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "label": "FoodSafety.gov — Safe food handling"
         }
       ]
     }

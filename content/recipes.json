@@ -443,6 +443,84 @@
           "label": "Backyard Smoking — Chocolate bar experiment"
         }
       ]
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-snack-mix",
+      "title": "Cold-Smoked Party Mix, Pretzels & Crackers",
+      "category": "Snacks",
+      "wood": "Pecan",
+      "description": "Two approaches: bake a homemade party mix first, or start with dry commercially prepared snacks. Cold smoke adds flavor only.",
+      "equipment": "Compatible outdoor grill, smoke tube, clean mesh basket or shallow pan; oven and baking pans for homemade version.",
+      "ingredients": "Shortcut: commercially packaged ready-to-eat pretzels, crackers or party mix.\nHomemade version: 1 cup butter, 4 tbsp Worcestershire sauce, 2½ tsp seasoned salt, ½ tsp garlic salt, 3 cups each wheat and rice Chex, 2 cups multigrain Cheerios (or 3 cups corn Chex), 3 cups roasted ready-to-eat peanuts, 3 cups small pretzel rods, 1 cup roasted ready-to-eat pecan halves.",
+      "steps": "1. For homemade mix, heat oven to 275°F. Combine melted butter and seasonings; coat dry ingredients. Bake in shallow pans for 40 minutes, stirring every 10 minutes. Cool on clean trays. For the shortcut, skip baking and use dry ready-to-eat snacks.\n2. Set up the tube outdoors in a compatible grill according to both manuals, with normal grill heat off only if permitted. Keep food away from ash and the tube.\n3. Spread snacks in a shallow layer. Try a small batch with brief smoke exposure, checking flavor after 15 minutes. The forum author reports up to three hours for homemade mix; this is not a validated storage or safety process.\n4. Package only when cool and dry.",
+      "criticalSafety": "Use ready-to-eat nuts and snacks; cold smoke does not sanitize food. Avoid contamination and moisture. Do not use wet toppings or fresh ingredients in the shortcut. Label allergens, including peanuts, tree nuts, wheat, milk and any others listed on ingredient packages.",
+      "storage": "For plain packaged snacks follow original storage directions; no extended shelf life is established. For homemade mix use promptly or refrigerate if storage suitability is uncertain. Do not adopt the forum's one-to-two-week aging suggestion.",
+      "servingIdeas": "Try plain pretzel rods, cheese crackers, bagel chips or original party mix. Compare pecan, hickory and apple in separate batches.",
+      "pelletRecommendations": [
+        {
+          "wood": "Pecan",
+          "intensity": 3
+        },
+        {
+          "wood": "Hickory",
+          "intensity": 4
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1
+        }
+      ],
+      "notes": "Community culinary method, not independently tested. Shortcut and short flavor trial are adaptations.",
+      "sources": [
+        {
+          "url": "https://www.smokingmeatforums.com/threads/cold-smoked-chex.249815/",
+          "label": "BGKYSmoker — Cold Smoked Chex (2016, community recipe)"
+        },
+        {
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "label": "FoodSafety.gov — Safe food handling"
+        }
+      ]
+    },
+    {
+      "method": "cold",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "id": "cold-smoked-sugar",
+      "title": "Cold-Smoked Brown & Granulated Sugar",
+      "category": "Seasonings",
+      "wood": "Pecan",
+      "description": "Small-batch dry sugar flavor experiment adapted from a published heated smoking method that mentions a cold tube alternative.",
+      "equipment": "Compatible outdoor grill, smoke tube, clean dry shallow pan.",
+      "ingredients": "1 cup brown, granulated or coarse decorating sugar\nFood-grade pellets",
+      "steps": "1. Set up tube outdoors according to both equipment manuals; keep grill heating system off only if permitted.\n2. Spread sugar thinly in a dry shallow pan away from ash and the tube. Break up clumps.\n3. Begin with a short flavor trial, stir periodically and compare later batches. The source's 3–4 hours and stirring every 30–45 minutes apply to its heated 160–180°F method, not a verified cold-smoking schedule.\n4. Keep sugar dry; omit water misting for this adaptation. Transfer to a clean dry airtight jar once cool.",
+      "criticalSafety": "Use clean dry equipment and avoid ash or moisture contamination. Do not use powdered sugar near airflow or ignition sources. Cold smoking does not sanitize sugar or establish a longer shelf life.",
+      "storage": "Keep sealed and dry according to original sugar packaging. No extended shelf life is claimed.",
+      "servingIdeas": "Brown sugar for BBQ rubs and cookies; granulated sugar for lemonade; coarse sugar for cocktail rims.",
+      "pelletRecommendations": [
+        {
+          "wood": "Pecan",
+          "intensity": 3
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        }
+      ],
+      "notes": "Cold-tube adaptation is a flavor experiment, not a tested equivalent of the heated recipe.",
+      "sources": [
+        {
+          "url": "https://www.cravethegood.com/smoked-sugar/",
+          "label": "Allyson Letal — Smoked Sugar (heated method; cold tube alternative)"
+        }
+      ]
     }
   ]
 }

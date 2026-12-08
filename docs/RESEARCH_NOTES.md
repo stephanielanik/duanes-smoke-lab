@@ -67,3 +67,7 @@ Mad Backyard documents a pellet tube, ice-assisted cooling and 30-minute chip fl
 
 ## Signature rubs and remaining candidates
 Added original dry seasoning blend ratios as serving ideas, not validated cures or brines. A-MAZE-N manual supports dry spice smoking and airtight storage. Maple syrup extension sources emphasize refrigeration after opening and hot packing for shelf storage; no suitable home tube-smoking method established in this pass. Do not infer shelf stability for smoked syrup. https://extension.umaine.edu/publications/7038e/ ; https://winnebago.extension.wisc.edu/2021/04/14/focus-on-food-safety-when-making-maple-syrup/ . Brown sugar and cold-smoked pretzel/snack mix methods remain pending.
+
+
+## Community snack mix and sugar adaptations
+Reviewed forum post supplied by owner (BGKYSmoker, July 25 2016): https://www.smokingmeatforums.com/threads/cold-smoked-chex.249815/. Homemade baking method retained; ready-to-eat dry snack shortcut and brief smoke trial are adaptations. Omit unverified aging. Sugar source https://www.cravethegood.com/smoked-sugar/ documents heated method and mentions tube alternative; no equivalent cold duration established. Omit misting. Perishable potatoes, eggs and cream remain candidates, not approved recipes; https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety.
