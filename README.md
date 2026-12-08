@@ -1,7 +1,7 @@
 # Duane's Smoke Lab
 A personalized iPhone-first cold- and hot-smoking recipe and experimentation companion, created as a Christmas gift. Experiment. Smoke. Share.
 Development specifications: [AGENTS.md](AGENTS.md), [REQUIREMENTS.md](REQUIREMENTS.md), [ROADMAP.md](ROADMAP.md), [design](docs/DESIGN.md), [food safety](docs/FOOD_SAFETY.md).
-Status: core app in development. Approved branding is integrated. Reviewed recipes and guidance are pending. Proposed hosting: GitHub Pages or equivalent static HTTPS host, subject to owner approval of visibility.
+Status: core app and bundled recipe/guidance library are integrated. Content is source-linked; some cold-smoking entries are clearly identified as adaptations or flavor experiments, not validated food processes. The app remains undeployed. Proposed hosting: GitHub Pages or equivalent static HTTPS host, subject to owner approval of visibility.
 
 ## Run locally
 
@@ -34,5 +34,4 @@ recipe and a collection in Safari, and check Letter and 4×6 AirPrint output
 and the system PDF workflow. If the printer does not offer 4×6, use Letter.
 Confirm that the timer still shows the right time after locking the phone.
 
-Reviewed content is pending. Hosting and likeness
-approval are required before release.
+Bundled content and branding are integrated. Final source review, recipe verification, physical iPhone checks, and owner approval of hosting and likeness use are required before release.
