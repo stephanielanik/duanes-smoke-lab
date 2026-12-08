@@ -341,13 +341,65 @@
     },
     {
       "title": "Temperature and airflow are separate controls",
-      "body": "A well-ventilated chamber can still be too warm for perishable foods. Measure chamber and food temperatures separately. Keep foods requiring refrigeration at 40°F or below, using ice-assisted cooling where appropriate. Count cumulative unrefrigerated time and discard perishable food after two hours, or one hour above 90°F. Smoke color, flavor and timer completion do not establish safety.",
+      "body": "A grill can have excellent airflow and still be too warm for the food inside.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
           "label": "FDA — Outdoor food handling"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Measure two temperatures"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Chamber temperature tells you how warm the smoking environment is.",
+            "Food temperature tells you whether a chilled ingredient is staying cold."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Temperature targets",
+          "columns": [
+            "Food",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Sea salt",
+              "Chamber at 80°F or below for this recipe"
+            ],
+            [
+              "Chilled perishables",
+              "Food at 40°F or below"
+            ],
+            [
+              "Experimental smoked cream",
+              "40°F or below continuously; discard if control fails"
+            ],
+            [
+              "UAF smoked fish",
+              "Follow its separate below-38°F storage and preparation requirements"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "If the temperature rises"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use a separate ice pan where the recipe permits. Stop if you cannot maintain the required temperature. Count cumulative unrefrigerated time for perishables and discard at 2 hours (1 hour above 90°F), or sooner when the recipe requires it. Smoke color and timer completion do not establish safety."
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-sea-salt",
+        "cold-smoked-cheese",
+        "cold-smoked-cream"
       ]
     },
     {
@@ -436,13 +488,53 @@
     },
     {
       "title": "Pellet grill and smoke tube",
-      "body": "Use the pellet grill and smoke tube only as directed by their own manufacturer manuals. The smoke tube is for adding smoke; it does not provide the measured hot-smoking heat treatment needed for fish. Never treat a smoke tube alone as a cooking or preservation appliance. The grill must be able to maintain the heat needed to bring the thickest part of fish to the required internal temperature. Confirm the exact grill model and tube manufacturer before adding model-specific instructions.",
+      "body": "Your pellet grill supplies controlled cooking heat. The smoke tube supplies additional smoke. They have different jobs.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
           "label": "University of Alaska Fairbanks — Smoking Fish at Home"
         }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Smoking methods",
+          "columns": [
+            "Method",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Cold smoking",
+              "Adds flavor without cooking. Follow food-specific temperature limits."
+            ],
+            [
+              "Hot smoking",
+              "Uses controlled heat and smoke to cook food according to its recipe."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Choose the right setup"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use both devices according to their manuals. Confirm whether the Grid Iron permits tube use with the heating system off. A smoke tube alone cannot provide the measured heat treatment required for hot-smoked fish or preserve food."
+        },
+        {
+          "type": "heading",
+          "text": "For hot-smoked salmon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use a grill or smoker capable of the full linked UAF temperature schedule and measure internal fish temperature."
+        }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-alaskan-sockeye-salmon",
+        "cold-smoked-sea-salt"
       ]
     },
     {
@@ -458,7 +550,7 @@
     },
     {
       "title": "Your first cold-smoking session",
-      "body": "Start with the sea salt recipe. Read the manuals for your grill and tube before lighting anything. Use a clean, compatible outdoor grill on a stable surface away from buildings; keep the heating system off only if the grill manual permits this setup. Check ventilation, use food-grade pellets and keep the tube away from food and heat-sensitive parts. Stay nearby throughout the session. Record wood, exposure time and chamber temperature in the experiment journal.",
+      "body": "Cold smoking adds wood-fired flavor without cooking the food. Start with sea salt: it is easy to handle, inexpensive and useful in almost any meal.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -469,11 +561,52 @@
           "url": "https://food.unl.edu/article/grilling-safely/",
           "label": "University of Nebraska–Lincoln — Grilling Safely"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Gather your gear"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Compatible outdoor grill and 12-inch smoke tube",
+            "Food-grade apple pellets",
+            "Torch specified by your tube manual and heat-resistant gloves",
+            "Shallow dry pan, sea salt and chamber thermometer"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Set up your first batch"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Choose your spot:** Set up outdoors on a stable surface away from buildings and combustible materials. Confirm that your grill permits smoke-tube use with its heating system off.",
+            "**Light the tube:** Fill and ignite according to its manual. Let the initial flame establish embers, then extinguish the flame as directed.",
+            "**Arrange the grill:** Place the tube securely away from food, grease and heat-sensitive parts. Keep the exhaust clear. Spread salt in a thin layer in a shallow pan away from ash.",
+            "**Check the temperature:** Keep the chamber at 80°F or below for this recipe. Stay nearby and check that the pellets are smoldering rather than flaming.",
+            "**Smoke:** Start with 20–40 minutes, stirring every 10–15 minutes. Taste a small sample and adjust future batches to suit your preference.",
+            "**Finish:** Remove the salt, cool completely and seal in a clean dry jar. Extinguish the tube according to its manual."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Make it your first experiment"
+        },
+        {
+          "type": "paragraph",
+          "text": "Record the pellet variety, smoke time, chamber temperature and flavor in your journal. Next time, change just the wood or the duration. For cheese and other perishables, follow their separate temperature limits."
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-sea-salt"
       ]
     },
     {
       "title": "Lighting and positioning a smoke tube",
-      "body": "Follow the supplied tube instructions for filling, torch ignition, establishing embers and extinguishing the initial flame. As an example only, the A-MAZE-N 6- and 12-inch tube manual specifies lighting for 45 seconds and allowing the initial flame to burn for 10 minutes before blowing it out. Your tube may differ. Use a stable heat-resistant surface, adequate ventilation and heat-resistant gloves. Never place the tube next to an active burner or directly beneath dripping food. Do not use indoors or leave unattended.",
+      "body": "A smoke tube works by keeping a small bed of pellets smoldering. The goal is steady smoke, not an open flame.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -484,11 +617,47 @@
           "url": "https://food.unl.edu/article/grilling-safely/",
           "label": "University of Nebraska–Lincoln — Grilling Safely"
         }
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Lighting the tube"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Fill with dry food-grade pellets as directed by the tube manufacturer.",
+            "Set the tube on a stable, heat-resistant surface outdoors. Ignite with the specified torch.",
+            "Allow the initial flame to establish embers, then extinguish it as directed. For comparison, the A-MAZE-N reference manual specifies 45 seconds of ignition and 10 minutes of initial flame; your tube may differ.",
+            "Check that the pellets continue smoldering before adding food."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Where to put it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Keep the tube stable, away from active burners, grease, food drips and heat-sensitive parts.",
+            "Leave the exhaust unobstructed and follow both equipment manuals.",
+            "Use heat-resistant gloves and stay nearby. Never use the tube indoors."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "When you finish"
+        },
+        {
+          "type": "paragraph",
+          "text": "Follow the tube manual for extinguishing and ash disposal. Treat the tube and ash as hot until fully cooled."
+        }
+      ],
+      "relatedRecipes": []
     },
     {
       "title": "Troubleshooting smoke and airflow",
-      "body": "If pellets go out, check for damp pellets, inadequate ventilation or incomplete ignition. Follow the tube manual before relighting; remove food to a safe storage location first. If pellets flare or smoke becomes excessive, stop the session safely and check placement and airflow. Never compensate for poor smoke by closing all vents. For bitter flavor, use a milder wood or shorter exposure next time. Pellet burn duration is not a food smoking requirement.",
+      "body": "Most smoke-tube problems come down to pellet moisture, ignition, airflow or placement.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -499,11 +668,52 @@
           "url": "https://food.unl.edu/article/grilling-safely/",
           "label": "University of Nebraska–Lincoln — Grilling Safely"
         }
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Common problems",
+          "columns": [
+            "Problem",
+            "What to try"
+          ],
+          "rows": [
+            [
+              "Pellets go out",
+              "Check for damp pellets, incomplete ignition or restricted airflow. Remove food to safe storage before relighting according to the manual."
+            ],
+            [
+              "Flames or excessive smoke",
+              "Stop safely and check placement and ventilation before restarting."
+            ],
+            [
+              "Bitter flavor",
+              "Try a milder wood or shorter exposure next time."
+            ],
+            [
+              "Chamber too warm",
+              "Stop the batch when recipe temperature limits cannot be maintained. Move food to appropriate storage."
+            ],
+            [
+              "Tube still burning when food is done",
+              "Remove the food and extinguish the tube as directed; there is no need to use the entire burn."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Keep air moving"
+        },
+        {
+          "type": "paragraph",
+          "text": "Never close all vents to trap smoke. Good airflow does not guarantee a safe food temperature; measure both separately."
+        }
+      ],
+      "relatedRecipes": []
     },
     {
       "title": "Pellet storage and equipment care",
-      "body": "Keep pellets dry in a closed container. Use only pellets intended for food smoking. Wash food-contact baskets and pans between batches, especially after raw meat or fish. Inspect racks for loose wire or cleaning debris. Follow manufacturer instructions for extinguishing the tube and disposing of ash; treat the tube and ash as hot until fully cooled.",
+      "body": "Dry pellets and clean equipment make the next batch easier.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -518,28 +728,142 @@
           "url": "https://food.unl.edu/article/grilling-safely/",
           "label": "University of Nebraska–Lincoln — Grilling Safely"
         }
-      ]
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Before smoking"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Store food-grade pellets in a closed dry container.",
+            "Check the tube and racks for damage, loose wire and cleaning debris.",
+            "Wash food-contact trays, especially after raw meat or fish."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "After smoking"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Extinguish the tube and dispose of ash according to its manual.",
+            "Treat the tube and ash as hot until fully cooled.",
+            "Clean and dry food-contact equipment before storing."
+          ]
+        }
+      ],
+      "relatedRecipes": []
     },
     {
       "title": "Design your own flavor experiments",
-      "body": "Start with a reviewed recipe and divide a small batch into equal portions. Keep food, preparation and safety controls identical. Change just one flavor variable, such as wood or seasoning. Record wood, exposure, chamber and food temperatures where relevant, and taste ratings. Keep perishable portions chilled and never extend exposure beyond recipe safety limits. Compare samples and save the favorite as a personal recipe. This is an original experiment-planning suggestion, not a validated food process.",
+      "body": "The best way to find your favorite smoke flavor is to change one thing at a time.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
           "label": "FDA — Outdoor food handling"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Try a side-by-side comparison"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choose a reviewed recipe, such as sea salt or ready-to-eat nuts.",
+            "Divide into equal portions and keep preparation and safety controls identical.",
+            "Compare one variable, such as apple versus pecan, in separate sessions if necessary.",
+            "Record wood, duration, chamber and food temperatures where relevant, and taste ratings.",
+            "Save the winning combination as a personal recipe."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Keep the experiment about flavor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not extend exposure beyond recipe safety limits or change validated cooking or brining requirements. Keep perishable samples chilled."
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-sea-salt",
+        "cold-smoked-ready-to-eat-nuts"
       ]
     },
     {
       "title": "Duane's equipment and tray setup",
-      "body": "Your equipment: Blaz'n Grid Iron pellet grill, 12-inch smoke tube, 15 × 11-inch stainless mesh tray, Lumber Jack pellet sampler and food thermometer. The tray fits within the manufacturer's listed 36 × 19.5-inch cooking surface; check actual clearances before lighting. Use the mesh tray for cheese, nuts and dry snacks; use solid shallow food-safe pans for salt, sugar, spices, oil and ice. For chocolate or chilled cheese, use a separate ice pan without allowing meltwater to contact food. Use outdoors, keep exhaust unobstructed and follow both equipment manuals. Powered-off tube operation has not been confirmed by the grill manufacturer; check the manual before use. Keep the tube stable and away from food, grease and heat-sensitive components. Monitor the session throughout.",
+      "body": "Your Grid Iron has a listed 36 × 19.5-inch cooking surface, with room for your 15 × 11-inch mesh tray. Check actual clearances before lighting.",
       "reviewStatus": "reviewed",
       "sources": [
         {
           "url": "https://mgrills.com/products/grid-iron",
           "label": "M Grills — Grid Iron specifications"
         }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Your kit"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Blaz'n Grid Iron pellet grill",
+            "12-inch stainless smoke tube",
+            "15 × 11-inch stainless mesh tray",
+            "Lumber Jack seven-flavor pellet sampler",
+            "Food thermometer"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Choose the right tray"
+        },
+        {
+          "type": "table",
+          "caption": "Tray choices",
+          "columns": [
+            "Food",
+            "Container"
+          ],
+          "rows": [
+            [
+              "Cheese, nuts, pretzels",
+              "Mesh tray, if pieces cannot fall through"
+            ],
+            [
+              "Salt, sugar, spices",
+              "Shallow solid dry pan"
+            ],
+            [
+              "Oil and water for smoke rocks",
+              "Solid food-safe pan"
+            ],
+            [
+              "Chilled cheese or chocolate",
+              "Food tray over a separate ice pan as needed"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Arrange the chamber"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the tube stable and away from food, grease and heat-sensitive parts. Keep meltwater out of food. Leave the exhaust clear and monitor the session. Powered-off smoke-tube use has not been confirmed for this grill; verify compatibility with both manufacturers before trying it."
+        }
+      ],
+      "relatedRecipes": [
+        "cold-smoked-cheese",
+        "cold-smoked-sea-salt",
+        "cold-smoked-ice"
       ]
     },
     {
