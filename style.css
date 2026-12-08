@@ -133,3 +133,11 @@ form { display: grid; gap: .8rem; }
   #print { display: block; }
   #print .print-recipe + .print-recipe { break-before: page; }
 }
+
+.pellet-row { margin-block: .6rem; align-items: end; }
+.pellet-star { color: #946000; font-weight: 800; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view .pellet-star { color: var(--amber); } }
+:root[data-theme="dark"] #view .pellet-star { color: var(--amber); }
+.print-color .pellet-star { color: #946000; }
+.print-ink .pellet-star { color: #292622; }
+.home-feature { border-left: .3rem solid var(--accent); }

@@ -119,3 +119,15 @@ test('print settings and primary photo survive a backup round trip', () => {
   assert.equal(legacy.settings.print.photos, false);
   assert.equal(legacy.recipes[0].primaryPhoto, 1);
 });
+
+test('multiple preferred woods and legacy unrated pellets survive backup restore', () => {
+  const data = emptyData();
+  const recipe = blankRecord(recipeFields, { title: 'Pellet fixture', pelletRecommendations: [
+    { wood: 'A', intensity: 2, preferred: true }, { wood: 'B', intensity: null, preferred: true },
+    { wood: 'C', intensity: null }, { wood: 'D', intensity: 5, preferred: false }
+  ] });
+  data.recipes.push(recipe);
+  assert.deepEqual(decodeBackup(encodeBackup(data)).recipes[0], recipe);
+  recipe.pelletRecommendations[0].preferred = 'true';
+  assert.throws(() => validateData(data), /Invalid pellet recommendations/);
+});

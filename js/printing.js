@@ -1,19 +1,8 @@
 import { defaultPrint, orderedRecipePhotos, pelletOptions, printPreferences, printSections, printSizes, printStyles, smokingMethods } from './data.js';
-import { actions, button, check, el, field, heading, p, photoFigure, recipeStatus, select, sources } from './views.js';
+import { actions, button, check, el, field, heading, p, pelletList, photoFigure, recipeStatus, select, sources } from './views.js';
 
 function section(title, text, className) {
   return text ? el('section', { class: className }, heading(title, 3), el('p', { class: 'detail' }, text)) : null;
-}
-
-function pelletList(recipe, style) {
-  const pellets = pelletOptions(recipe);
-  if (!pellets.length) return null;
-  return el('section', {}, heading('Pellet recommendations', 3),
-    p('Smoke intensity describes flavor.'), el('ul', { class: 'print-pellets' }, pellets.map(({ wood, intensity }) => {
-      const flames = style === 'text' ? null : el('span', { class: 'print-flames', 'aria-hidden': 'true' },
-        Array.from({ length: 5 }, (_, index) => el('span', { class: index < intensity ? 'filled' : '' })));
-      return el('li', {}, wood, intensity ? el('span', {}, ' · ' + intensity + '/5', flames) : null);
-    })));
 }
 
 function personalPhoto(src, position, className) {

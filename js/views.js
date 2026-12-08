@@ -31,12 +31,55 @@ export function check(label, attributes = {}) {
   return el('label', { class: 'check' }, el('input', { type: 'checkbox', ...attributes }), label);
 }
 
+function pelletEditor(items) {
+  const rows = el('div');
+  const add = button('Add pellet', () => addRow().focus());
+  function addRow(item = {}) {
+    const wood = el('input', { value: item.wood || '', maxlength: 120, required: true });
+    const intensity = select('pellet-intensity', [['', 'Unrated'],
+      ...[1, 2, 3, 4, 5].map(value => [String(value), String(value)])], String(item.intensity ?? ''));
+    const preferred = check('Preferred', { checked: item.preferred === true });
+    const row = el('div', { class: 'pellet-row fields' }, field('Wood', wood), field('Smoke intensity', intensity),
+      preferred, button('Remove pellet', () => {
+        row.remove();
+        add.disabled = false;
+        add.focus();
+      }));
+    rows.append(row);
+    add.disabled = rows.childElementCount >= 30;
+    return wood;
+  }
+  items.forEach(addRow);
+  return {
+    node: el('fieldset', {}, el('legend', {}, 'Pellet recommendations'),
+      p('Smoke intensity describes flavor.'), rows, actions(add)),
+    values: () => [...rows.children].map(row => {
+      const [wood, intensity, preferred] = row.querySelectorAll('input, select');
+      return { wood: wood.value.trim(), intensity: intensity.value ? Number(intensity.value) : null,
+        preferred: preferred.checked };
+    })
+  };
+}
+
+export function pelletList(recipe, style = 'screen') {
+  const pellets = pelletOptions(recipe);
+  if (!pellets.length) return null;
+  return el('section', {}, heading('Pellet recommendations', 3),
+    p('Smoke intensity describes flavor.'), el('ul', { class: 'print-pellets' }, pellets.map(({ wood, intensity, preferred }) => {
+      const star = !preferred ? null : style === 'text' ? ' · Recommended' :
+        el('span', { class: 'pellet-star', role: 'img', 'aria-label': 'Preferred pellet' }, ' ★');
+      const flames = !intensity || style === 'text' ? null :
+        el('span', { class: 'print-flames', 'aria-hidden': 'true' },
+          Array.from({ length: 5 }, (_, index) => el('span', { class: index < intensity ? 'filled' : '' })));
+      return el('li', {}, wood, star, intensity ? ' · ' + intensity + '/5' : null, flames);
+    })));
+}
+
 export function recordForm(record, fields, save, cancel) {
   const isRecipe = fields === recipeFields;
   const { pelletRecommendations, ...extraFields } = extraRecipeFields;
   const formFields = isRecipe ? { ...fields, notes: 'Recipe notes (always printed)', ...extraFields } : fields;
-  const pelletInput = el('textarea', { name: 'pelletRecommendations', maxlength: 4000 },
-    (record.pelletRecommendations || []).map(item => item.wood + (item.intensity ? ' | ' + item.intensity : '')).join('\n'));
+  const pellets = isRecipe ? pelletEditor(pelletOptions(record)) : null;
   const longFields = ['description', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next', 'criticalSafety', 'supplementalSafety',
     'supplementalStorage', 'servingIdeas', 'personalNotes'];
   const photos = el('input', { type: 'file', name: 'photos', multiple: true,
@@ -57,19 +100,15 @@ export function recordForm(record, fields, save, cancel) {
     const form = new FormData(event.currentTarget);
     submit.disabled = true;
     try {
-      const pellets = isRecipe ? pelletInput.value.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
-        const [wood, intensity = '', ...extra] = line.split('|').map(part => part.trim());
-        return { wood, intensity: extra.length ? NaN : intensity ? Number(intensity) : null };
-      }) : [];
       await save({
         ...record, ...Object.fromEntries(Object.keys(formFields).map(key => [key, form.get(key).trim()])),
-        ...(isRecipe ? { pelletRecommendations: pellets } : {}),
+        ...(pellets ? { pelletRecommendations: pellets.values() } : {}),
         ...(editor ? editor.values() : { photos: record.photos.filter((_, index) => !form.has('remove-' + index)) })
       }, editor ? [] : photos.files);
     } finally {
       submit.disabled = false;
     }
-  } }, parts, isRecipe ? field(pelletRecommendations + ' (one wood per line, optional “| 1–5” intensity)', pelletInput) : null,
+  } }, parts, pellets?.node,
   editor ? editor.node : record.photos.map((photo, index) => card(
     el('img', { class: 'photo', alt: 'Attached photo ' + (index + 1), src: photo }),
     check('Remove photo', { name: 'remove-' + index })
@@ -133,16 +172,13 @@ function servingGallery(images) {
 export function recipeBody(recipe) {
   const { pelletRecommendations, ...extraFields } = extraRecipeFields;
   const serving = recipe.servingImages || [];
-  const pellets = pelletOptions(recipe);
   const primaryIndex = primaryPhotoIndex(recipe);
   const primary = recipe.photos?.[primaryIndex];
   return [p(recipeStatus(recipe)), recipe.primaryImage && photoFigure(recipe.primaryImage, 'recipe-primary'),
     primary && el('img', { src: primary, alt: 'Primary photo for ' + recipe.title,
       loading: 'lazy', class: 'recipe-primary' }),
     ...sections(recipe, recipeFields), ...sections(recipe, extraFields),
-    pellets.length ? el('section', {}, heading(pelletRecommendations, 3),
-      p(pellets.map(item => item.wood + (item.intensity ? ` (${item.intensity}/5)` : '')).join(' · ')),
-      p('Smoke intensity describes flavor.')) : null,
+    pelletList(recipe),
     sources(recipe.sources), serving.length ? servingGallery(serving) : null,
     ...(recipe.photos || []).map((src, index) => index === primaryIndex ? null : el('img', {
       class: 'photo', src, alt: 'Recipe photo ' + (index + 1), loading: 'lazy'

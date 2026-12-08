@@ -38,7 +38,8 @@ export function pelletOptions(recipe) {
   const options = Array.isArray(items) ? items.filter(item =>
     typeof item?.wood === 'string' && item.wood.trim()).map(item => ({
       wood: item.wood.trim(), intensity: Number.isInteger(item.intensity) &&
-        item.intensity >= 1 && item.intensity <= 5 ? item.intensity : null
+        item.intensity >= 1 && item.intensity <= 5 ? item.intensity : null,
+      ...(typeof item.preferred === 'boolean' ? { preferred: item.preferred } : {})
     })) : [];
   return options.length || !recipe.wood ? options : [{ wood: recipe.wood, intensity: null }];
 }
@@ -104,7 +105,8 @@ function validateRecords(records, fields, label) {
       if (Object.hasOwn(record, 'pelletRecommendations')) {
         assert(Array.isArray(record.pelletRecommendations) && record.pelletRecommendations.length <= 30 &&
           record.pelletRecommendations.every(item => typeof item?.wood === 'string' && item.wood.trim() &&
-            item.wood.length <= 120 && (item.intensity == null ||
+            item.wood.length <= 120 && (!Object.hasOwn(item, 'preferred') || typeof item.preferred === 'boolean') &&
+            (item.intensity == null ||
               Number.isInteger(item.intensity) && item.intensity >= 1 && item.intensity <= 5)),
           'Invalid pellet recommendations.');
         result.pelletRecommendations = pelletOptions({ pelletRecommendations: record.pelletRecommendations });
@@ -179,6 +181,12 @@ export function webUrl(value) {
   } catch {
     return '';
   }
+}
+
+export function isReviewedGuide(entry) {
+  return entry?.reviewStatus === 'reviewed' && typeof entry.title === 'string' &&
+    typeof entry.body === 'string' && Array.isArray(entry.sources) && entry.sources.length &&
+    entry.sources.every(source => source && webUrl(source.url));
 }
 
 function bundledImage(image) {

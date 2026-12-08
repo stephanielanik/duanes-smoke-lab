@@ -106,7 +106,7 @@ Optional print fields are listed below. All text fields accept plain strings.
 | --- | --- |
 | `servings`, `prepTime`, `smokeTime` | Summary row. The time switch hides prep and smoking summaries only. |
 | `equipment` | Optional equipment list. Put any essential measuring or handling requirements in instructions or `criticalSafety` too. |
-| `pelletRecommendations` | Optional array of objects with a nonblank `wood` string and optional integer `intensity` from 1 through 5. The app uses legacy `wood` as a fallback. Ratings describe subjective smoke flavor only. |
+| `pelletRecommendations` | Optional array of objects with a nonblank `wood` string and optional integer `intensity` from 1 through 5 and optional boolean `preferred`. Multiple entries can be preferred. Missing or false values display without a star. The app uses legacy `wood` as a fallback. Ratings describe subjective smoke flavor only. |
 | `criticalSafety` | Always printed. Put essential handling, holding times, and critical temperatures here or in `steps`. |
 | `supplementalSafety`, `supplementalStorage` | Optional context. Keep all essential limits out of these fields. |
 | `servingIdeas`, `servingImages` | Optional text and illustrative images. Photos require Full Color with photographs enabled. |
@@ -124,7 +124,7 @@ Illustrative non-food schema fragment:
 {
   "servings": "4 sample layouts",
   "prepTime": "5 minutes of layout setup",
-  "pelletRecommendations": [{ "wood": "Sample A", "intensity": 2 }, { "wood": "Sample B" }],
+  "pelletRecommendations": [{ "wood": "Sample A", "intensity": 2, "preferred": true }, { "wood": "Sample B", "preferred": true }],
   "criticalSafety": "Non-food fixture marker for the always-printed section.",
   "supplementalSafety": "Optional fixture marker.",
   "supplementalStorage": "Optional fixture storage marker.",

@@ -1,6 +1,6 @@
 import {
-  backupCounts, blankRecord, decodeBackup, encodeBackup, experimentFields, extraRecipeFields, fixtureRecipe, pelletOptions,
-  recipeFields, remainingSeconds, reviewedRecipes, smokingMethods, themes, webUrl
+  backupCounts, blankRecord, decodeBackup, encodeBackup, experimentFields, extraRecipeFields, fixtureRecipe, isReviewedGuide, pelletOptions,
+  recipeFields, remainingSeconds, reviewedRecipes, smokingMethods, themes
 } from './data.js';
 import { openStorage, readPhotos, readStorage, writeStorage } from './storage.js';
 import {
@@ -70,23 +70,48 @@ function allRecipes() {
     ...snapshot.data.recipes.map(recipe => ({ ...recipe, kind: 'personal' }))];
 }
 
-function home() {
-  return [p('Browse recipes, keep batch notes, and save favorites on this device.'), el('div', { class: 'grid' },
-    card(heading('Start here'), p('Find equipment information and install the lab on your iPhone.'),
-      actions(link('Equipment', 'equipment'), link('Install', 'settings'))),
-    card(heading('Recipe library'), p('Find a recipe or add one of your own.'),
-      link('Browse recipes', 'recipes')),
-    card(heading('Experiment journal'), p('Record a batch and what you’d change next time.'),
-      link('Open journal', 'journal')),
-    card(heading('Guides'), actions(link('Wood guide', 'wood'), link('Safety', 'safety'))))];
+const featuredGuides = {
+  first: ['Your First Cold-Smoking Session', /first cold smoking session/],
+  pantry: ['Smoked Pantry Guide', /smoked pantry/]
+};
+const normalizedTitle = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+function featuredGuide(key) {
+  if (!Object.hasOwn(featuredGuides, key)) return undefined;
+  return Object.values(guides).filter(Array.isArray).flat().find(entry =>
+    isReviewedGuide(entry) && featuredGuides[key][1].test(normalizedTitle(entry.title)));
 }
 
-function libraryView() {
+function featuredGuideCard(key, fallback) {
+  const guide = featuredGuide(key);
+  const [title] = featuredGuides[key];
+  return el('article', { class: 'card home-feature' }, heading(guide?.title || title),
+    guide ? link('Open guide', 'featured-guide/' + key, key === 'first') : actions(
+      p('This guide is unavailable in the bundled library.'), link(fallback[0], fallback[1])));
+}
+
+function home() {
+  const salt = library.find(recipe => normalizedTitle(recipe.title) === 'cold smoked sea salt');
+  const family = library.find(recipe => recipe.id === 'grandpa-neils-ice-cream');
+  return [p('Explore cold-smoking recipes and guides, then keep notes on your own batches.'), el('div', { class: 'grid' },
+    featuredGuideCard('first', ['Browse guides', 'guides']),
+    card(heading('Cold-Smoked Sea Salt'), salt ? actions(p('Suggested beginner recipe.'),
+      link('Open recipe', 'recipe/' + keyFor(salt))) : actions(
+      p('This beginner recipe is unavailable in the bundled library.'), link('Cold-smoking recipes', 'recipes/cold'))),
+    featuredGuideCard('pantry', ['Open wood guide', 'wood']),
+    card(heading('More recipes'), p('Find hot-smoking and family recipes in the library.'),
+      actions(link('Browse all recipes', 'recipes'), link('Hot-smoking recipes', 'recipes/hot'),
+        family ? link('Grandpa Neil’s ice cream', 'recipe/' + keyFor(family)) : null)),
+    card(heading('Experiment journal'), link('Open journal', 'journal')),
+    card(heading('Set up Smoke Lab'), actions(link('Equipment', 'equipment'), link('Install', 'settings'))))];
+}
+
+function libraryView(initialMethod) {
   const recipes = allRecipes();
   const search = el('input', { type: 'search', placeholder: 'Search recipes' });
   const choices = key => [['', 'All'], ...[...new Set(recipes.flatMap(item => key === 'wood' ? pelletOptions(item).map(pellet => pellet.wood) : [item[key]]).filter(Boolean))]
     .sort().map(value => [value, value])];
-  const method = select('method', [['', 'All methods'], ...Object.entries(smokingMethods)]);
+  const method = select('method', [['', 'All methods'], ...Object.entries(smokingMethods)], Object.hasOwn(smokingMethods, initialMethod) ? initialMethod : '');
   const category = select('category', choices('category'));
   const wood = select('wood', choices('wood'));
   const favorites = check('Favorites only');
@@ -202,12 +227,14 @@ function guideIndex() {
     card(heading('Wood'), link('Open wood guide', 'wood')), card(heading('Safety'), link('Open safety guide', 'safety')));
 }
 
+function guideBody(entry) {
+  return [el('p', { class: 'detail' }, entry.body), sources(entry.sources)];
+}
+
 function sourcedGuide(key) {
-  const entries = Array.isArray(guides[key]) ? guides[key].filter(entry => entry?.reviewStatus === 'reviewed' &&
-    typeof entry.title === 'string' && typeof entry.body === 'string' && Array.isArray(entry.sources) &&
-    entry.sources.length && entry.sources.every(source => source && webUrl(source.url))) : [];
-  return entries.length ? entries.map(entry => card(heading(entry.title), el('p', { class: 'detail' }, entry.body),
-    sources(entry.sources))) : p('Reviewed guidance is pending.');
+  const entries = Array.isArray(guides[key]) ? guides[key].filter(isReviewedGuide) : [];
+  return entries.length ? entries.map(entry => card(heading(entry.title), guideBody(entry))) :
+    p('Reviewed guidance is pending.');
 }
 
 function woodGuide() {
@@ -319,11 +346,13 @@ function render() {
   const recipe = page === 'recipe' && allRecipes().find(item => keyFor(item) === id);
   const personal = page === 'recipe-edit' && snapshot.data.recipes.find(item => item.id === id);
   const experiment = snapshot.data.experiments.find(item => item.id === id);
+  const featured = page === 'featured-guide' && featuredGuide(id);
   const routes = {
-    home: ['Welcome to the lab', home],
-    recipes: ['Recipes', libraryView],
+    home: ['Start cold smoking', home],
+    recipes: ['Recipes', () => libraryView(id)],
     journal: ['Experiment journal', journal],
     guides: ['Guides', guideIndex],
+    'featured-guide': featured && [featured.title, () => guideBody(featured)],
     equipment: ['Equipment guide', () => sourcedGuide('equipment')],
     safety: ['Safety', () => sourcedGuide('safety')],
     wood: ['Wood guide', woodGuide], timer: ['Timer', timer], settings: ['Settings', settings],
@@ -341,7 +370,7 @@ function render() {
   document.title = label + ' · Duane’s Smoke Lab';
   document.documentElement.dataset.theme = snapshot.data.settings.theme;
   const tab = ({ recipe: 'recipes', 'recipe-edit': 'recipes', experiment: 'journal',
-    'experiment-edit': 'journal', equipment: 'guides', wood: 'guides', safety: 'guides' })[page] || page;
+    'experiment-edit': 'journal', 'featured-guide': 'guides', equipment: 'guides', wood: 'guides', safety: 'guides' })[page] || page;
   for (const anchor of document.querySelectorAll('nav a')) {
     if (anchor.hash === '#' + tab) anchor.setAttribute('aria-current', 'location');
     else anchor.removeAttribute('aria-current');
