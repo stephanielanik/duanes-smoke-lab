@@ -1,0 +1,4 @@
+# Food safety — pending research and review
+Status: NOT approved for publication. This is a content policy, not a smoking instruction guide.
+Cold smoking adds flavor; do not represent it as cooking, pathogen destruction or shelf-life extension. Research food-specific guidance from USDA, FDA, university extension and equipment manufacturers. Record exact source URL, supported claim, review date and limitations. Where sources do not establish a safe method, omit that recipe rather than extrapolate. Keep perishable food temperature/time controls and storage guidance explicit. Do not publish unsupported vacuum packaging or room-temperature storage recommendations. Exclude raw meat, fish and other high-risk cold-smoking procedures from v1. User recipes are not validated by the app. Do not treat a timer as a safety guarantee.
+Research and approved content will be supplied separately. Build UI without publishing placeholder safety advice.
