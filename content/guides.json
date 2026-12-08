@@ -210,6 +210,31 @@
       "food": "Sockeye salmon",
       "wood": "Maple",
       "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Butter",
+      "wood": "Maple",
+      "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Butter",
+      "wood": "Apple",
+      "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Butter",
+      "wood": "Cherry",
+      "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Butter",
+      "wood": "Pecan",
+      "note": "Suggested flavor pairing only."
+    },
+    {
+      "food": "Butter",
+      "wood": "Hickory",
+      "note": "Suggested flavor pairing only."
     }
   ],
   "safety": [

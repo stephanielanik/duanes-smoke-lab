@@ -521,6 +521,59 @@
           "label": "Allyson Letal — Smoked Sugar (heated method; cold tube alternative)"
         }
       ]
+    },
+    {
+      "id": "cold-smoked-butter",
+      "title": "Cold-Smoked Butter & Compound Butter",
+      "method": "cold",
+      "category": "Dairy",
+      "wood": "Maple",
+      "description": "A short, ice-assisted flavor experiment combining a published butter smoking duration with a separate published tube technique.",
+      "equipment": "Compatible outdoor grill, smoke tube, two nesting food-safe pans, ice and food thermometer.",
+      "ingredients": "1 pound commercially produced pasteurized butter, salted or unsalted\nIce\nFood-grade smoking pellets",
+      "steps": "1. Start with chilled butter. Slice and arrange in a clean shallow pan nested over ice, keeping meltwater out.\n2. Set up the smoke tube outdoors following both equipment manuals; keep grill heat off if permitted and maintain ventilation.\n3. Try 20–30 minutes of smoke, monitoring butter temperature and replenishing ice as needed. Stop if you cannot maintain 40°F or below. This short trial is an adaptation, not a tested equivalent of either source setup.\n4. Transfer promptly to a clean covered container and refrigerate.",
+      "criticalSafety": "Keep butter chilled at 40°F or below as a conservative rule. Count all unrefrigerated handling time; discard perishable mixtures after two hours (one hour above 90°F). Cold smoke does not sanitize or preserve butter. Prevent ash and meltwater contamination.",
+      "storage": "Refrigerate plain butter according to original package instructions. For fresh garlic or herb compound butter, refrigerate promptly and use within four days or freeze; never store at room temperature.",
+      "servingIdeas": "Maple or apple butter for popcorn, bread, corn and potatoes. Try cinnamon and brown sugar, or chopped smoked pecans. For savory butter add roasted garlic, rosemary or dill immediately before use. For Grandpa Neil's Campfire Sundae, try smoked butter in a warm bourbon brown sugar pecan sauce; start with just one smoked ingredient to avoid overpowering the dessert.",
+      "pelletRecommendations": [
+        {
+          "wood": "Maple",
+          "intensity": 1
+        },
+        {
+          "wood": "Apple",
+          "intensity": 1
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        },
+        {
+          "wood": "Pecan",
+          "intensity": 3
+        },
+        {
+          "wood": "Hickory",
+          "intensity": 4
+        }
+      ],
+      "notes": "Western BBQ uses charcoal and chips over ice for 20–30 minutes; All Things Barbecue uses a tube and ice for a longer session in different equipment. The short tube trial is our conservative adaptation. Wood pairings are subjective.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.westernbbqproducts.com/hickory-smoked-compound-butter",
+          "label": "Western BBQ — Hickory Smoked Compound Butter"
+        },
+        {
+          "url": "https://www.atbbq.com/blogs/recipes/beef-tallow-popcorn-with-smoked-butter",
+          "label": "All Things Barbecue — Tube-smoked butter over ice"
+        },
+        {
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "label": "FoodSafety.gov — Safe handling"
+        }
+      ]
     }
   ]
 }

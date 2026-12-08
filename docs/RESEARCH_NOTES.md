@@ -85,3 +85,9 @@ https://www.fda.gov/consumers/consumer-updates/have-food-allergies-read-label
 https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely
 https://www.fda.gov/food/buy-store-serve-safe-food/enjoying-homemade-ice-cream-without-risk-salmonella-infection
 https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors
+
+
+## Cold-smoked butter
+Western BBQ documents a 20–30 minute charcoal/chip method with ice; All Things Barbecue documents tube smoking over ice in a different grill. The short chilled tube trial is a culinary adaptation, not a tested process. Compound butter variations are serving ideas. https://www.westernbbqproducts.com/hickory-smoked-compound-butter
+https://www.atbbq.com/blogs/recipes/beef-tallow-popcorn-with-smoked-butter
+https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety
