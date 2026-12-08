@@ -40,11 +40,13 @@
       "pelletRecommendations": [
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "servingIdeas": "SEASON BEFORE SMOKING:\n• Everything bagel: press everything bagel seasoning into the oiled, scored surface before smoking. Serve with toasted bagels or bagel chips; add a little reserved seasoning after smoking if desired for extra crunch.\n• Black pepper: use freshly ground black pepper before smoking; finish with cherry preserves or serve preserves on the side.\n• Savory herb: use garlic powder and dried dill before smoking; finish with fresh chives or dill after smoking.\n• BBQ: use a dry BBQ rub before smoking; serve with crackers or pretzels.\n\nSERVING FINISHES:\n• Sweet heat: pepper jelly spooned over the warm cheese or served alongside, with crackers.\n• Alaskan bagel: spread everything-seasoned smoked cream cheese on a bagel and add flakes of fully hot-smoked, chilled sockeye salmon prepared using the separate reviewed salmon recipe. Keep the salmon and finished bagel refrigerated until serving; do not substitute homemade cold-smoked/raw salmon.\n• Honey heat: drizzle hot honey after smoking and serve with pretzels.\n• Jalapeño popper: add jalapeños and shredded cheddar after smoking, then serve with tortilla chips.\n• Cherry pepper: finish with cherry preserves and cracked pepper; serve with crostini.\n\nFlavor combinations beyond the cited black-pepper/cherry-preserves version are suggested variations, not separately source-tested recipes.",
@@ -84,15 +86,18 @@
       "pelletRecommendations": [
         {
           "wood": "Alder",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Maple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "method": "hot",
@@ -127,11 +132,13 @@
       "pelletRecommendations": [
         {
           "wood": "Alder",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "criticalSafety": "Storage: This is a perishable cream-cheese, sour-cream and fish mixture. Keep refrigerated at 40°F or below and return to refrigeration promptly after serving. FDA's general serving guidance says do not leave seafood or other perishable foods out longer than 2 hours, or 1 hour above 90°F. Do not vacuum package for room-temperature storage.\n\nMethod requirements and context: No additional smoking step. The salmon ingredient must already have been fully hot-smoked and heat-treated according to the linked UAF method."
@@ -169,15 +176,18 @@
       "pelletRecommendations": [
         {
           "wood": "Pecan",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": true
         },
         {
           "wood": "Maple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": false
         }
       ],
       "criticalSafety": "Storage: This recipe begins with commercially roasted, ready-to-eat nuts and adds oil and seasonings. Cool completely before sealing to limit condensation. Store in a clean, dry, airtight container and protect from heat, moisture and light. For best quality, refrigerate or freeze nuts; UC Davis notes nuts retain quality longer at 40°F or below or frozen at 0°F. No validated shelf-life claim is made for this smoked, seasoned mixture. Discard if it becomes damp, moldy or rancid.\n\nMethod requirements and context: Published Traeger Kitchen method: 250°F grill setting, preheated 15 minutes; nuts on a parchment-lined cookie sheet for 20 minutes. The recipe source specifies mixed nuts, brown sugar, thyme, cayenne, mustard powder and olive oil. The smoke step is for flavor; it is not a validated Salmonella reduction process.\n\nSafety note: only use ready-to-eat commercially roasted nuts in this 250°F/20-minute flavor recipe. Extension guidance for home roasting raw tree nuts describes a separate 300°F oven treatment for at least 10 minutes in a single layer; that separate suggestion is not validated for this smoker recipe.",
@@ -214,15 +224,18 @@
       "pelletRecommendations": [
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": true
         },
         {
           "wood": "Maple-Hickory-Cherry",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": false
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "criticalSafety": "Storage: Traeger's recipe states the cooled mix may be stored in a resealable bag or airtight container at room temperature for up to one week. For this app, use a clean, dry, airtight container and cool the mix completely before sealing to avoid condensation. Label ingredients and allergens when sharing. Discard if it becomes damp, moldy or develops an off odor or taste. The one-week period is the source recipe's quality/storage instruction, not a validated preservation claim.\n\nMethod requirements and context: Published Traeger Kitchen method: 250°F grill setting, preheated with lid closed for 15 minutes; cook the coated mix in a roasting pan for 1 hour, stirring every 15 minutes. The recipe specifies hickory pellets. Traeger's page labels the cook time as 1 hour.\n\nUse commercially ready-to-eat nuts rather than raw nuts. This is a cooked snack mix recipe; it does not validate a pathogen-reduction process for raw nuts. For packaged gifts, list wheat, milk, soy and any nut/peanut ingredients present; check each product label for exact allergens.",
@@ -239,15 +252,18 @@
       "pelletRecommendations": [
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": false
         },
         {
           "wood": "Mesquite",
-          "intensity": 5
+          "intensity": 5,
+          "preferred": false
         }
       ],
       "equipment": "Smoke tube, compatible outdoor grill, shallow baking pan, chamber thermometer.",
@@ -283,23 +299,28 @@
       "pelletRecommendations": [
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Maple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": false
         },
         {
           "wood": "Pecan",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": false
         }
       ],
       "notes": "Yoder describes 1–2 hours in its own grill; the shorter trial here is a conservative flavor experiment, not a tested equivalent. No extended vacuum aging.",
@@ -335,15 +356,18 @@
       "pelletRecommendations": [
         {
           "wood": "Pecan",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": true
         },
         {
           "wood": "Maple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": false
         }
       ],
       "sources": [
@@ -374,15 +398,18 @@
       "pelletRecommendations": [
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Maple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "sources": [
@@ -409,11 +436,13 @@
       "pelletRecommendations": [
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "sources": [
@@ -438,15 +467,18 @@
       "pelletRecommendations": [
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": false
         }
       ],
       "notes": "Apple is the manual author's preference; other woods and serving ideas are subjective. Whole peppercorns are listed as suitable, but no separate timing is specified.",
@@ -478,11 +510,13 @@
       "pelletRecommendations": [
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "notes": "The 30-minute chip method is a published culinary reference, not a validated safety process. Ice is for preventing melting, not a pathogen control. Bar variation is a flavor experiment.",
@@ -520,15 +554,18 @@
       "pelletRecommendations": [
         {
           "wood": "Pecan",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": true
         },
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": false
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "notes": "Community culinary method, not independently tested. Shortcut and short flavor trial are adaptations.",
@@ -560,15 +597,18 @@
       "pelletRecommendations": [
         {
           "wood": "Pecan",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "notes": "Cold-tube adaptation is a flavor experiment, not a tested equivalent of the heated recipe.",
@@ -594,23 +634,28 @@
       "pelletRecommendations": [
         {
           "wood": "Maple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Pecan",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": false
         },
         {
           "wood": "Hickory",
-          "intensity": 4
+          "intensity": 4,
+          "preferred": false
         }
       ],
       "notes": "Western BBQ uses charcoal and chips over ice for 20–30 minutes; All Things Barbecue uses a tube and ice for a longer session in different equipment. The short tube trial is our conservative adaptation. Wood pairings are subjective.",
@@ -647,15 +692,18 @@
       "pelletRecommendations": [
         {
           "wood": "Pecan",
-          "intensity": 3
+          "intensity": 3,
+          "preferred": true
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "notes": "Base filling is adapted from Pit Boss at half batch size, omitting its branded rub and lemon. Whole-egg short trial and toppings are suggested adaptations, not independently tested processes.",
@@ -717,15 +765,18 @@
       "pelletRecommendations": [
         {
           "wood": "Cherry",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": true
         },
         {
           "wood": "Maple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         },
         {
           "wood": "Apple",
-          "intensity": 1
+          "intensity": 1,
+          "preferred": false
         }
       ],
       "notes": "Epicurious describes ice-cooled dairy smoking; Bradley describes ice-cooled cream and blending with fresh cream before cooking custard. Neither validates this short tube trial. The suggested ratio is an original flavor experiment.",
