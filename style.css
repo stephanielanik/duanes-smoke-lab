@@ -70,19 +70,6 @@ form { display: grid; gap: .8rem; }
 .detail { white-space: pre-wrap; }
 .timer { font-size: clamp(2.5rem, 15vw, 5rem); font-variant-numeric: tabular-nums; font-weight: 700; }
 #print { display: none; }
-@media print {
-  body { background: white; color: black; font: 11pt/1.35 Georgia, serif; }
-  body > :not(#print) { display: none !important; }
-  #print { display: block; }
-  #print article + article { break-before: page; }
-  #print h2, #print h3 { break-after: avoid; }
-  #print p { max-width: none; orphans: 2; widows: 2; }
-  #print .print-brand { display: flex; align-items: center; gap: .55rem; break-after: avoid; }
-  #print.card-print .print-brand img { width: 54px; height: 54px; }
-  #print a { color: black; }
-  #print.card-print { font-size: 10pt; }
-}
-
 .recipe-figure { margin: .75rem 0; }
 .recipe-figure figcaption { font-size: .875rem; color: var(--muted); margin-top: .3rem; }
 .recipe-thumbnail, .recipe-primary, .recipe-enlarged { display: block; border-radius: .5rem; }
@@ -93,9 +80,56 @@ form { display: grid; gap: .8rem; }
 .recipe-preview { max-width: min(calc(100% - 2rem), 64rem); max-height: calc(100% - 2rem); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: .8rem; }
 .recipe-preview::backdrop { background: rgb(0 0 0 / .7); }
 .recipe-enlarged { max-width: 100%; max-height: 68vh; object-fit: contain; }
+.print-setup { width: min(calc(100% - 1rem), 56rem); max-height: 92dvh; padding: 1rem; border-radius: .8rem; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+.print-setup::backdrop { background: rgb(0 0 0 / .65); }
+.print-setup-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.print-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); border: 1px solid var(--line); }
+.print-content { --rule: #614e41; color: #292622; background: white; font: 11pt/1.4 system-ui, sans-serif; overflow-wrap: anywhere; }
+.print-setup .print-content { margin-inline: auto; max-width: 7.46in; border: 1px solid var(--line); }
+.print-setup .print-card { max-width: 3.48in; }
+.print-content.print-card { font-size: 10.5pt; }
+.print-color { background: #fff9ef; --rule: #846951; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.print-text, .print-ink { --rule: #555; }
+.print-ink .print-seal { filter: grayscale(1); }
+.print-recipe { padding: .12in; }
+.print-setup .print-recipe + .print-recipe { border-top: 2px solid var(--rule); }
+.print-content h2 { font-size: 20pt; margin: .08in 0 .05in; }
+.print-color h2 { font: 700 28pt/1.08 var(--brand-font); color: #402719; }
+.print-color.print-card h2 { font-size: 20pt; }
+.print-color h3 { font-family: var(--brand-font); }
+.print-content h3 { margin: .13in 0 .04in; font-size: 1em; }
+.print-content p { max-width: none; margin: 0 0 .08in; orphans: 2; widows: 2; }
+.print-content a, .print-content figcaption { color: inherit; }
+.print-content h2, .print-content h3, .print-summary, .print-brand { break-after: avoid; }
+.print-brand { display: flex; gap: .08in; align-items: center; font: 700 12pt var(--brand-font); }
+.print-brand img { width: .56in; height: .56in; }
+.print-top { position: relative; break-inside: avoid; }
+.print-top .print-seal { position: absolute; right: .12in; top: .12in; width: .8in; height: .8in; border-radius: 50%; background: #fff9ef; }
+.print-content .recipe-figure { break-inside: avoid; margin: 0 0 .08in; }
+.print-hero { display: block; width: 100%; height: 1.8in; object-fit: cover; }
+.print-card .print-hero { height: 1.05in; }
+.print-card .print-top .print-seal { width: .55in; height: .55in; }
+.print-photo { display: block; max-height: 1.8in; max-width: 100%; object-fit: contain; break-inside: avoid; }
+.print-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .04in .16in; border-block: 1px solid var(--rule); padding: .05in 0; margin: .08in 0; }
+.print-summary dt { font-weight: 700; }
+.print-summary dd { margin: 0; }
+.print-critical { border-inline-start: 2px solid var(--rule); padding-inline-start: .08in; }
+.print-text .print-critical, .print-text .print-summary { border: 0; padding-inline: 0; }
+.print-method { display: flow-root; }
+.print-columns .print-sidebar { float: left; width: 33%; margin: .08in .14in .08in 0; padding: .06in .08in; break-inside: avoid; }
+.print-columns .print-instructions { display: flow-root; }
+.print-color .print-sidebar { padding: .06in .08in; background: #f0d6c0; border-radius: .12in; }
+.print-ink .print-columns .print-sidebar { border-inline-end: 1px solid var(--rule); }
+.print-flames { display: inline-flex; gap: .04in; margin-left: .04in; vertical-align: middle; }
+.print-flames span { width: .065in; height: .095in; border: 1px solid currentColor; border-radius: 75% 15% 65% 65%; transform: rotate(18deg); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.print-flames .filled { background: currentColor; }
+.print-color .print-flames { color: #95451a; }
+.print-pellets { padding-inline-start: .16in; margin: 0 0 .08in; }
+.print-handwriting { break-inside: avoid; }
+.print-handwriting div { border-bottom: 1px solid #777; height: .22in; }
 @media print {
-  #print .recipe-figure { break-inside: avoid; }
-  #print .recipe-figure figcaption { color: #222; }
-  #print .recipe-primary, #print .photo { width: auto; max-width: 100%; max-height: 2.5in; object-fit: contain; }
-  #print.card-print .recipe-primary, #print.card-print .photo { max-height: 1.35in; }
+  body { margin: 0; background: white; }
+  body > :not(#print) { display: none !important; }
+  #print { display: block; }
+  #print .print-recipe + .print-recipe { break-before: page; }
 }

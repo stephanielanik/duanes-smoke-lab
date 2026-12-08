@@ -1,12 +1,13 @@
 import {
-  backupCounts, blankRecord, decodeBackup, encodeBackup, experimentFields, fixtureRecipe,
+  backupCounts, blankRecord, decodeBackup, encodeBackup, experimentFields, extraRecipeFields, fixtureRecipe, pelletOptions,
   recipeFields, remainingSeconds, reviewedRecipes, smokingMethods, themes, webUrl
 } from './data.js';
 import { openStorage, readPhotos, readStorage, writeStorage } from './storage.js';
 import {
-  actions, button, card, check, el, experimentBody, field, hasRecipePhotos, heading, keyFor, link, p,
-  printRecipes, recipeBody, recipeStatus, recipeThumbnail, recordForm, select, sources
+  actions, button, card, check, el, experimentBody, field, heading, keyFor, link, p,
+  recipeBody, recipeStatus, recipeThumbnail, recordForm, select, sources
 } from './views.js';
+import { openPrintSetup } from './printing.js';
 
 const view = document.querySelector('#view');
 const status = document.querySelector('#status');
@@ -51,6 +52,19 @@ async function change(update, message, route) {
   }
 }
 
+function setupPrint(recipes) {
+  openPrintSetup(recipes, snapshot.data.settings.print, async preferences => {
+    if (busy) throw new Error('A save is in progress. Try again in a moment.');
+    busy = true;
+    try {
+      const data = { ...snapshot.data, settings: { ...snapshot.data.settings, print: preferences } };
+      snapshot = await writeStorage(db, data, snapshot.revision);
+    } finally {
+      busy = false;
+    }
+  });
+}
+
 function allRecipes() {
   return [...library, ...(snapshot.data.settings.showFixtures ? [fixtureRecipe] : []),
     ...snapshot.data.recipes.map(recipe => ({ ...recipe, kind: 'personal' }))];
@@ -70,17 +84,14 @@ function home() {
 function libraryView() {
   const recipes = allRecipes();
   const search = el('input', { type: 'search', placeholder: 'Search recipes' });
-  const choices = key => [['', 'All'], ...[...new Set(recipes.map(item => item[key]).filter(Boolean))]
+  const choices = key => [['', 'All'], ...[...new Set(recipes.flatMap(item => key === 'wood' ? pelletOptions(item).map(pellet => pellet.wood) : [item[key]]).filter(Boolean))]
     .sort().map(value => [value, value])];
   const method = select('method', [['', 'All methods'], ...Object.entries(smokingMethods)]);
   const category = select('category', choices('category'));
   const wood = select('wood', choices('wood'));
   const favorites = check('Favorites only');
   const results = el('div');
-  const includePhotos = check('Include photos');
-  const collection = button('Print selected', () => {
-    printRecipes(recipes.filter(recipe => selection.has(keyFor(recipe))), 'letter', includePhotos.firstElementChild.checked);
-  });
+  const collection = button('Print selected', () => setupPrint(recipes.filter(recipe => selection.has(keyFor(recipe)))));
   collection.disabled = !recipes.some(recipe => selection.has(keyFor(recipe)));
 
   function filter() {
@@ -88,9 +99,9 @@ function libraryView() {
     const visible = recipes.filter(recipe =>
       (!method.value || recipe.method === method.value) &&
       (!category.value || recipe.category === category.value) &&
-      (!wood.value || recipe.wood === wood.value) &&
+      (!wood.value || pelletOptions(recipe).some(pellet => pellet.wood === wood.value)) &&
       (!favorites.firstElementChild.checked || snapshot.data.favorites.includes(keyFor(recipe))) &&
-      [recipe.title, recipe.category, recipe.wood, recipe.description].some(value =>
+      [recipe.title, recipe.category, ...pelletOptions(recipe).map(pellet => pellet.wood), recipe.description].some(value =>
         String(value || '').toLowerCase().includes(query)));
     results.replaceChildren(...(visible.length ? [el('div', { class: 'grid' }, visible.map(recipe => {
       const key = keyFor(recipe);
@@ -107,8 +118,7 @@ function libraryView() {
   search.addEventListener('input', filter);
   for (const control of [method, category, wood, favorites]) control.addEventListener('change', filter);
   filter();
-  return [actions(link('New personal recipe', 'recipe-edit', true), collection,
-    recipes.some(hasRecipePhotos) ? includePhotos : null),
+  return [actions(link('New personal recipe', 'recipe-edit', true), collection),
     el('div', { class: 'fields' }, field('Search', search), field('Smoking method', method),
       field('Category', category), field('Wood', wood)),
     favorites, results];
@@ -117,18 +127,19 @@ function libraryView() {
 function recipeView(recipe) {
   const key = keyFor(recipe);
   const favorite = snapshot.data.favorites.includes(key);
-  const includePhotos = check('Include photos');
-  const print = layout => printRecipes([recipe], layout, includePhotos.firstElementChild.checked);
   return [actions(link('Recipes', 'recipes'), button(favorite ? 'Remove favorite' : 'Add favorite', () =>
     change(data => {
       data.favorites = favorite ? data.favorites.filter(id => id !== key) : [...data.favorites, key];
     }, favorite ? 'Favorite removed.' : 'Favorite saved.'))),
-  actions(button('Print Letter', () => print('letter')),
-    button('Print 4×6 card', () => print('card')), hasRecipePhotos(recipe) ? includePhotos : null),
+  actions(button('Print recipe', () => setupPrint([recipe]))),
   ...recipeBody(recipe),
   actions(recipe.kind === 'personal' ? link('Edit recipe', 'recipe-edit/' + recipe.id, true) :
     recipe.kind === 'library' ? button('Duplicate as personal recipe', () => {
       const fields = Object.fromEntries(Object.keys(recipeFields).map(key => [key, recipe[key] || '']));
+      for (const key of Object.keys(extraRecipeFields)) {
+        if (typeof recipe[key] === 'string') fields[key] = recipe[key];
+      }
+      fields.pelletRecommendations = pelletOptions(recipe);
       draft = blankRecord(recipeFields, fields);
       location.hash = 'recipe-edit';
     }) : null,

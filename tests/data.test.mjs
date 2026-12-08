@@ -99,3 +99,23 @@ test('catalog photography accepts only local WebP paths with descriptive alt tex
   assert.deepEqual(recipe.primaryImage, primary);
   assert.deepEqual(recipe.servingImages, [serving]);
 });
+
+test('print settings and primary photo survive a backup round trip', () => {
+  const data = emptyData();
+  const first = 'data:image/png;base64,QQ==';
+  const second = 'data:image/jpeg;base64,Qg==';
+  data.recipes.push(blankRecord(recipeFields, {
+    title: 'Old layout', photos: [first, second], primaryPhoto: 1,
+    criticalSafety: 'Required fixture text', personalNotes: 'Optional text',
+    pelletRecommendations: [{ wood: 'A', intensity: 2 }, { wood: 'B', intensity: null }]
+  }));
+  data.settings.print.size = 'card';
+  data.settings.print.style = 'color';
+  data.settings.print.photos = true;
+  assert.deepEqual(decodeBackup(encodeBackup(data)), data);
+  delete data.settings.print;
+  const legacy = validateData(data);
+  assert.equal(legacy.settings.print.style, 'ink');
+  assert.equal(legacy.settings.print.photos, false);
+  assert.equal(legacy.recipes[0].primaryPhoto, 1);
+});

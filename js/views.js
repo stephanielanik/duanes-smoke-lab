@@ -1,4 +1,5 @@
-import { experimentFields, recipeFields, smokingMethods, webUrl } from './data.js';
+import { photoEditor } from './photo-editor.js';
+import { experimentFields, extraRecipeFields, pelletOptions, primaryPhotoIndex, recipeFields, smokingMethods, webUrl } from './data.js';
 
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -31,35 +32,48 @@ export function check(label, attributes = {}) {
 }
 
 export function recordForm(record, fields, save, cancel) {
-  const longFields = ['description', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next'];
+  const isRecipe = fields === recipeFields;
+  const { pelletRecommendations, ...extraFields } = extraRecipeFields;
+  const formFields = isRecipe ? { ...fields, notes: 'Recipe notes (always printed)', ...extraFields } : fields;
+  const pelletInput = el('textarea', { name: 'pelletRecommendations', maxlength: 4000 },
+    (record.pelletRecommendations || []).map(item => item.wood + (item.intensity ? ' | ' + item.intensity : '')).join('\n'));
+  const longFields = ['description', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next', 'criticalSafety', 'supplementalSafety',
+    'supplementalStorage', 'servingIdeas', 'personalNotes'];
   const photos = el('input', { type: 'file', name: 'photos', multiple: true,
     accept: 'image/jpeg,image/png,image/webp,image/gif' });
-  const parts = Object.entries(fields).map(([key, label]) => {
+  const parts = Object.entries(formFields).map(([key, label]) => {
     if (key === 'method') return field(label, select(key, [['', 'Not specified'],
       ...Object.entries(smokingMethods)], record[key]));
     if (key === 'rating') return field(label, select(key, [['', 'Unrated'],
       ...[1, 2, 3, 4, 5].map(rating => [String(rating), String(rating)])], record[key]));
-    if (longFields.includes(key)) return field(label, el('textarea', { name: key, maxlength: 20000 }, record[key]));
+    if (longFields.includes(key)) return field(label, el('textarea', { name: key, maxlength: 20000 }, record[key] || ''));
     return field(label, el('input', { name: key, value: record[key], required: key === 'title',
       maxlength: key === 'title' ? 200 : 20000, type: key === 'date' ? 'date' : 'text' }));
   });
   const submit = el('button', { type: 'submit', class: 'primary' }, 'Save');
+  const editor = isRecipe ? photoEditor(record, { actions, button, el, field, p }, submit) : null;
   return el('form', { onsubmit: async event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     submit.disabled = true;
     try {
+      const pellets = isRecipe ? pelletInput.value.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+        const [wood, intensity = '', ...extra] = line.split('|').map(part => part.trim());
+        return { wood, intensity: extra.length ? NaN : intensity ? Number(intensity) : null };
+      }) : [];
       await save({
-        ...record, ...Object.fromEntries(Object.keys(fields).map(key => [key, form.get(key).trim()])),
-        photos: record.photos.filter((_, index) => !form.has('remove-' + index))
-      }, photos.files);
+        ...record, ...Object.fromEntries(Object.keys(formFields).map(key => [key, form.get(key).trim()])),
+        ...(isRecipe ? { pelletRecommendations: pellets } : {}),
+        ...(editor ? editor.values() : { photos: record.photos.filter((_, index) => !form.has('remove-' + index)) })
+      }, editor ? [] : photos.files);
     } finally {
       submit.disabled = false;
     }
-  } }, parts, record.photos.map((photo, index) => card(
+  } }, parts, isRecipe ? field(pelletRecommendations + ' (one wood per line, optional “| 1–5” intensity)', pelletInput) : null,
+  editor ? editor.node : record.photos.map((photo, index) => card(
     el('img', { class: 'photo', alt: 'Attached photo ' + (index + 1), src: photo }),
     check('Remove photo', { name: 'remove-' + index })
-  )), field('Add photos (up to 8 total)', photos), actions(submit, link('Cancel', cancel)));
+  )), editor ? null : field('Add photos (up to 8 total)', photos), actions(submit, link('Cancel', cancel)));
 }
 
 export const keyFor = recipe => recipe.kind + ':' + recipe.id;
@@ -90,17 +104,16 @@ function bundledPhoto(image, className, printing = false) {
     alt: image.alt, loading: printing ? 'eager' : 'lazy' });
 }
 
-function photoFigure(image, className, printing = false) {
+export function photoFigure(image, className, printing = false) {
   return el('figure', { class: 'recipe-figure' }, bundledPhoto(image, className, printing),
     el('figcaption', {}, illustration));
 }
 
 export function recipeThumbnail(recipe) {
-  return recipe.primaryImage && photoFigure(recipe.primaryImage, 'recipe-thumbnail');
-}
-
-export function hasRecipePhotos(recipe) {
-  return Boolean(recipe.primaryImage || recipe.servingImages?.length || recipe.photos?.length);
+  if (recipe.primaryImage) return photoFigure(recipe.primaryImage, 'recipe-thumbnail');
+  const personal = recipe.photos?.[primaryPhotoIndex(recipe)];
+  return personal ? el('img', { src: personal, alt: 'Primary photo for ' + recipe.title,
+    loading: 'lazy', class: 'recipe-thumbnail' }) : null;
 }
 
 function servingGallery(images) {
@@ -117,42 +130,26 @@ function servingGallery(images) {
       } }, bundledPhoto(image, 'recipe-thumbnail')))), dialog);
 }
 
-export function recipeBody(recipe, printing = false, includePhotos = false) {
-  const primary = recipe.primaryImage && (!printing || includePhotos) ?
-    photoFigure(recipe.primaryImage, 'recipe-primary', printing) : null;
+export function recipeBody(recipe) {
+  const { pelletRecommendations, ...extraFields } = extraRecipeFields;
   const serving = recipe.servingImages || [];
-  const gallery = serving.length && (!printing || includePhotos) ?
-    (printing ? el('section', {}, heading('Serving ideas', 3),
-      serving.map(image => photoFigure(image, 'recipe-primary', true))) : servingGallery(serving)) : null;
-  const personal = (!printing || includePhotos) ? (recipe.photos || []).map((src, index) =>
-    el('img', { class: 'photo', src, alt: 'Recipe photo ' + (index + 1),
-      loading: printing ? 'eager' : 'lazy' })) : [];
-  return [p(recipeStatus(recipe)), primary, ...sections(recipe, recipeFields),
-    sources(recipe.sources, printing), gallery, ...personal];
+  const pellets = pelletOptions(recipe);
+  const primaryIndex = primaryPhotoIndex(recipe);
+  const primary = recipe.photos?.[primaryIndex];
+  return [p(recipeStatus(recipe)), recipe.primaryImage && photoFigure(recipe.primaryImage, 'recipe-primary'),
+    primary && el('img', { src: primary, alt: 'Primary photo for ' + recipe.title,
+      loading: 'lazy', class: 'recipe-primary' }),
+    ...sections(recipe, recipeFields), ...sections(recipe, extraFields),
+    pellets.length ? el('section', {}, heading(pelletRecommendations, 3),
+      p(pellets.map(item => item.wood + (item.intensity ? ` (${item.intensity}/5)` : '')).join(' · ')),
+      p('Smoke intensity describes flavor.')) : null,
+    sources(recipe.sources), serving.length ? servingGallery(serving) : null,
+    ...(recipe.photos || []).map((src, index) => index === primaryIndex ? null : el('img', {
+      class: 'photo', src, alt: 'Recipe photo ' + (index + 1), loading: 'lazy'
+    }))];
 }
 
 export function experimentBody(experiment) {
   return [...sections(experiment, experimentFields), ...experiment.photos.map((src, index) =>
     el('img', { class: 'photo', src, alt: 'Batch photo ' + (index + 1), loading: 'lazy' }))];
-}
-
-export async function printRecipes(recipes, layout, includePhotos = false) {
-  const printing = document.querySelector('#print');
-  printing.classList.toggle('card-print', layout === 'card');
-  printing.replaceChildren(...recipes.map(recipe => el('article', {},
-    pWithLogo(), heading(recipe.title), recipeBody(recipe, true, includePhotos))));
-  const page = el('style', {}, layout === 'card' ? '@page { size: 4in 6in; margin: .3in; }' :
-    '@page { size: Letter; margin: .55in; }');
-  document.head.append(page);
-  window.addEventListener('afterprint', () => {
-    page.remove();
-    printing.replaceChildren();
-  }, { once: true });
-  await Promise.allSettled([...printing.querySelectorAll('img')].map(image => image.decode()));
-  window.print();
-}
-
-function pWithLogo() {
-  return el('p', { class: 'print-brand' }, el('img', { src: './assets/print-logo.png', alt: '', width: 72, height: 72 }),
-    'Duane’s Smoke Lab');
 }

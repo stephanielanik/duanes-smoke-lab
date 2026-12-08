@@ -52,16 +52,45 @@ export function writeStorage(db, data, expectedRevision) {
   });
 }
 
-export function readPhotos(fileList) {
-  return Promise.all([...fileList].map(file => new Promise((resolve, reject) => {
-    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type) ||
-        file.size > 2_950_000) {
-      reject(new Error('Choose JPEG, PNG, WebP or GIF photos under 2.95 MB each.'));
-      return;
+export const photoAccept = 'image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif';
+
+async function compressPhoto(file) {
+  if (!/^(image\/(jpeg|png|webp|gif|heic|heif))$/i.test(file.type) &&
+      !/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name)) {
+    throw new Error('Choose a JPEG, PNG, WebP, GIF, HEIC or HEIF photo.');
+  }
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  try {
+    image.src = url;
+    await image.decode().catch(() => {
+      throw new Error('This browser could not open the photo. Try selecting a JPEG from your photo library.');
+    });
+    const ratio = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    let width = Math.max(1, Math.round(image.naturalWidth * ratio));
+    let height = Math.max(1, Math.round(image.naturalHeight * ratio));
+    // Bound stored data even for high-entropy photos.
+    while (true) {
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(image, 0, 0, width, height);
+      const data = canvas.toDataURL('image/jpeg', .82);
+      if (data.startsWith('data:image/jpeg;base64,') && data.length <= 700_000) return data;
+      if (Math.max(width, height) <= 320) throw new Error('This photo could not be compressed.');
+      width = Math.max(1, Math.floor(width * .75));
+      height = Math.max(1, Math.floor(height * .75));
     }
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  })));
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export async function readPhotos(fileList) {
+  const photos = [];
+  for (const file of fileList) photos.push(await compressPhoto(file));
+  return photos;
 }

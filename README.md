@@ -12,8 +12,7 @@ offline installation. Run the focused data tests with `node --test tests/*.test.
 
 The app includes a recipe library, personal recipes, an experiment journal, a
 wood guide, a timer, print layouts, and local backup and restore. Settings
-contains a switch for non-food test fixtures. Photos can be attached as JPEG,
-PNG, WebP, or GIF. Data is stored in IndexedDB and is specific to the browser
+contains a switch for non-food test fixtures. Photos can be attached as JPEG, PNG, WebP, GIF, or HEIC/HEIF when the browser can decode them. New photos are compressed on-device. Data is stored in IndexedDB and is specific to the browser
 and origin. Backups include photo data and can be moved between origins.
 
 ## Content and updates
@@ -30,7 +29,7 @@ unsupported backup versions. The optional smoking method is compatible with exis
 
 On a physical iPhone, install with Safari, open the app online, then reopen
 offline. Make and restore a backup in the installed app using Files, including
-a photo. Repeat an update with saved records in place. Print a long personal
+a photo. In the recipe editor, take a photo and pick a HEIC image from the library, then set the primary photo and reorder the set. Repeat an update with saved records in place. Print a long personal
 recipe and a collection in Safari, and check Letter and 4×6 AirPrint output
 and the system PDF workflow. If the printer does not offer 4×6, use Letter.
 Confirm that the timer still shows the right time after locking the phone.

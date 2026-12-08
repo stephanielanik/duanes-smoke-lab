@@ -86,9 +86,60 @@ The service worker reads the catalog and precaches its reviewed local image
 references. Commit the WebPs, catalog edits, and cache version bump together.
 A missing referenced file prevents the new offline cache from installing.
 Verify the images with networking off after the app finishes its first online
-load. Printing includes photos only when **Include photos** is checked on
-the recipe or collection screen. Bundled images stay in the app bundle.
+load. Printing includes photos only in **Full Color** with **Food photographs** checked. Bundled images stay in the app bundle.
 Personal photo storage and backup formats are unchanged.
+
+## Recipe printing
+
+Individual recipes and collections share the same print setup. Paper size is
+independent of style. Choose **US Letter** or **4 × 6 recipe card** and **Full
+Color**, **Ink Saver**, or **Text Only**. The app remembers the settings last
+used for printing. **Reset defaults** restores Letter, Ink Saver, and all
+available sections except photographs and handwritten space. The preview
+shows content and styling. The system print preview shows pagination and
+available printer sizes. Long cards switch to a single-column layout to keep
+ingredients before the instructions at readable size.
+
+Optional print fields are listed below. All text fields accept plain strings.
+
+| Field | Printing behavior |
+| --- | --- |
+| `servings`, `prepTime`, `smokeTime` | Summary row. The time switch hides prep and smoking summaries only. |
+| `equipment` | Optional equipment list. Put any essential measuring or handling requirements in instructions or `criticalSafety` too. |
+| `pelletRecommendations` | Optional array of objects with a nonblank `wood` string and optional integer `intensity` from 1 through 5. The app uses legacy `wood` as a fallback. Ratings describe subjective smoke flavor only. |
+| `criticalSafety` | Always printed. Put essential handling, holding times, and critical temperatures here or in `steps`. |
+| `supplementalSafety`, `supplementalStorage` | Optional context. Keep all essential limits out of these fields. |
+| `servingIdeas`, `servingImages` | Optional text and illustrative images. Photos require Full Color with photographs enabled. |
+| `personalNotes` | Optional nonessential annotations. |
+
+Title, ingredients, steps, essential safety, and legacy `parameters`,
+`storage`, and `notes` always print. Existing content can mix critical
+information into those legacy fields. Leave it intact until an editor can
+separate reviewed essential guidance from optional material. Source URLs and
+blank ruled writing space have their own switches.
+
+Illustrative non-food schema fragment:
+
+```json
+{
+  "servings": "4 sample layouts",
+  "prepTime": "5 minutes of layout setup",
+  "pelletRecommendations": [{ "wood": "Sample A", "intensity": 2 }, { "wood": "Sample B" }],
+  "criticalSafety": "Non-food fixture marker for the always-printed section.",
+  "supplementalSafety": "Optional fixture marker.",
+  "supplementalStorage": "Optional fixture storage marker.",
+  "servingIdeas": "Try a two-by-two arrangement.",
+  "personalNotes": "Use the cream paper for the next sample."
+}
+```
+
+Personal recipes store photos in order. Optional zero-based `primaryPhoto`
+points to the selected photo, with the first photo as the fallback for older
+records. Photos and preferences remain in version 1 backups. New imports are
+decoded on-device and compressed to JPEG at a maximum 1600-pixel long edge and
+700,000 data-URL characters. HEIC/HEIF conversion requires native browser
+decoding. If decoding fails, select or export a JPEG. Existing stored photos
+are kept in their original formats.
 
 ## Wood pairings, safety guidance and equipment guides
 

@@ -2,6 +2,59 @@ export const schemaVersion = 1;
 export const themes = ['system', 'light', 'dark'];
 export const smokingMethods = Object.freeze({ cold: 'Cold Smoking', hot: 'Hot Smoking' });
 
+export const extraRecipeFields = {
+  servings: 'Servings', prepTime: 'Prep time', smokeTime: 'Smoking time',
+  criticalSafety: 'Essential safety limits and handling',
+  supplementalSafety: 'Supplemental safety', supplementalStorage: 'Supplemental storage',
+  servingIdeas: 'Serving ideas', personalNotes: 'Personal notes',
+  pelletRecommendations: 'Pellet recommendations'
+};
+
+export const printStyles = { color: 'Full Color', ink: 'Ink Saver', text: 'Text Only' };
+export const printSizes = { letter: 'US Letter', card: '4 × 6 recipe card' };
+export const printSections = {
+  photos: 'Food photographs', equipment: 'Equipment', pellets: 'Pellet recommendations',
+  times: 'Prep and smoking time summaries', supplemental: 'Supplemental safety and storage',
+  serving: 'Serving ideas', notes: 'Personal notes', handwriting: 'Handwritten notes space',
+  sources: 'Source references'
+};
+export const defaultPrint = Object.freeze({
+  size: 'letter', style: 'ink', photos: false, equipment: true, pellets: true, times: true,
+  supplemental: true, serving: true, notes: true, handwriting: false, sources: true
+});
+
+export function printPreferences(value) {
+  const result = { ...defaultPrint };
+  if (Object.hasOwn(printSizes, value?.size)) result.size = value.size;
+  if (Object.hasOwn(printStyles, value?.style)) result.style = value.style;
+  for (const key of Object.keys(printSections)) {
+    if (typeof value?.[key] === 'boolean') result[key] = value[key];
+  }
+  return result;
+}
+
+export function pelletOptions(recipe) {
+  const items = recipe.pelletRecommendations;
+  const options = Array.isArray(items) ? items.filter(item =>
+    typeof item?.wood === 'string' && item.wood.trim()).map(item => ({
+      wood: item.wood.trim(), intensity: Number.isInteger(item.intensity) &&
+        item.intensity >= 1 && item.intensity <= 5 ? item.intensity : null
+    })) : [];
+  return options.length || !recipe.wood ? options : [{ wood: recipe.wood, intensity: null }];
+}
+
+export function primaryPhotoIndex(recipe) {
+  const count = recipe.photos?.length || 0;
+  return Number.isInteger(recipe.primaryPhoto) && recipe.primaryPhoto >= 0 &&
+    recipe.primaryPhoto < count ? recipe.primaryPhoto : 0;
+}
+
+export function orderedRecipePhotos(recipe) {
+  const photos = recipe.photos || [];
+  const first = primaryPhotoIndex(recipe);
+  return first ? [photos[first], ...photos.filter((_, index) => index !== first)] : photos;
+}
+
 export const recipeFields = {
   title: 'Recipe name', method: 'Smoking method', category: 'Category', wood: 'Wood', description: 'Description',
   equipment: 'Equipment', ingredients: 'Ingredients and quantities', steps: 'Steps',
@@ -17,7 +70,7 @@ const photoPattern = /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={
 export function emptyData() {
   return {
     schemaVersion, recipes: [], experiments: [], favorites: [],
-    settings: { theme: 'system', showFixtures: false, timerEnd: null }
+    settings: { theme: 'system', showFixtures: false, timerEnd: null, print: { ...defaultPrint } }
   };
 }
 
@@ -42,12 +95,31 @@ function validateRecords(records, fields, label) {
       assert(typeof value === 'string' && value.length <= 20000, `Invalid ${fields[key]}.`);
       result[key] = value;
     }
+    if (label === 'recipe') {
+      for (const [key, caption] of Object.entries(extraRecipeFields)) {
+        if (key === 'pelletRecommendations' || !Object.hasOwn(record, key)) continue;
+        assert(typeof record[key] === 'string' && record[key].length <= 20000, `Invalid ${caption}.`);
+        result[key] = record[key];
+      }
+      if (Object.hasOwn(record, 'pelletRecommendations')) {
+        assert(Array.isArray(record.pelletRecommendations) && record.pelletRecommendations.length <= 30 &&
+          record.pelletRecommendations.every(item => typeof item?.wood === 'string' && item.wood.trim() &&
+            item.wood.length <= 120 && (item.intensity == null ||
+              Number.isInteger(item.intensity) && item.intensity >= 1 && item.intensity <= 5)),
+          'Invalid pellet recommendations.');
+        result.pelletRecommendations = pelletOptions({ pelletRecommendations: record.pelletRecommendations });
+      }
+    }
     assert(isSmokingMethod(result.method), 'Invalid smoking method.');
     assert(result.title.trim(), `A ${label} name is required.`);
     assert(Array.isArray(record.photos) && record.photos.length <= 8 &&
       record.photos.every(photo => typeof photo === 'string' &&
         photo.length <= 4_000_000 && photoPattern.test(photo)), `Invalid ${label} photo.`);
     result.photos = [...record.photos];
+    if (label === 'recipe' && Object.hasOwn(record, 'primaryPhoto')) {
+      result.primaryPhoto = primaryPhotoIndex(record) === record.primaryPhoto && result.photos.length ?
+        record.primaryPhoto : null;
+    }
     if (label === 'experiment') {
       assert(!result.date || /^\d{4}-\d{2}-\d{2}$/.test(result.date), 'Invalid batch date.');
       assert(!result.rating || /^[1-5]$/.test(result.rating), 'Invalid rating.');
@@ -68,7 +140,8 @@ export function validateData(data) {
       settings.timerEnd > 0 && settings.timerEnd <= 8.64e15), 'Invalid settings.');
   return {
     schemaVersion, recipes, experiments, favorites: [...new Set(data.favorites)],
-    settings: { theme: settings.theme, showFixtures: settings.showFixtures, timerEnd: settings.timerEnd }
+    settings: { theme: settings.theme, showFixtures: settings.showFixtures, timerEnd: settings.timerEnd,
+      print: printPreferences(settings.print) }
   };
 }
 
