@@ -370,18 +370,23 @@ function timer() {
     const interval = setInterval(tick, 250);
     stopClock = () => clearInterval(interval);
   }
-  const minutes = el('input', { type: 'number', name: 'minutes', min: 0, max: 1440, step: 1, value: 0, required: true });
-  const seconds = el('input', { type: 'number', name: 'seconds', min: 0, max: 59, step: 1, value: 0, required: true });
+  const units = [['hours', 'Hours', 24], ['minutes', 'Minutes', 59], ['seconds', 'Seconds', 59]];
+  const inputs = units.map(([name, label, max]) => {
+    const input = el('input', { type: 'number', inputmode: 'numeric', name, min: 0, max,
+      step: 1, value: 0, required: true });
+    return { input, label };
+  });
   return [el('section', { class: 'card timer-card' },
     el('div', { class: 'timer-face' }, el('span', { class: 'workspace-icon' }, icon('timer')),
       display, finished),
     el('form', { onsubmit: event => {
       event.preventDefault();
-      const duration = Number(minutes.value) * 60 + Number(seconds.value);
+      const [hours, minutes, seconds] = inputs.map(({ input }) => input.valueAsNumber);
+      const duration = hours * 3600 + minutes * 60 + seconds;
       if (!duration) return announce('Enter a duration greater than zero.');
       if (remainingSeconds(end) && !confirm('Replace the running timer?')) return;
       change(data => { data.settings.timerEnd = Date.now() + duration * 1000; }, 'Timer started.');
-    } }, el('div', { class: 'timer-inputs' }, field('Minutes', minutes), field('Seconds', seconds)),
+    } }, el('div', { class: 'timer-inputs' }, inputs.map(({ input, label }) => field(label, input))),
     actions(el('button', { type: 'submit', class: 'primary' }, end && remainingSeconds(end) ? 'Set a new timer' : 'Start timer'),
       end && button('Clear timer', () => change(data => { data.settings.timerEnd = null; }, 'Timer cleared.')) || null))),
     el('aside', { class: 'timer-note' }, icon('phone'),

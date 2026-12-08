@@ -326,7 +326,7 @@ main[data-page="timer"] { max-width: 34rem; }
 .timer-card form { margin-top: .9rem; }
 .timer-card .actions { margin: 0; }
 .timer-card .actions .primary { flex: 1; justify-content: center; }
-.timer-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.timer-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
 .timer-note { display: flex; align-items: start; gap: .55rem; margin-top: 1.1rem; color: var(--muted); }
 .timer-note p { margin: 0; font-size: .9rem; }
 .timer-note svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
