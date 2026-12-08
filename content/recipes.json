@@ -266,12 +266,12 @@
           "preferred": false
         }
       ],
-      "equipment": "Smoke tube, compatible outdoor grill, shallow baking pan, chamber thermometer.",
-      "ingredients": "Coarse sea salt, enough to spread in a shallow layer\nFood-grade smoking pellets",
-      "steps": "1. Outdoors, set up and light the smoke tube according to its instructions and the grill manual.\n2. Spread salt in a shallow pan.\n3. Keep chamber at 80°F or below for this method. Smoke 20–40 minutes, stirring every 10–15 minutes.\n4. Extend smoking if desired while maintaining the recipe conditions.\n5. Cool completely and transfer to a clean, dry, sealed container.",
-      "criticalSafety": "Use only food-grade pellets and compatible equipment outdoors. Keep salt dry and avoid contamination. This is flavoring, not a preservation treatment.\n\nStorage: Store dry in a sealed food-safe container.\n\nMethod requirements and context: Chamber: 80°F or below. Initial smoke time: 20–40 minutes. Stir every 10–15 minutes.",
-      "servingIdeas": "Season steaks, popcorn, eggs or BBQ rubs. Try a pinch on chocolate desserts. Make separate apple, hickory and mesquite batches for a gift sampler.",
-      "notes": "Wood intensity ratings and serving ideas are subjective flavor suggestions.",
+      "equipment": "Smoke tube\nOutdoor grill compatible with tube smoking\nShallow pan\nChamber thermometer",
+      "ingredients": "Coarse sea salt\nFood-grade smoking pellets",
+      "steps": "1. Set up: Light your smoke tube outdoors according to its instructions, with the grill heat off if permitted. Keep the exhaust clear.\n2. Spread: Pour salt into a shallow pan away from the tube and ash.\n3. Smoke: Keep the chamber at 80°F or below. Smoke for 20–40 minutes, stirring every 10–15 minutes. Continue to taste under the same conditions.\n4. Store: Cool completely and transfer to a clean, dry jar.",
+      "criticalSafety": "Keep salt dry and store in a sealed jar. Use food-grade pellets.",
+      "servingIdeas": "Steakhouse: Try hickory salt on steaks and burgers.\n\nEveryday: Use apple-smoked salt on popcorn or eggs.\n\nSweet & salty: Sprinkle a pinch over chocolate.\n\nGift sampler: Make separate batches with apple, hickory and mesquite.",
+      "notes": "Start with apple for a gentle flavor.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
       "sources": [
@@ -291,11 +291,11 @@
       "category": "Cheese",
       "wood": "Apple",
       "description": "Give your favorite pasteurized cheeses a smoky twist. Try string cheese, cheddar, Gouda or Pepper Jack in a small, chilled batch.",
-      "equipment": "Compatible grill, smoke tube, clean mesh basket, ice pan, food and chamber thermometers.",
-      "ingredients": "Commercially produced pasteurized cheddar, Gouda, Swiss, Pepper Jack or mozzarella string cheese\nFood-grade pellets",
-      "steps": "1. Chill cheese and prepare clean equipment. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Unwrap sticks or cut blocks into manageable pieces. Space apart on the mesh basket above and away from the smoke source.\n3. Use an ice pan as needed and monitor food temperature. Aim to keep cheese at 40°F or below. Start with a short 20–30 minute flavor trial, not a validated processing time. Stop sooner if temperature control fails.\n4. Refrigerate immediately in a clean covered container.",
-      "criticalSafety": "Cold smoking does not kill pathogens. Keep cheese at 40°F or below where possible. Count all preparation, smoking and serving time above 40°F together; discard if it reaches two hours (one hour if air exceeds 90°F), or if time is unknown. Do not use smoke or vacuum sealing to extend storage life.\n\nStorage: Refrigerate at 40°F or below; follow original package storage guidance, use promptly, and do not extend shelf life because of smoking.",
-      "servingIdeas": "String cheese: apple or cherry. Cheddar: hickory. Gouda: cherry. Swiss: maple. Pepper Jack: pecan. Try grilled cheese or a snack board.",
+      "equipment": "Compatible outdoor grill and smoke tube\nMesh basket\nIce pan\nFood and chamber thermometers",
+      "ingredients": "Chilled pasteurized cheese (string cheese, cheddar, Gouda, Swiss or Pepper Jack)\nIce\nFood-grade pellets",
+      "steps": "1. Set up: Light the tube outdoors following its instructions. Keep the grill heat off if permitted and the exhaust clear.\n2. Arrange: Unwrap string cheese or cut blocks into smaller pieces. Space them apart in the mesh basket, away from the tube and ash.\n3. Smoke: Use an ice pan as needed to keep the cheese at 40°F or below. Start with a 20–30 minute flavor trial. Stop sooner if you cannot keep it cold.\n4. Chill: Refrigerate immediately in a covered container.",
+      "criticalSafety": "Keep refrigerated at 40°F or below and follow the original package storage guidance. Count all time above 40°F, including preparation and serving; discard at 2 hours (1 hour above 90°F), or if the time is unknown. Smoking or vacuum sealing does not extend shelf life.",
+      "servingIdeas": "String cheese: Apple or cherry.\n\nSharp cheddar: Hickory.\n\nGouda: Cherry.\n\nSwiss: Maple.\n\nPepper Jack: Pecan.\n\nTry a snack board, grilled cheese or homemade mac and cheese.",
       "pelletRecommendations": [
         {
           "wood": "Apple",
@@ -323,7 +323,7 @@
           "preferred": false
         }
       ],
-      "notes": "Yoder describes 1–2 hours in its own grill; the shorter trial here is a conservative flavor experiment, not a tested equivalent. No extended vacuum aging.",
+      "notes": "Start with a small batch. Yoder's own equipment method uses 1–2 hours; the shorter trial is a starting point for your tube.",
       "sources": [
         {
           "url": "https://www.yodersmokers.com/2024/10/how-to-cold-smoke-cheese-2/",
@@ -348,11 +348,11 @@
       "category": "Snacks",
       "wood": "Pecan",
       "description": "Give roasted, ready-to-eat pistachios, macadamias and mixed nuts a new layer of flavor with a short smoke-tube experiment.",
-      "equipment": "Compatible grill, smoke tube, clean mesh basket or shallow pan.",
-      "ingredients": "Commercially roasted ready-to-eat pistachios, macadamias or mixed nuts\nOptional dry seasoning\nFood-grade pellets",
-      "steps": "1. Use a clean outdoor grill only if its manual permits a separate smoke tube. Keep the normal heating system off, maintain ventilation and follow the tube instructions. Keep food away from the tube and ash.\n2. Spread ready-to-eat nuts in a shallow layer.\n3. Keep chamber at or below 80°F as in the Pit Boss general cold-smoke guide. Begin with a short flavor trial, checking at 15 minutes; this is a suggested experiment, not a published nut-specific duration.\n4. Remove, cool if needed and package in a clean dry container.",
-      "criticalSafety": "Use ready-to-eat nuts only. Cold smoke is not a pathogen kill step. Prevent cross-contamination and keep nuts dry. Label tree nut and other allergens when sharing.\n\nStorage: Follow original package storage guidance; keep dry and sealed. No extended shelf life is established.",
-      "servingIdeas": "Pistachios with pecan or hickory; macadamias with maple; mixed nuts with maple-hickory-cherry. Try dry garlic or pepper seasoning.",
+      "equipment": "Compatible outdoor grill and smoke tube\nMesh basket or shallow pan\nChamber thermometer",
+      "ingredients": "Roasted, ready-to-eat pistachios, macadamias or mixed nuts\nOptional dry seasoning\nFood-grade pellets",
+      "steps": "1. Set up: Light the tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Spread: Arrange the roasted nuts in a shallow layer away from the tube and ash.\n3. Smoke: Keep the chamber at 80°F or below. Start with a small batch and check flavor after 15 minutes.\n4. Pack: Cool if needed and store in a clean, dry container.",
+      "criticalSafety": "Start with ready-to-eat nuts, not raw nuts. Cold smoking adds flavor, not a cooking step. Keep dry and sealed, follow package storage guidance and label allergens when sharing.",
+      "servingIdeas": "Pistachios: Pecan or hickory with garlic and black pepper.\n\nMacadamias: Maple with a little sea salt.\n\nMixed nuts: Maple-hickory-cherry with your favorite dry seasoning.",
       "pelletRecommendations": [
         {
           "wood": "Pecan",
@@ -379,7 +379,8 @@
           "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety",
           "label": "FDA — Refrigeration and time limits"
         }
-      ]
+      ],
+      "notes": "The 15-minute check is a suggested flavor trial."
     },
     {
       "method": "cold",
@@ -546,11 +547,11 @@
       "category": "Snacks",
       "wood": "Pecan",
       "description": "Give homemade party mix or your favorite ready-to-eat pretzels and crackers an extra layer of smoky flavor.",
-      "equipment": "Compatible outdoor grill, smoke tube, clean mesh basket or shallow pan; oven and baking pans for homemade version.",
-      "ingredients": "Shortcut: commercially packaged ready-to-eat pretzels, crackers or party mix.\nHomemade version: 1 cup butter, 4 tbsp Worcestershire sauce, 2½ tsp seasoned salt, ½ tsp garlic salt, 3 cups each wheat and rice Chex, 2 cups multigrain Cheerios (or 3 cups corn Chex), 3 cups roasted ready-to-eat peanuts, 3 cups small pretzel rods, 1 cup roasted ready-to-eat pecan halves.",
-      "steps": "1. For homemade mix, heat oven to 275°F. Combine melted butter and seasonings; coat dry ingredients. Bake in shallow pans for 40 minutes, stirring every 10 minutes. Cool on clean trays. For the shortcut, skip baking and use dry ready-to-eat snacks.\n2. Set up the tube outdoors in a compatible grill according to both manuals, with normal grill heat off only if permitted. Keep food away from ash and the tube.\n3. Spread snacks in a shallow layer. Try a small batch with brief smoke exposure, checking flavor after 15 minutes. The forum author reports up to three hours for homemade mix; this is not a validated storage or safety process.\n4. Package only when cool and dry.",
-      "criticalSafety": "Use ready-to-eat nuts and snacks; cold smoke does not sanitize food. Avoid contamination and moisture. Do not use wet toppings or fresh ingredients in the shortcut. Label allergens, including peanuts, tree nuts, wheat, milk and any others listed on ingredient packages.\n\nStorage: For plain packaged snacks follow original storage directions; no extended shelf life is established. For homemade mix use promptly or refrigerate if storage suitability is uncertain. Do not adopt the forum's one-to-two-week aging suggestion.",
-      "servingIdeas": "Try plain pretzel rods, cheese crackers, bagel chips or original party mix. Compare pecan, hickory and apple in separate batches.\n\nSmoked pantry shortcut: substitute cold-smoked butter for regular butter in the oven-baked version, or replace a portion of the dry seasonings with their smoked equivalents. Skip the separate cold-smoking step for this variation. Keep the original baking instructions. Compare with the cold-smoked and hot-smoked versions; these are flavor experiments.",
+      "equipment": "Compatible outdoor grill and smoke tube\nMesh basket or shallow pan\nOven and baking pans (homemade version)",
+      "ingredients": "Shortcut: Ready-to-eat pretzels, crackers or party mix\nHomemade mix:\n1 cup butter\n4 tbsp Worcestershire sauce\n2½ tsp seasoned salt\n½ tsp garlic salt\n3 cups Wheat Chex\n3 cups Rice Chex\n2 cups multigrain Cheerios (or 3 cups Corn Chex)\n3 cups roasted ready-to-eat peanuts\n3 cups small pretzel rods\n1 cup roasted ready-to-eat pecan halves",
+      "steps": "1. Bake (homemade version): Preheat oven to 275°F. Melt butter and stir in Worcestershire and seasonings. Toss with cereals, nuts and pretzels. Bake in shallow pans for 40 minutes, stirring every 10 minutes. Cool on clean trays. Skip this step for packaged snacks.\n2. Set up: Light your tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n3. Smoke: Spread snacks in a shallow layer away from the tube and ash. Check flavor after 15 minutes; adjust future batches to taste.\n4. Pack: Cool completely before sealing.",
+      "criticalSafety": "Use ready-to-eat nuts and dry snacks. Avoid wet toppings in the shortcut. Follow package storage guidance for plain snacks; use homemade mix promptly or refrigerate if storage suitability is uncertain. Keep dry and label allergens when sharing.",
+      "servingIdeas": "Quick batch: Try pretzel rods, cheese crackers or bagel chips.\n\nSmoked butter shortcut: Use smoked butter in the homemade mix and bake as usual. Skip the smoke tube.\n\nPantry twist: Swap some regular seasonings for smoked garlic, onion or salt.",
       "pelletRecommendations": [
         {
           "wood": "Pecan",
@@ -568,7 +569,7 @@
           "preferred": false
         }
       ],
-      "notes": "Community culinary method, not independently tested. Shortcut and short flavor trial are adaptations.",
+      "notes": "The original community recipe suggests up to 3 hours of smoke; start with a shorter flavor trial. Skip the suggested extended aging.",
       "sources": [
         {
           "url": "https://www.smokingmeatforums.com/threads/cold-smoked-chex.249815/",
