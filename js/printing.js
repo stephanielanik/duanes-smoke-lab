@@ -1,5 +1,5 @@
 import { defaultPrint, orderedRecipePhotos, pelletOptions, printPreferences, printSections, printSizes, printStyles, smokingMethods } from './data.js';
-import { actions, button, check, el, field, heading, p, pelletList, photoFigure, recipeStatus, select, sources } from './views.js';
+import { actions, button, check, el, field, heading, p, pelletList, photoFigure, recipePrimaryImage, recipeStatus, select, sources } from './views.js';
 
 function section(title, text, className) {
   return text ? el('section', { class: className }, heading(title, 3), el('p', { class: 'detail' }, text)) : null;
@@ -13,8 +13,9 @@ function printRecipe(recipe, options) {
   const { style } = options;
   const photos = style === 'color' && options.photos;
   const personal = photos ? orderedRecipePhotos(recipe) : [];
-  const primary = photos && recipe.primaryImage ? photoFigure(recipe.primaryImage, 'print-hero', true) :
-    personal[0] ? personalPhoto(personal[0], 1, 'print-hero') : null;
+  const primary = photos ? recipePrimaryImage(recipe, 'print-hero', true) : null;
+  const seal = primary && !primary.classList.contains('recipe-placeholder') ?
+    el('img', { class: 'print-seal', src: './assets/print-logo.png', alt: 'Duane’s Smoke Lab' }) : null;
   const servingPhotos = photos && options.serving ? (recipe.servingImages || []).map(image =>
     photoFigure(image, 'print-photo', true)) : [];
   const summary = [
@@ -32,8 +33,7 @@ function printRecipe(recipe, options) {
   const twoColumns = style !== 'text' && compactCard && (recipe.ingredients?.length || 0) <= 480 &&
     (recipe.ingredients?.split('\n').length || 0) <= 9 && pelletOptions(recipe).length <= 4;
   return el('article', { class: 'print-recipe' },
-    primary ? el('div', { class: 'print-top' }, primary,
-      el('img', { class: 'print-seal', src: './assets/print-logo.png', alt: 'Duane’s Smoke Lab' })) : brand || null,
+    primary ? el('div', { class: 'print-top' }, primary, seal) : brand,
     heading(recipe.title),
     p([smokingMethods[recipe.method] || 'Smoking method not specified', recipeStatus(recipe)].join(' · ')),
     summary.length ? el('dl', { class: 'print-summary' }, summary.map(([label, value]) =>

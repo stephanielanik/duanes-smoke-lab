@@ -87,7 +87,11 @@ references. Commit the WebPs, catalog edits, and cache version bump together.
 A missing referenced file prevents the new offline cache from installing.
 Verify the images with networking off after the app finishes its first online
 load. Printing includes photos only in **Full Color** with **Food photographs** checked. Bundled images stay in the app bundle.
-Personal photo storage and backup formats are unchanged.
+The shared fallback is `assets/recipe-placeholder.webp` (1200 × 900 px). It
+appears for both personal and bundled recipes without a primary photo,
+including Full Color print with photographs enabled. It retains the full
+artwork and already contains the brand seal. A primary photo replaces it
+automatically. Personal photo storage and backup formats are unchanged.
 
 ## Recipe printing
 

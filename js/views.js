@@ -148,11 +148,18 @@ export function photoFigure(image, className, printing = false) {
     el('figcaption', {}, illustration));
 }
 
-export function recipeThumbnail(recipe) {
-  if (recipe.primaryImage) return photoFigure(recipe.primaryImage, 'recipe-thumbnail');
+export function recipePrimaryImage(recipe, className, printing = false) {
+  if (recipe.primaryImage) return photoFigure(recipe.primaryImage, className, printing);
   const personal = recipe.photos?.[primaryPhotoIndex(recipe)];
-  return personal ? el('img', { src: personal, alt: 'Primary photo for ' + recipe.title,
-    loading: 'lazy', class: 'recipe-thumbnail' }) : null;
+  const loading = printing ? 'eager' : 'lazy';
+  if (personal) return el('img', { src: personal, alt: 'Primary photo for ' + recipe.title,
+    loading, class: className });
+  return el('img', { src: './assets/recipe-placeholder.webp', alt: '', width: 1200, height: 900,
+    loading, class: className + ' recipe-placeholder' });
+}
+
+export function recipeThumbnail(recipe) {
+  return recipePrimaryImage(recipe, 'recipe-thumbnail');
 }
 
 function servingGallery(images) {
@@ -173,10 +180,7 @@ export function recipeBody(recipe) {
   const { pelletRecommendations, ...extraFields } = extraRecipeFields;
   const serving = recipe.servingImages || [];
   const primaryIndex = primaryPhotoIndex(recipe);
-  const primary = recipe.photos?.[primaryIndex];
-  return [p(recipeStatus(recipe)), recipe.primaryImage && photoFigure(recipe.primaryImage, 'recipe-primary'),
-    primary && el('img', { src: primary, alt: 'Primary photo for ' + recipe.title,
-      loading: 'lazy', class: 'recipe-primary' }),
+  return [p(recipeStatus(recipe)), recipePrimaryImage(recipe, 'recipe-primary'),
     ...sections(recipe, recipeFields), ...sections(recipe, extraFields),
     pelletList(recipe),
     sources(recipe.sources), serving.length ? servingGallery(serving) : null,
