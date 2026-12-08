@@ -224,6 +224,17 @@
           "label": "FoodSafety.gov — Safe food handling"
         }
       ]
+    },
+    {
+      "title": "Temperature and airflow are separate controls",
+      "body": "A well-ventilated chamber can still be too warm for perishable foods. Measure chamber and food temperatures separately. Keep foods requiring refrigeration at 40°F or below, using ice-assisted cooling where appropriate. Count cumulative unrefrigerated time and discard perishable food after two hours, or one hour above 90°F. Smoke color, flavor and timer completion do not establish safety.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
+          "label": "FDA — Outdoor food handling"
+        }
+      ]
     }
   ],
   "equipment": [
@@ -272,6 +283,70 @@
         {
           "url": "https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf",
           "label": "A-MAZE-N manual — dry smoked seasonings and storage"
+        }
+      ]
+    },
+    {
+      "title": "Your first cold-smoking session",
+      "body": "Start with the sea salt recipe. Read the manuals for your grill and tube before lighting anything. Use a clean, compatible outdoor grill on a stable surface away from buildings; keep the heating system off only if the grill manual permits this setup. Check ventilation, use food-grade pellets and keep the tube away from food and heat-sensitive parts. Stay nearby throughout the session. Record wood, exposure time and chamber temperature in the experiment journal.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/f5/f5abcca2-de36-4c87-8bd0-99b5d142babb.pdf",
+          "label": "A-MAZE-N smoke tube manual (reference model, not your exact tube)"
+        },
+        {
+          "url": "https://food.unl.edu/article/grilling-safely/",
+          "label": "University of Nebraska–Lincoln — Grilling Safely"
+        }
+      ]
+    },
+    {
+      "title": "Lighting and positioning a smoke tube",
+      "body": "Follow the supplied tube instructions for filling, torch ignition, establishing embers and extinguishing the initial flame. As an example only, the A-MAZE-N 6- and 12-inch tube manual specifies lighting for 45 seconds and allowing the initial flame to burn for 10 minutes before blowing it out. Your tube may differ. Use a stable heat-resistant surface, adequate ventilation and heat-resistant gloves. Never place the tube next to an active burner or directly beneath dripping food. Do not use indoors or leave unattended.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/f5/f5abcca2-de36-4c87-8bd0-99b5d142babb.pdf",
+          "label": "A-MAZE-N smoke tube manual (reference model, not your exact tube)"
+        },
+        {
+          "url": "https://food.unl.edu/article/grilling-safely/",
+          "label": "University of Nebraska–Lincoln — Grilling Safely"
+        }
+      ]
+    },
+    {
+      "title": "Troubleshooting smoke and airflow",
+      "body": "If pellets go out, check for damp pellets, inadequate ventilation or incomplete ignition. Follow the tube manual before relighting; remove food to a safe storage location first. If pellets flare or smoke becomes excessive, stop the session safely and check placement and airflow. Never compensate for poor smoke by closing all vents. For bitter flavor, use a milder wood or shorter exposure next time. Pellet burn duration is not a food smoking requirement.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/f5/f5abcca2-de36-4c87-8bd0-99b5d142babb.pdf",
+          "label": "A-MAZE-N smoke tube manual (reference model, not your exact tube)"
+        },
+        {
+          "url": "https://food.unl.edu/article/grilling-safely/",
+          "label": "University of Nebraska–Lincoln — Grilling Safely"
+        }
+      ]
+    },
+    {
+      "title": "Pellet storage and equipment care",
+      "body": "Keep pellets dry in a closed container. Use only pellets intended for food smoking. Wash food-contact baskets and pans between batches, especially after raw meat or fish. Inspect racks for loose wire or cleaning debris. Follow manufacturer instructions for extinguishing the tube and disposing of ash; treat the tube and ash as hot until fully cooled.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/f5/f5abcca2-de36-4c87-8bd0-99b5d142babb.pdf",
+          "label": "A-MAZE-N smoke tube manual (reference model, not your exact tube)"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
+          "label": "FDA — Outdoor food handling"
+        },
+        {
+          "url": "https://food.unl.edu/article/grilling-safely/",
+          "label": "University of Nebraska–Lincoln — Grilling Safely"
         }
       ]
     }

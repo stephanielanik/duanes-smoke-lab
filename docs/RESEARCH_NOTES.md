@@ -71,3 +71,9 @@ Added original dry seasoning blend ratios as serving ideas, not validated cures 
 
 ## Community snack mix and sugar adaptations
 Reviewed forum post supplied by owner (BGKYSmoker, July 25 2016): https://www.smokingmeatforums.com/threads/cold-smoked-chex.249815/. Homemade baking method retained; ready-to-eat dry snack shortcut and brief smoke trial are adaptations. Omit unverified aging. Sugar source https://www.cravethegood.com/smoked-sugar/ documents heated method and mentions tube alternative; no equivalent cold duration established. Omit misting. Perishable potatoes, eggs and cream remain candidates, not approved recipes; https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety.
+
+
+## Equipment guides (2026-12-08)
+A-MAZE-N reference manual supports ventilation, ignition example, dry pellet storage and separation from direct heat; exact gift tube manual unavailable, so its instructions take precedence. UNL supports outdoor use and supervision. FDA supports sanitation and temperature controls. https://images.thdstatic.com/catalog/pdfImages/f5/f5abcca2-de36-4c87-8bd0-99b5d142babb.pdf
+https://food.unl.edu/article/grilling-safely/
+https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors
