@@ -1,11 +1,11 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'duanes-smoke-lab-' + encodeURIComponent(scope.pathname) + '-';
-const cacheName = cachePrefix + 'shell-v31';
+const cacheName = cachePrefix + 'shell-v32';
 const shell = [
   './', './index.html', './offline.html', './style.css', './manifest.webmanifest',
   './assets/logo.png', './assets/print-logo.png', './assets/recipe-placeholder.webp',
   './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png',
-  './js/app.js', './js/data.js', './js/storage.js', './js/views.js', './js/printing.js', './js/photo-editor.js',
+  './js/app.js', './js/data.js', './js/storage.js', './js/views.js', './js/printing.js', './js/photo-editor.js', './js/guides.js',
   './content/recipes.json', './content/guides.json'
 ];
 
@@ -25,6 +25,19 @@ async function cacheRelease() {
       if (typeof image?.src === 'string' &&
           /^assets\/recipes\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(image.src) &&
           typeof image.alt === 'string' && image.alt.trim()) paths.add(image.src);
+    }
+  }
+  const guideFile = await cache.match(new URL('./content/guides.json', scope));
+  const guideSections = await guideFile.json();
+  for (const section of Object.values(guideSections).filter(Array.isArray)) {
+    for (const entry of section) {
+      if (entry?.reviewStatus !== 'reviewed' || !Array.isArray(entry.blocks)) continue;
+      for (const block of entry.blocks) {
+        // Same local path constraint as guideImage in js/guides.js.
+        if (block?.type === 'image' && typeof block.src === 'string' &&
+            /^assets\/guides\/[a-z0-9-]+\/[-a-z0-9]+\.webp$/.test(block.src) &&
+            typeof block.alt === 'string' && block.alt.trim()) paths.add(block.src);
+      }
     }
   }
   await cache.addAll([...paths].map(requestFor));

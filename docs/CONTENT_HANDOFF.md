@@ -54,10 +54,12 @@ The optional `parameters` and `storage` keys are omitted in this example because
 Use one ingredient per line for the cooking checklist. A standalone line
 ending in a colon appears as a group label. Number instruction lines with
 `1.`, `2.`, and so on. To add a bold action heading in the on-screen
-instructions, start the step text with `**Action heading:**`. For example,
+instructions, start the step text with a short label such as `Preheat:` or `**Action heading:**`. For example,
 `1. **Sort the swatches:** Arrange them by color.` Use the optional
 `flavorVariations` string for a separate expandable section. Keep essential
 limits and handling in `criticalSafety` and in the applicable instructions.
+Safety and storage fields render in the collapsed **Safety & Storage** section
+below Ingredients and Instructions.
 
 ## Bundled recipe images
 
@@ -194,6 +196,38 @@ For safety and equipment, use the same source objects as recipes. Write `body` a
         { "url": "https://example.invalid/equipment-manual", "label": "Example equipment manual" }
       ]
     }
+  ]
+}
+```
+
+### Structured guide layouts
+
+Keep the existing plain-text `body` field. It supports blank lines for
+paragraphs, `## Heading`, bulleted lines beginning with `- `, numbered lines
+beginning with `1. `, and `**bold text**`. Equipment and serving ideas use
+the same formatting. Keep URLs and content in their reviewed fields.
+
+For richer layouts, add an optional stable lowercase hyphenated `id`,
+`relatedRecipes` containing stable bundled recipe IDs, and an optional
+`blocks` array. Blocks render after any text in `body`. Use an empty
+`body` when supplying the full guide as blocks. Supported blocks are
+`heading` and `paragraph` with `text`, `list` and `steps` with string
+`items`, `table` with optional `caption`, string `columns`, and matching
+`rows`, and `image` with local `src`, descriptive `alt`, and optional
+`caption`. Store WebP illustrations under `assets/guides/<guide-id>/`.
+The offline cache discovers images from reviewed guides when the cache
+version is bumped.
+
+```json
+{
+  "id": "layout-example",
+  "body": "",
+  "relatedRecipes": ["example-paper-swatches"],
+  "blocks": [
+    { "type": "heading", "text": "Compare layouts" },
+    { "type": "list", "items": ["Gather the sample cards.", "Arrange by color."] },
+    { "type": "table", "caption": "Sample layouts", "columns": ["Name", "Shape"], "rows": [["A", "Grid"]] },
+    { "type": "image", "src": "assets/guides/layout-example/grid.webp", "alt": "Four paper cards in a square grid" }
   ]
 }
 ```

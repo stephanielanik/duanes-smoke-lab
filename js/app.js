@@ -5,8 +5,9 @@ import {
 import { openStorage, readPhotos, readStorage, writeStorage } from './storage.js';
 import {
   actions, button, card, check, el, experimentBody, field, heading, icon, keyFor, link, p,
-  recipeDetails, recipeThumbnail, recordForm, select, sources
+  recipeDetails, recipeThumbnail, recordForm, select
 } from './views.js';
+import { backToGuides, comparisonTable, findGuide, guideArticle, guideLink, guideTopic } from './guides.js';
 import { openPrintSetup } from './printing.js';
 
 const view = document.querySelector('#view');
@@ -72,15 +73,17 @@ function allRecipes() {
 }
 
 const featuredGuides = {
-  first: ['Your First Cold-Smoking Session', /first cold smoking session/],
-  pantry: ['Smoked Pantry Guide', /smoked pantry/]
+  first: ['your-first-cold-smoking-session', /first cold smoking session/],
+  pantry: ['build-your-smoked-pantry', /smoked pantry/]
 };
 const normalizedTitle = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 function featuredGuide(key) {
   if (!Object.hasOwn(featuredGuides, key)) return undefined;
-  return Object.values(guides).filter(Array.isArray).flat().find(entry =>
-    isReviewedGuide(entry) && featuredGuides[key][1].test(normalizedTitle(entry.title)));
+  const [id, titlePattern] = featuredGuides[key];
+  const entries = Object.values(guides).filter(Array.isArray).flat().filter(isReviewedGuide);
+  return entries.find(entry => entry.id === id) ||
+    entries.find(entry => titlePattern.test(normalizedTitle(entry.title)));
 }
 
 function homeShortcut(label, route, glyph) {
@@ -273,15 +276,26 @@ function editor(record, isRecipe) {
 }
 
 function journal() {
-  return [actions(link('New experiment', 'experiment-edit', true)),
-    ...(snapshot.data.experiments.length ? snapshot.data.experiments.map(experiment =>
-      card(heading(experiment.title), p([experiment.date, experiment.food, experiment.wood].filter(Boolean).join(' · ')),
-        link('Open experiment', 'experiment/' + experiment.id))) : [p('Your recorded batches will appear here.')])];
+  const records = snapshot.data.experiments;
+  const create = el('a', { href: '#experiment-edit', class: 'button primary journal-new' }, icon('plus'), 'New experiment');
+  if (!records.length) return el('section', { class: 'card journal-empty' },
+    el('span', { class: 'workspace-icon' }, icon('journal')), heading('Your first batch'),
+    p('Log the food, pellets, and tasting notes from your next experiment.'), create);
+  return [el('div', { class: 'actions journal-toolbar' }, create),
+    el('div', { class: 'journal-list' }, records.map(record => {
+      const meta = [record.date, smokingMethods[record.method], record.food, record.wood].filter(Boolean);
+      return el('a', { class: 'journal-entry', href: '#experiment/' + record.id },
+        record.photos[0] ? el('img', { class: 'journal-thumb', src: record.photos[0], alt: '', loading: 'lazy' }) :
+          el('span', { class: 'workspace-icon' }, icon('journal')),
+        el('span', { class: 'journal-entry-copy' }, el('strong', {}, record.title),
+          meta.length ? el('small', {}, meta.join(' · ')) : null),
+        icon('arrow'));
+    }))];
 }
 
 function experimentView(record) {
-  return [actions(link('Journal', 'journal'), link('Edit experiment', 'experiment-edit/' + record.id)),
-    ...experimentBody(record),
+  return [actions(link('Back to journal', 'journal'), link('Edit experiment', 'experiment-edit/' + record.id)),
+    el('div', { class: 'card experiment-record' }, experimentBody(record)),
     actions(button('Create personal recipe', () => {
       draft = blankRecord(recipeFields, {
         title: record.title, method: record.method, wood: record.wood,
@@ -302,24 +316,16 @@ function experimentView(record) {
 }
 
 function guideIndex() {
-  return el('div', { class: 'grid' },
-    ...Object.keys(featuredGuides).flatMap(key => {
-      const entry = featuredGuide(key);
-      return entry ? [card(heading(entry.title), link('Open guide', 'featured-guide/' + key))] : [];
-    }),
-    card(heading('Equipment'), link('Open equipment guide', 'equipment')),
-    card(heading('Wood'), link('Open wood guide', 'wood')),
-    card(heading('Safety'), link('Open safety guide', 'safety')));
-}
-
-function guideBody(entry) {
-  return [el('p', { class: 'detail' }, entry.body), sources(entry.sources)];
-}
-
-function sourcedGuide(key) {
-  const entries = Array.isArray(guides[key]) ? guides[key].filter(isReviewedGuide) : [];
-  return entries.length ? entries.map(entry => card(heading(entry.title), guideBody(entry))) :
-    p('Reviewed guidance is pending.');
+  const first = featuredGuide('first');
+  const pantry = featuredGuide('pantry');
+  return [el('div', { class: 'guide-featured' },
+    first ? guideLink('Getting Started', 'featured-guide/first', 'guides', first.title) : null,
+    pantry ? guideLink(pantry.title, 'featured-guide/pantry', 'recipes') : null),
+    heading('Browse by topic'),
+    el('div', { class: 'guide-list guide-topics' },
+      guideLink('Equipment & setup', 'equipment', 'guides', 'Grill, smoke tube, and troubleshooting'),
+      guideLink('Food safety', 'safety', 'journal', 'Handling, storage, and sharing'),
+      guideLink('Wood pairings', 'wood', 'flame', 'Compare woods by food or flavor'))];
 }
 
 function woodGuide() {
@@ -335,13 +341,15 @@ function woodGuide() {
   const filter = () => {
     const visible = pairings.filter(item => (!food.value || item.food === food.value) &&
       (!wood.value || item.wood === wood.value));
-    results.replaceChildren(...(visible.length ? visible.map(item => card(heading(item.food + ' · ' + item.wood),
-      item.note ? p(item.note) : null)) : [p(pairings.length ? 'No pairings match this selection.' : 'Wood pairings are pending.')]));
+    results.replaceChildren(visible.length ?
+      comparisonTable('Wood pairings', ['Food', 'Wood', 'Flavor notes'],
+        visible.map(item => [item.food, item.wood, typeof item.note === 'string' ? item.note : ''])) :
+      p(pairings.length ? 'No pairings match this selection.' : 'Wood pairings are pending.'));
   };
   food.addEventListener('change', filter);
   wood.addEventListener('change', filter);
   filter();
-  return [el('div', { class: 'fields' }, field('Food', food), field('Wood', wood)), results];
+  return [backToGuides(), el('div', { class: 'card wood-filters fields' }, field('Food', food), field('Wood', wood)), results];
 }
 
 function timer() {
@@ -364,16 +372,21 @@ function timer() {
   }
   const minutes = el('input', { type: 'number', name: 'minutes', min: 0, max: 1440, step: 1, value: 0, required: true });
   const seconds = el('input', { type: 'number', name: 'seconds', min: 0, max: 59, step: 1, value: 0, required: true });
-  return [p('Background and locked-screen alarms are not guaranteed on iPhone. For an audible alert, use Clock → Timers → Start.'),
-    display, finished, el('form', { onsubmit: event => {
+  return [el('section', { class: 'card timer-card' },
+    el('div', { class: 'timer-face' }, el('span', { class: 'workspace-icon' }, icon('timer')),
+      display, finished),
+    el('form', { onsubmit: event => {
       event.preventDefault();
       const duration = Number(minutes.value) * 60 + Number(seconds.value);
       if (!duration) return announce('Enter a duration greater than zero.');
       if (remainingSeconds(end) && !confirm('Replace the running timer?')) return;
       change(data => { data.settings.timerEnd = Date.now() + duration * 1000; }, 'Timer started.');
-    } }, el('div', { class: 'fields' }, field('Minutes', minutes), field('Seconds', seconds)),
-    actions(el('button', { type: 'submit', class: 'primary' }, 'Start timer'),
-      end && button('Clear timer', () => change(data => { data.settings.timerEnd = null; }, 'Timer cleared.')) || null))];
+    } }, el('div', { class: 'timer-inputs' }, field('Minutes', minutes), field('Seconds', seconds)),
+    actions(el('button', { type: 'submit', class: 'primary' }, end && remainingSeconds(end) ? 'Set a new timer' : 'Start timer'),
+      end && button('Clear timer', () => change(data => { data.settings.timerEnd = null; }, 'Timer cleared.')) || null))),
+    el('aside', { class: 'timer-note' }, icon('phone'),
+      p('Background and locked-screen alarms are not guaranteed on iPhone. For an audible alert, use Clock → Timers → Start.'))];
+
 }
 
 function settings() {
@@ -406,17 +419,26 @@ function settings() {
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
     announce('Backup prepared. Save the file somewhere you can find it again.');
   }
-  return [card(heading('Install on iPhone'), p('In Safari, open Share, choose Add to Home Screen, then tap Add. Open the app online once before using it offline.')),
-    card(heading('Backup and restore'),
+  const exportButton = button('Export backup', exportBackup, true);
+  exportButton.prepend(icon('download'));
+  return [el('div', { class: 'settings-grid' },
+    el('section', { class: 'card settings-data' },
+      el('span', { class: 'workspace-icon' }, icon('download')), heading('Backup and restore'),
       p('Your recipes, experiments and photos stay in this browser. Keep a backup in Files so you can recover them or move them to another device.'),
-      actions(button('Export backup', exportBackup)), field('Choose a backup to preview', importFile), preview),
-    card(heading('Development'), check('Show non-food test fixtures', {
-      checked: snapshot.data.settings.showFixtures,
-      onchange: event => {
-        const checked = event.target.checked;
-        change(data => { data.settings.showFixtures = checked; }, 'Fixture setting saved.');
-      }
-    }))];
+      el('div', { class: 'settings-action' }, exportButton),
+      el('div', { class: 'settings-restore' }, heading('Restore a backup', 3), field('Choose a backup to preview', importFile), preview)),
+    el('section', { class: 'card settings-install' },
+      el('span', { class: 'workspace-icon' }, icon('phone')), heading('Install on iPhone'),
+      p('In Safari, open Share, choose Add to Home Screen, then tap Add. Open the app online once before using it offline.'))),
+    el('details', { class: 'recipe-disclosure settings-development' }, el('summary', {}, 'Development'),
+      check('Show non-food test fixtures', {
+        checked: snapshot.data.settings.showFixtures,
+        onchange: event => {
+          const checked = event.target.checked;
+          change(data => { data.settings.showFixtures = checked; }, 'Fixture setting saved.');
+        }
+      }))];
+
 }
 
 function render() {
@@ -429,15 +451,19 @@ function render() {
   const personal = page === 'recipe-edit' && snapshot.data.recipes.find(item => item.id === id);
   const experiment = snapshot.data.experiments.find(item => item.id === id);
   const featured = page === 'featured-guide' && featuredGuide(id);
+  const topicalGuide = page === 'guide' && findGuide(guides, id);
   const routes = {
     home: ['Welcome to the Lab', home],
     recipes: ['Recipes', () => libraryView(id)],
     journal: ['Experiment journal', journal],
     guides: ['Guides', guideIndex],
-    'featured-guide': featured && [featured.title, () => guideBody(featured)],
-    equipment: ['Equipment guide', () => sourcedGuide('equipment')],
-    safety: ['Safety', () => sourcedGuide('safety')],
-    wood: ['Wood guide', woodGuide], timer: ['Timer', timer], settings: ['Settings', settings],
+    'featured-guide': featured && [featured.title, () => guideArticle(featured, library,
+      id === 'first' ? ['cold-smoked-sea-salt'] : [])],
+    guide: topicalGuide && [topicalGuide.title, () => guideArticle(topicalGuide, library,
+      topicalGuide === featuredGuide('first') ? ['cold-smoked-sea-salt'] : [])],
+    equipment: ['Equipment & setup', () => guideTopic(guides, 'equipment')],
+    safety: ['Food safety', () => guideTopic(guides, 'safety')],
+    wood: ['Wood pairings', woodGuide], timer: ['Timer', timer], settings: ['Settings', settings],
     recipe: recipe && [recipe.title, () => recipeView(recipe)],
     'recipe-edit': (!id || personal) && [personal ? 'Edit personal recipe' : 'New personal recipe',
       () => editor(personal || draft || blankRecord(recipeFields), true)],
@@ -453,7 +479,7 @@ function render() {
   document.title = label + ' · Duane’s Smoke Lab';
   main.dataset.page = page;
   const tab = ({ recipe: 'recipes', 'recipe-edit': 'recipes', experiment: 'journal',
-    'experiment-edit': 'journal', 'featured-guide': 'guides', equipment: 'guides', wood: 'guides', safety: 'guides' })[page] || page;
+    'experiment-edit': 'journal', 'featured-guide': 'guides', guide: 'guides', equipment: 'guides', wood: 'guides', safety: 'guides' })[page] || page;
   for (const anchor of document.querySelectorAll('nav a')) {
     if (anchor.hash === '#' + tab) anchor.setAttribute('aria-current', 'location');
     else anchor.removeAttribute('aria-current');

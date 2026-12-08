@@ -22,6 +22,9 @@ const iconPaths = {
   plus: 'M12 5v14M5 12h14',
   arrow: 'M4 12h15m-6-6 6 6-6 6',
   filter: 'M4 6h16M7 12h10m-7 6h4',
+  flame: 'M12.5 2c.5 4-2.1 5.3-2.1 8.3 0 1.1.6 1.8 1.4 2.2-.1-2.1 1.4-3.3 2.7-4.5.2 1.6.7 2.6 2.1 4.1a5.7 5.7 0 1 1-10 3.8c0-2.7 1.6-4.4 3.1-6.3 1.6-2 2.6-4.1 2.8-7.6Z',
+  download: 'M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4',
+  phone: 'M7 3h10v18H7Zm4 15h2',
   print: 'M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6Zm11-3h1'
 };
 
@@ -94,6 +97,15 @@ export function pelletList(recipe, style = 'screen') {
     p('Smoke intensity describes flavor.'), el('ul', { class: 'print-pellets' }, pellets.map(({ wood, intensity, preferred }) => {
       const star = !preferred ? null : style === 'text' ? ' · Recommended' :
         el('span', { class: 'pellet-star', role: 'img', 'aria-label': 'Preferred pellet' }, ' ★');
+      if (style === 'screen') {
+        const rating = intensity ? el('span', { class: 'pellet-flames', role: 'img',
+          'aria-label': `Smoke intensity ${intensity} out of 5` }, Array.from({ length: 5 }, (_, index) => {
+          const flame = icon('flame');
+          if (index < intensity) flame.classList.add('filled');
+          return flame;
+        })) : null;
+        return el('li', { class: 'pellet-option' }, el('span', { class: 'pellet-wood' }, star, wood), rating);
+      }
       const flames = !intensity || style === 'text' ? null :
         el('span', { class: 'print-flames', 'aria-hidden': 'true' },
           Array.from({ length: 5 }, (_, index) => el('span', { class: index < intensity ? 'filled' : '' })));
@@ -106,7 +118,7 @@ export function recordForm(record, fields, save, cancel) {
   const { pelletRecommendations, ...extraFields } = extraRecipeFields;
   const formFields = isRecipe ? { ...fields, notes: 'Recipe notes (always printed)', ...extraFields } : fields;
   const pellets = isRecipe ? pelletEditor(pelletOptions(record)) : null;
-  const longFields = ['description', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next', 'criticalSafety', 'supplementalSafety',
+  const longFields = ['description', 'equipment', 'ingredients', 'steps', 'parameters', 'storage', 'notes', 'next', 'criticalSafety', 'supplementalSafety',
     'supplementalStorage', 'servingIdeas', 'flavorVariations', 'personalNotes'];
   const photos = el('input', { type: 'file', name: 'photos', multiple: true,
     accept: 'image/jpeg,image/png,image/webp,image/gif' });
@@ -214,10 +226,45 @@ function ingredientsList(value) {
       el('li', {}, check(line.replace(/^[-•]\s+/, ''))))) : p('No ingredients recorded.');
 }
 
+export function inlineEmphasis(text) {
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, index) =>
+    index % 2 ? el('strong', {}, part.slice(2, -2)) : part);
+}
+
+function labeledText(text) {
+  const prefix = /^(\p{L}[^\n:;.!?]{0,38}:)(?=\s|$)/u.exec(text);
+  return prefix ? [el('strong', {}, prefix[1]), ...inlineEmphasis(text.slice(prefix[1].length))] :
+    inlineEmphasis(text);
+}
+
+export function prose(text, emphasizeLabels = false) {
+  const inline = emphasizeLabels ? labeledText : inlineEmphasis;
+  const blocks = [];
+  for (const line of (text || '').split('\n')) {
+    if (!line.trim()) {
+      if (blocks.at(-1)?.type !== 'break') blocks.push({ type: 'break' });
+      continue;
+    }
+    const bullet = /^\s*[-•*]\s+(.+)$/.exec(line);
+    const ordered = /^\s*(\d+)[.)]\s+(.+)$/.exec(line);
+    const header = /^\s*#{1,3}\s+(.+)$/.exec(line);
+    const type = bullet ? 'ul' : ordered ? 'ol' : header ? 'heading' : 'p';
+    if (type === 'heading' || blocks.at(-1)?.type !== type) blocks.push({ type, items: [] });
+    blocks.at(-1).items.push({ text: bullet?.[1] ?? ordered?.[2] ?? header?.[1] ?? line,
+      number: ordered ? Number(ordered[1]) : undefined });
+  }
+  return blocks.flatMap(block => {
+    if (block.type === 'break') return [];
+    if (block.type === 'heading') return [el('h3', {}, inlineEmphasis(block.items[0].text))];
+    if (block.type === 'p') return [el('p', { class: 'detail' },
+      inline(block.items.map(item => item.text).join('\n')))];
+    return [el(block.type, {}, block.items.map(item =>
+      el('li', { value: item.number }, inline(item.text))))];
+  });
+}
+
 function stepContent(text) {
-  const action = /^\*\*([^*\n]+)\*\*([\s\S]*)$/.exec(text);
-  return action ? el('p', { class: 'detail' }, el('strong', {}, action[1]), action[2]) :
-    el('p', { class: 'detail' }, text);
+  return el('p', { class: 'detail' }, labeledText(text));
 }
 
 function instructions(value) {
@@ -260,7 +307,8 @@ export function recipeDetails(recipe, favorite, print) {
   const summary = [
     cell('Servings', recipe.servings), cell('Prep', recipe.prepTime), cell('Smoking time', recipe.smokeTime)
   ].filter(Boolean);
-  const safety = [text(recipe.criticalSafety), text(recipe.parameters), text(recipe.storage)].filter(Boolean);
+  const safety = [recipe.criticalSafety, recipe.parameters, recipe.storage, recipe.supplementalSafety,
+    recipe.supplementalStorage].flatMap(value => prose(value));
   const references = sources(recipe.sources);
   const photos = (recipe.photos || []).flatMap((src, index) => index === primaryIndex ? [] :
     [el('img', { class: 'photo', src, alt: 'Recipe photo ' + (index + 1), loading: 'lazy' })]);
@@ -275,7 +323,8 @@ export function recipeDetails(recipe, favorite, print) {
   return el('article', { class: 'recipe-detail' },
     el('a', { class: 'back-recipes', href: '#recipes' }, icon('arrow'), 'Back to recipes'),
     el('header', { class: 'recipe-detail-header' },
-      el('div', { class: 'recipe-detail-photo' }, recipePrimaryImage(recipe, 'recipe-primary')),
+      el('div', { class: 'recipe-detail-photo' }, recipePrimaryImage(recipe, 'recipe-primary'),
+        recipeDisclosure('More photos', photos)),
       el('div', { class: 'recipe-detail-intro' },
         el('div', { class: 'recipe-detail-labels' },
           smokingMethods[recipe.method] ? el('span', { class: 'recipe-method' }, smokingMethods[recipe.method]) : null,
@@ -285,16 +334,14 @@ export function recipeDetails(recipe, favorite, print) {
         el('div', { class: 'recipe-detail-actions' }, favorite, print),
         el('div', { class: 'recipe-jumps' }, jump('Ingredients', ingredients), jump('Instructions', steps)),
         recipe.description ? el('p', { class: 'recipe-introduction detail' }, recipe.description) : null)),
-    safety.length ? el('section', { class: 'recipe-safety' }, heading('Safety & storage'), safety) : null,
     el('div', { class: 'recipe-cooking' },
       el('div', { class: 'recipe-prep' }, ingredients, pelletList(recipe)), steps),
     el('div', { class: 'recipe-disclosures' },
-      recipeDisclosure('Equipment', text(recipe.equipment)),
-      recipeDisclosure('Serving ideas', text(recipe.servingIdeas), serving.length ? servingGallery(serving) : null),
-      recipeDisclosure('Flavor variations', text(recipe.flavorVariations)),
-      recipeDisclosure('Supplemental safety & storage', text(recipe.supplementalSafety), text(recipe.supplementalStorage)),
-      recipeDisclosure('Recipe notes', text(recipe.notes), text(recipe.personalNotes)),
-      recipeDisclosure('Photos', photos),
+      recipeDisclosure('Safety & Storage', safety),
+      recipeDisclosure('Serving Ideas & Variations', prose(recipe.servingIdeas, true), prose(recipe.flavorVariations, true),
+        serving.length ? servingGallery(serving) : null),
+      recipeDisclosure('Equipment', prose(recipe.equipment)),
+      recipeDisclosure('Recipe Notes', prose(recipe.notes), prose(recipe.personalNotes)),
       recipeDisclosure('References', recipe.kind === 'library' ? p(recipeStatus(recipe)) : null, references)));
 }
 
