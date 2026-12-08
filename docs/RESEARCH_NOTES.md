@@ -53,3 +53,9 @@ Pit Boss Kitchen documents a smoke-tube method at 80°F or below, 20–40 minute
 
 ## Cold-smoking expansion
 Pit Boss general guide supports powered-off grill tube smoking of nuts, ice and olive oil at or below 80°F; it does not specify individual durations. Entries identify short trials as suggested flavor experiments, not validated processes. Yoder cheese method adapted with FDA refrigeration and cumulative exposure limits; no extended vacuum aging. Sources: https://www.pitboss-grills.com/blogs/blog/4-cold-smoke-recipes-to-try ; https://www.yodersmokers.com/2024/10/how-to-cold-smoke-cheese-2/ ; https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety
+
+
+## Dry spices
+A-MAZE-N manual mirror documents shallow pans, unheated chamber, ventilation, mixing about every 30 minutes, two-hour starting flavor reference for spices and airtight storage. Manufacturer manual PDF lists peppercorns as suitable but gives no peppercorn-specific duration in the overview. Not a validated kill step or equipment equivalence. https://www.notice-facile.com/en/manual/2044431/a-maze-n%2Bazplt140240122
+https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf
+Brown sugar, chocolate and maple syrup research remains pending; commercial processes and hobby experiments do not establish home storage safety.

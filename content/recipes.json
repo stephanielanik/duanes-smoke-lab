@@ -361,6 +361,47 @@
           "label": "Pit Boss — Cold smoking guide"
         }
       ]
+    },
+    {
+      "id": "cold-smoked-dry-spices",
+      "title": "Cold-Smoked Dry Spices & Peppercorns",
+      "method": "cold",
+      "category": "Seasonings",
+      "wood": "Apple",
+      "description": "Make individual smoked seasonings to blend into your own rubs.",
+      "equipment": "Compatible outdoor grill, smoke tube, shallow clean dry food-safe pans.",
+      "ingredients": "Commercially packaged dry paprika, garlic powder, onion powder or whole black peppercorns\nFood-grade smoking pellets",
+      "steps": "1. Follow your grill and tube manuals; use outdoors with the grill heat off only if permitted. Maintain ventilation.\n2. Spread each dry spice in its own shallow pan, away from the tube and ash.\n3. The A-MAZE-N manual suggests starting with two hours for dry spices and mixing about every 30 minutes. This is a flavor reference for that equipment, not a required time or validated equivalent for your tube. Check flavor and conditions during the session; stop earlier if desired.\n4. Cool completely and transfer to clean dry airtight containers. Label each spice, wood and batch date.",
+      "criticalSafety": "Use commercially packaged dry seasonings only, not fresh garlic or herbs. Keep dry and avoid ash and cross-contamination. Cold smoking does not sanitize spices or extend their shelf life.",
+      "storage": "Store sealed, dry and away from heat and light. Follow original package storage guidance.",
+      "servingIdeas": "Smoked paprika on deviled eggs; smoked garlic and onion in party mix; grind smoked peppercorns over steak. Blend smoked paprika, garlic, onion and pepper with your smoked salt to taste for a signature rub.",
+      "pelletRecommendations": [
+        {
+          "wood": "Apple",
+          "intensity": 1
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1
+        },
+        {
+          "wood": "Hickory",
+          "intensity": 4
+        }
+      ],
+      "notes": "Apple is the manual author's preference; other woods and serving ideas are subjective. Whole peppercorns are listed as suitable, but no separate timing is specified.",
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.notice-facile.com/en/manual/2044431/a-maze-n%2Bazplt140240122",
+          "label": "A-MAZE-N smoker manual — smoked salt and spices (manual mirror)"
+        },
+        {
+          "url": "https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf",
+          "label": "A-MAZE-N smoker manual — cold smoking overview"
+        }
+      ]
     }
   ]
 }

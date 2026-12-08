@@ -95,6 +95,21 @@
       "food": "Olive oil",
       "wood": "Apple",
       "note": "Suggested flavor pairing; not a safety rating."
+    },
+    {
+      "food": "Dry spices",
+      "wood": "Apple",
+      "note": "Flavor suggestion only."
+    },
+    {
+      "food": "Peppercorns",
+      "wood": "Hickory",
+      "note": "Flavor suggestion only."
+    },
+    {
+      "food": "Paprika",
+      "wood": "Apple",
+      "note": "Flavor suggestion only."
     }
   ],
   "safety": [
