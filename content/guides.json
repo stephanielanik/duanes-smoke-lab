@@ -1012,8 +1012,8 @@
       ]
     },
     {
-      "title": "Your first cold-smoking session",
-      "body": "Cold smoking adds wood-fired flavor without cooking the food. Start with sea salt: it is easy to handle, inexpensive and useful in almost any meal.",
+      "title": "Getting Started with Cold Smoking",
+      "body": "You already know how to cook with smoke. Now explore what you can do with smoke without the cooking heat.",
       "reviewStatus": "reviewed",
       "sources": [
         {
@@ -1028,44 +1028,115 @@
       "blocks": [
         {
           "type": "heading",
-          "text": "Gather your gear"
+          "text": "What is cold smoking?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unlike hot smoking, cold smoking adds wood-fired flavor without cooking the food. Try it with cheese, nuts, seasonings, butter and even ingredients for your favorite desserts."
+        },
+        {
+          "type": "heading",
+          "text": "Meet your new equipment"
         },
         {
           "type": "list",
           "items": [
-            "Compatible outdoor grill and 12-inch smoke tube",
-            "Food-grade apple pellets",
-            "Torch specified by your tube manual and heat-resistant gloves",
-            "Shallow dry pan, sea salt and chamber thermometer"
+            "**12-inch smoke tube:** Generates smoke independently of the grill's heating system.",
+            "**Stainless steel mesh tray:** Lets smoke circulate around cheese, nuts and snacks.",
+            "**Pellet sampler:** Seven wood varieties to explore, from mild apple to bold mesquite."
           ]
         },
         {
           "type": "heading",
-          "text": "Set up your first batch"
-        },
-        {
-          "type": "steps",
-          "items": [
-            "**Choose your spot:** Set up outdoors on a stable surface away from buildings and combustible materials. Confirm that your grill permits smoke-tube use with its heating system off.",
-            "**Light the tube:** Fill and ignite according to its manual. Let the initial flame establish embers, then extinguish the flame as directed.",
-            "**Arrange the grill:** Place the tube securely away from food, grease and heat-sensitive parts. Keep the exhaust clear. Spread salt in a thin layer in a shallow pan away from ash.",
-            "**Check the temperature:** Keep the chamber at 80°F or below for this recipe. Stay nearby and check that the pellets are smoldering rather than flaming.",
-            "**Smoke:** Start with 20–40 minutes, stirring every 10–15 minutes. Taste a small sample and adjust future batches to suit your preference.",
-            "**Finish:** Remove the salt, cool completely and seal in a clean dry jar. Extinguish the tube according to its manual."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Make it your first experiment"
+          "text": "Setting up your Grid Iron"
         },
         {
           "type": "paragraph",
-          "text": "Record the pellet variety, smoke time, chamber temperature and flavor in your journal. Next time, change just the wood or the duration. For cheese and other perishables, follow their separate temperature limits."
+          "text": "Use the grill outdoors with the tube securely positioned away from food, grease and heat-sensitive parts. Keep the exhaust clear. Confirm that both manufacturers permit this setup with the grill heating system off before using it."
+        },
+        {
+          "type": "heading",
+          "text": "Choosing your pellets"
+        },
+        {
+          "type": "table",
+          "caption": "Your pellet sampler",
+          "columns": [
+            "Wood",
+            "Flavor"
+          ],
+          "rows": [
+            [
+              "Apple",
+              "Mild, fruity"
+            ],
+            [
+              "Cherry",
+              "Mild, slightly sweet"
+            ],
+            [
+              "Maple",
+              "Gentle, sweet"
+            ],
+            [
+              "Pecan",
+              "Rich, nutty"
+            ],
+            [
+              "Maple-Hickory-Cherry",
+              "Balanced"
+            ],
+            [
+              "Hickory",
+              "Bold, traditional"
+            ],
+            [
+              "Mesquite",
+              "Strong, earthy"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Start with a mild wood. You can always add more smoke flavor in your next batch."
+        },
+        {
+          "type": "heading",
+          "text": "Getting the smoke going"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fill and light the tube according to its instructions. Once the pellets have established glowing embers, extinguish the initial flame as directed and let the pellets smolder. Stay nearby throughout the session and extinguish the tube according to its manual when finished."
+        },
+        {
+          "type": "heading",
+          "text": "Managing temperature"
+        },
+        {
+          "type": "paragraph",
+          "text": "Even without cooking heat, the tube and outdoor conditions can warm the chamber. Monitor chamber temperature and use ice-assisted cooling where appropriate. Keep perishable foods at 40°F or below and follow each recipe's specific limits."
+        },
+        {
+          "type": "heading",
+          "text": "Finding your favorite flavor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Start with short sessions and small batches. Different foods take on smoke differently. Record the wood, duration, temperatures and flavor in your experiment journal."
+        },
+        {
+          "type": "heading",
+          "text": "Ready to try it?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Smoked sea salt is an easy first experiment. Get familiar with your new equipment while making something you'll use in everyday cooking."
         }
       ],
       "relatedRecipes": [
         "cold-smoked-sea-salt"
-      ]
+      ],
+      "id": "your-first-cold-smoking-session"
     },
     {
       "title": "Lighting and positioning a smoke tube",
