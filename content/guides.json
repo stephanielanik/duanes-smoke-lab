@@ -1573,6 +1573,58 @@
         "cold-smoked-freeze-dried-vegetables",
         "cold-smoked-freeze-dried-candy"
       ]
+    },
+    {
+      "title": "Understanding Curing & Smoking Bacon",
+      "body": "Making bacon introduces a new technique: curing pork belly before smoking it. Keep the cure fixed and experiment with the wood and finished slices.",
+      "reviewStatus": "reviewed",
+      "sources": [
+        {
+          "url": "https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home",
+          "label": "Oregon State University Extension — Making cured bacon at home (PNW 784)"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Choose the right curing salt"
+        },
+        {
+          "type": "paragraph",
+          "text": "The OSU recipes specify Curing Salt #1 with 6.25% sodium nitrite. Check the product directions for the exact meat weight. Curing Salt #2 and Himalayan pink salt are not substitutes."
+        },
+        {
+          "type": "heading",
+          "text": "Three distinct stages"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Cure in the refrigerator using the complete published formula.",
+            "Hot-smoke to 160°F internally.",
+            "Chill, slice and cook before serving."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What about cold-smoked bacon?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Traditional cold-smoked bacon remains uncooked. The OSU home method uses hot smoking instead; do not substitute a cold-smoke session."
+        },
+        {
+          "type": "heading",
+          "text": "Make it your own"
+        },
+        {
+          "type": "paragraph",
+          "text": "Compare apple, maple, cherry, pecan and hickory. Experiment with slice thickness and seasonings during final cooking, not with the cure."
+        }
+      ],
+      "relatedRecipes": [
+        "hot-smoked-homemade-bacon"
+      ]
     }
   ]
 }

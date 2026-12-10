@@ -641,7 +641,7 @@
       "ingredients": "1 lb pasteurized butter, salted or unsalted, sliced and chilled\nIce",
       "steps": "1. Set up: Light your smoke tube outdoors as directed. Keep grill heat off if permitted and the exhaust clear.\n2. Arrange: Place butter in a shallow pan nested over ice, away from the tube and ash. Keep meltwater out.\n3. Smoke: Start with 20–30 minutes. Keep butter at 40°F or below, replenishing ice as needed. Stop if you cannot keep it cold.\n4. Chill: Transfer to a covered container and refrigerate promptly.",
       "criticalSafety": "Follow original butter package storage guidance. Count cumulative unrefrigerated time; discard perishable mixtures at 2 hours (1 hour above 90°F). Refrigerate fresh garlic or herb compound butter promptly and use within 4 days or freeze. Never store those mixtures at room temperature.",
-      "servingIdeas": "### Everyday Uses\n- **Everyday:** Try maple or apple butter on popcorn, bread, corn or mashed potatoes.\n- **Sweet butter:** Mix with cinnamon and brown sugar or chopped smoked pecans.\n- **Savory butter:** Add roasted garlic, rosemary or dill just before serving.\n- **Chex Mix shortcut:** Replace regular butter with smoked butter and bake as usual. No extra smoking needed.\n\n### Campfire Sundae Sauce\n- 4 tbsp butter (smoked or regular)\n- ½ cup brown sugar\n- ½ cup pasteurized heavy cream\n- 2 tbsp bourbon\n- ½ tsp vanilla\n- ½ cup chopped ready-to-eat smoked pecans\n- Pinch of salt\n\nMelt butter. Stir in brown sugar and cream. Simmer gently for 3–5 minutes, stirring. Remove from heat and away from flame before adding bourbon and vanilla. Stir in pecans and salt. Serve warm over ice cream. Alcohol remains; omit bourbon for an alcohol-free version. Refrigerate leftovers promptly and use within 3–4 days.",
+      "servingIdeas": "### Everyday Uses\n- **Everyday:** Try maple or apple butter on popcorn, bread, corn or mashed potatoes.\n- **Sweet butter:** Mix with cinnamon and brown sugar or chopped smoked pecans.\n- **Savory butter:** Add roasted garlic, rosemary or dill just before serving.\n- **Chex Mix shortcut:** Replace regular butter with smoked butter and bake as usual. No extra smoking needed.\n\n### Smoked Bourbon & Pecan Sauce\n- 4 tbsp butter (smoked or regular)\n- ½ cup brown sugar\n- ½ cup pasteurized heavy cream\n- 2 tbsp bourbon\n- ½ tsp vanilla\n- ½ cup chopped ready-to-eat smoked pecans\n- Pinch of salt\n\nMelt butter. Stir in brown sugar and cream. Simmer gently for 3–5 minutes, stirring. Remove from heat and away from flame before adding bourbon and vanilla. Stir in pecans and salt. Serve warm over ice cream. Alcohol remains; omit bourbon for an alcohol-free version. Refrigerate leftovers promptly and use within 3–4 days.",
       "pelletRecommendations": [
         {
           "wood": "Maple",
@@ -746,7 +746,7 @@
       "ingredients": "6 eggs\n3 cups sugar\nPinch of salt\n1 quart pasteurized heavy whipping cream\n1 tbsp vanilla extract\n1 tbsp lemon extract\nPasteurized whole milk, as needed",
       "steps": "1. Mix: Whisk eggs, sugar and salt. Gently warm cream with enough whole milk to make a stirrable mixture.\n2. Cook: Gradually whisk warm dairy into eggs, then return to the saucepan. Stir over gentle heat until the base reaches 160°F. Do not boil.\n3. Chill: Cool rapidly in an ice bath, stirring. Add vanilla and lemon extracts. Refrigerate until thoroughly chilled at 40°F or below.\n4. Fill: Pour into the four-quart churn canister. Add chilled whole milk to 2–3 inches below the top, without exceeding the manufacturer's fill line.\n5. Churn: Follow the churn instructions for ice and rock salt, keeping both outside the food canister. Serve or freeze promptly.",
       "criticalSafety": "For a no-cook version, use commercially pasteurized eggs suitable for uncooked recipes. The cooked base is preferred, especially for older adults. Refrigerate the base at 40°F or below and freeze finished ice cream at 0°F or below.",
-      "servingIdeas": "Grandpa Neil's Original: No smoked ingredients.\n\nMaple butter pecan: Fold in chopped ready-to-eat maple-smoked pecans.\n\nChocolate crunch: Add smoked chocolate chips.\n\nCampfire Sundae: Top with warm bourbon brown sugar pecan sauce from Smoked Butter. Alcohol remains; omit bourbon for an alcohol-free version.\n\nSmoky custard: Try replacing one cup of regular cream with freshly smoked cream before cooking the custard. See Smoked Heavy Cream. Start with one smoked ingredient.",
+      "servingIdeas": "Grandpa Neil's Original: No smoked ingredients.\n\nMaple butter pecan: Fold in chopped ready-to-eat maple-smoked pecans.\n\nChocolate crunch: Add smoked chocolate chips.\n\nSmoked Bourbon & Pecan Sauce: Top with warm bourbon brown sugar pecan sauce from Smoked Butter. Alcohol remains; omit bourbon for an alcohol-free version.\n\nSmoky custard: Try replacing one cup of regular cream with freshly smoked cream before cooking the custard. See Smoked Heavy Cream. Start with one smoked ingredient.",
       "notes": "Family history: The original card calls for beating the ingredients together and adding milk to within 2–3 inches of the top of the four-quart canister. Mom confirms the original used raw eggs, heavy whipping cream, whole milk and one tablespoon each of vanilla and lemon extract. The original method is preserved for history, not recommended with ordinary raw eggs. The cooked custard and smoked cream variation have not been physically tested.",
       "reviewStatus": "reviewed",
       "reviewedAt": "2026-12-08",
@@ -896,6 +896,55 @@
         {
           "url": "https://extension.umaine.edu/food-health/2024/04/25/tips-for-freeze-drying-at-home/",
           "label": "Maine Extension — Tips for freeze-drying at home"
+        }
+      ]
+    },
+    {
+      "id": "hot-smoked-homemade-bacon",
+      "title": "Homemade Smoked Bacon",
+      "method": "hot",
+      "category": "Meat",
+      "wood": "Apple",
+      "description": "Turn pork belly into your own thick-cut bacon. Start with the published dry cure, then explore different woods and slice thicknesses.",
+      "ingredients": "5 lb pork belly\n5 tbsp coffee grounds\n5 tbsp brown sugar\n5 tbsp paprika\n5 tbsp salt\n1 tsp Curing Salt #1 (6.25% sodium nitrite; confirm manufacturer's directions for 5 lb meat)",
+      "equipment": "Pellet grill\nFood thermometer\nKitchen scale\nMeasuring spoons\n2-gallon zipper bag\nTray\nSlicing knife",
+      "steps": "1. Prepare: Weigh the pork belly to match the 5 lb formula. Pat dry and score the fat in 1–2 inch squares.\n2. Cure: Follow the complete OSU dry-brine recipe at https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home . Confirm the curing salt manufacturer's quantity for 5 lb before proceeding; if it differs, do not improvise. Mix the cure, coat the belly and bag it. Refrigerate at 40°F or below for 5–7 days, turning daily. Follow the source's guidance on size and firmness.\n3. Rinse: Rinse thoroughly under cold running water to remove excess surface cure, then pat dry. Smoke immediately or refrigerate uncovered for up to 24 hours.\n4. Hot-smoke: Set grill to 225–250°F and smoke until the center reaches 160°F (approximately 3 hours).\n5. Chill: Cool for one hour, wrap tightly and refrigerate overnight.\n6. Slice: Cut to your preferred thickness. Refrigerate or freeze, then cook as you would store-bought bacon before serving.",
+      "criticalSafety": "Use the published cure with the specified meat weight and Curing Salt #1, not #2 or Himalayan pink salt. Confirm product directions; do not alter the curing formula or substitute cold smoking for the heat treatment. Refrigerate at 40°F or below for up to 7 days or freeze; use frozen bacon within 4 months for best quality.",
+      "servingIdeas": "Classic hickory: A bold traditional smoke.\n\nApplewood: A gentle, fruity finish.\n\nMaple: A sweet smoke aroma for breakfast bacon.\n\nPecan: Rich and nutty.\n\nCherry: Mild and fruity.\n\nSweet heat: Add smoked brown sugar and cayenne when cooking the finished slices, not to the cure.",
+      "notes": "Slice thickness: Compare thin breakfast slices with thick-cut bacon.\n\nBacon ends: Dice for beans, soups or chowder and cook before serving.\n\nFreezer portions: Package in breakfast-sized portions.\n\nOther cures: The linked OSU publication includes maple-beer and Asian BBQ wet cures. Follow those complete formulas separately.",
+      "pelletRecommendations": [
+        {
+          "wood": "Apple",
+          "intensity": 1,
+          "preferred": true
+        },
+        {
+          "wood": "Hickory",
+          "intensity": 4,
+          "preferred": false
+        },
+        {
+          "wood": "Maple",
+          "intensity": 1,
+          "preferred": false
+        },
+        {
+          "wood": "Pecan",
+          "intensity": 3,
+          "preferred": false
+        },
+        {
+          "wood": "Cherry",
+          "intensity": 1,
+          "preferred": false
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home",
+          "label": "Oregon State University Extension — Making cured bacon at home (PNW 784)"
         }
       ]
     }
