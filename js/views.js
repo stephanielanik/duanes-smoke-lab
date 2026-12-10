@@ -185,16 +185,13 @@ export function requiredInstructionLinks(recipe, printing = false) {
       printing && source.label ? el('span', { class: 'required-instruction-url' }, source.url) : null)))) : null;
 }
 
-const illustration = 'Illustrative image · Not a tested recipe result';
-
 function bundledPhoto(image, className, printing = false) {
   return el('img', { class: className, src: './' + image.src,
     alt: image.alt, loading: printing ? 'eager' : 'lazy' });
 }
 
 export function photoFigure(image, className, printing = false) {
-  return el('figure', { class: 'recipe-figure' }, bundledPhoto(image, className, printing),
-    el('figcaption', {}, illustration));
+  return el('figure', { class: 'recipe-figure' }, bundledPhoto(image, className, printing));
 }
 
 export function recipePrimaryImage(recipe, className, printing = false) {
@@ -217,7 +214,7 @@ function servingGallery(images) {
   const dialog = el('dialog', { class: 'recipe-preview', 'aria-label': 'Serving idea preview' },
     actions(close), preview);
   dialog.addEventListener('close', () => preview.replaceChildren());
-  return el('div', { class: 'serving-gallery' }, p('Illustrative images · Not tested recipe results'),
+  return el('div', { class: 'serving-gallery' },
     el('div', { class: 'recipe-gallery' }, images.map(image =>
       el('button', { type: 'button', 'aria-label': 'Enlarge image: ' + image.alt, onclick: () => {
         preview.replaceChildren(photoFigure(image, 'recipe-enlarged'));

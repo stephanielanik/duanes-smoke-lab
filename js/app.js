@@ -518,6 +518,8 @@ function settings() {
     el('section', { class: 'card settings-install' },
       el('span', { class: 'workspace-icon' }, icon('phone')), heading('Install on iPhone'),
       p('In Safari, open Share, choose Add to Home Screen, then tap Add. Open the app online once before using it offline.'))),
+    el('section', { class: 'card settings-about' }, heading('About'),
+      p('Recipe illustrations are AI-generated and are intended to provide visual inspiration.')),
     el('details', { class: 'recipe-disclosure settings-development' }, el('summary', {}, 'Development'),
       check('Show non-food test fixtures', {
         checked: snapshot.data.settings.showFixtures,
