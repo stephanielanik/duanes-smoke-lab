@@ -304,3 +304,8 @@ main[data-page="settings"] { max-width: 51rem; }
 .recipe-prose li > ul, .recipe-prose li > ol { margin-block: .12em .2em; padding-inline-start: 1em; }
 .recipe-prose li + li { margin-top: .16em; }
 .recipe-prose li::marker { font-size: .8em; }
+
+.serving-gallery { margin-block: .45rem .8rem; }
+.serving-gallery p { font-size: .8rem; color: var(--muted); }
+.serving-gallery .recipe-gallery { max-width: 24rem; }
+.serving-gallery .recipe-thumbnail { height: auto; object-fit: contain; }

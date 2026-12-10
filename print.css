@@ -126,3 +126,7 @@
   #print { display: block; }
   #print .print-recipe + .print-recipe { break-before: page; }
 }
+
+.serving-print-photos { margin-block: .035in .06in; }
+.serving-illustration h4 { break-after: avoid; }
+.print-content li:has(> .serving-print-photos) { break-inside: avoid; }

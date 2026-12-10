@@ -51,7 +51,18 @@
       ],
       "servingIdeas": "### Flavor Combinations\n- **Alaskan Everything Bagel:** Season with 1–2 tsp everything bagel seasoning before smoking. Serve on a toasted bagel with chilled, fully hot-smoked sockeye.\n- **Sweet Heat:** Season with 1–2 tsp BBQ rub. Top with pepper jelly and serve with crackers.\n- **Cherry Pepper:** Season with ½ tsp black pepper. Finish with cherry preserves and serve with crostini.\n- **Garlic & Herb:** Season with ½ tsp garlic powder and 1 tsp dried dill. Finish with fresh chives.\n- **Jalapeño Popper:** Try 1–2 tsp BBQ rub before smoking. Finish with jalapeños and shredded cheddar. Serve with tortilla chips.\n- **Hot Honey:** Drizzle with hot honey after smoking and serve with pretzels.",
       "criticalSafety": "Keep refrigerated at 40°F or below before and after smoking. Refrigerate leftovers within 2 hours (1 hour above 90°F) and use within 3–4 days. Keep salmon toppings chilled until serving. Smoking does not make cream cheese shelf-stable.",
-      "smokeTime": "2 hours"
+      "smokeTime": "2 hours",
+      "primaryImage": {
+        "src": "assets/recipes/smoked-cream-cheese-master-method/hero.webp",
+        "alt": "Seasoned smoked cream cheese with crackers"
+      },
+      "servingImages": [
+        {
+          "src": "assets/recipes/smoked-cream-cheese-master-method/alaskan-everything-bagel.webp",
+          "alt": "Everything bagel with cream cheese and flaked cooked salmon",
+          "variation": "Alaskan Everything Bagel"
+        }
+      ]
     },
     {
       "id": "hot-smoked-alaskan-sockeye-salmon",
@@ -107,7 +118,11 @@
         }
       ],
       "method": "hot",
-      "criticalSafety": "Keep smoked fish below 38°F or frozen, even if vacuum-packed. Smoking and brining do not make fish shelf-stable. Freeze for longer storage; UAF suggests 2–3 months for freezer quality. Refrigerate serving leftovers within 2 hours (1 hour above 90°F). Never substitute grill temperature or elapsed time for the measured internal endpoint."
+      "criticalSafety": "Keep smoked fish below 38°F or frozen, even if vacuum-packed. Smoking and brining do not make fish shelf-stable. Freeze for longer storage; UAF suggests 2–3 months for freezer quality. Refrigerate serving leftovers within 2 hours (1 hour above 90°F). Never substitute grill temperature or elapsed time for the measured internal endpoint.",
+      "primaryImage": {
+        "src": "assets/recipes/hot-smoked-alaskan-sockeye-salmon/hero.webp",
+        "alt": "Hot-smoked sockeye salmon with lemon and dill"
+      }
     },
     {
       "id": "smoked-salmon-dill-spread",
@@ -147,7 +162,11 @@
           "preferred": false
         }
       ],
-      "criticalSafety": "Refrigerate at 40°F or below. This spread is not shelf-stable, even if vacuum-packed."
+      "criticalSafety": "Refrigerate at 40°F or below. This spread is not shelf-stable, even if vacuum-packed.",
+      "primaryImage": {
+        "src": "assets/recipes/smoked-salmon-dill-spread/hero.webp",
+        "alt": "Salmon and dill spread with crackers"
+      }
     },
     {
       "id": "smoked-nut-mix",
@@ -199,7 +218,11 @@
       "criticalSafety": "Start with commercially roasted nuts; 20 minutes of smoke is for flavor, not cooking raw nuts. Store airtight and dry. Refrigerate at 40°F or below or freeze at 0°F for longer quality storage.",
       "servingIdeas": "Pistachio-forward: Try mostly pistachios with pecan or hickory smoke, garlic and black pepper.\n\nMacadamia-forward: Try mostly macadamias with maple smoke, brown sugar and sea salt.\n\nSweet heat: Add honey powder, cayenne and cinnamon before smoking.\n\nSavory: Use the master recipe's thyme, mustard, cayenne and brown sugar.",
       "smokeTime": "20 minutes",
-      "notes": "Too smoky: Mix with unsmoked roasted nuts.\n\nNext batch: Try maple for a gentler flavor or pecan for a richer smoke."
+      "notes": "Too smoky: Mix with unsmoked roasted nuts.\n\nNext batch: Try maple for a gentler flavor or pecan for a richer smoke.",
+      "primaryImage": {
+        "src": "assets/recipes/smoked-nut-mix/hero.webp",
+        "alt": "Seasoned mixed nuts in a wooden bowl"
+      }
     },
     {
       "id": "smoked-chex-party-mix",
@@ -247,7 +270,11 @@
       ],
       "criticalSafety": "Store cooled mix in an airtight container at room temperature for up to one week, per the source recipe. Label ingredients and allergens when sharing.",
       "smokeTime": "1 hour",
-      "notes": "Too smoky: Mix with a batch of unsmoked party mix.\n\nNext batch: Try apple instead of hickory for a gentler smoke. Start with one smoked ingredient when using the pantry shortcut."
+      "notes": "Too smoky: Mix with a batch of unsmoked party mix.\n\nNext batch: Try apple instead of hickory for a gentler smoke. Start with one smoked ingredient when using the pantry shortcut.",
+      "primaryImage": {
+        "src": "assets/recipes/smoked-chex-party-mix/hero.webp",
+        "alt": "Chex cereal, pretzels and nuts in a wooden bowl"
+      }
     },
     {
       "id": "cold-smoked-sea-salt",
@@ -288,7 +315,11 @@
           "label": "Pit Boss Kitchen — Smoked Sea Salt"
         }
       ],
-      "smokeTime": "20–40 minutes initial trial"
+      "smokeTime": "20–40 minutes initial trial",
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-sea-salt/hero.webp",
+        "alt": "Amber coarse sea salt in a bowl"
+      }
     },
     {
       "method": "cold",
@@ -345,7 +376,11 @@
           "url": "https://www.yodersmokers.com/2019/05/how-to-cold-smoke-cheese/",
           "label": "Yoder — Ice-assisted temperature control"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-cheese/hero.webp",
+        "alt": "Blocks of smoked cheese and string cheese"
+      }
     },
     {
       "method": "cold",
@@ -388,7 +423,11 @@
           "label": "FDA — Refrigeration and time limits"
         }
       ],
-      "notes": "Too smoky: Mix with unsmoked roasted nuts.\n\nFlavor check: Taste after 15 minutes and adjust future batches."
+      "notes": "Too smoky: Mix with unsmoked roasted nuts.\n\nFlavor check: Taste after 15 minutes and adjust future batches.",
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-ready-to-eat-nuts/hero.webp",
+        "alt": "Pistachios and macadamias in a sunlit ceramic bowl"
+      }
     },
     {
       "method": "cold",
@@ -427,7 +466,11 @@
           "label": "Pit Boss — Cold smoking guide"
         }
       ],
-      "notes": "Too smoky: Use one smoked cube alongside regular ice, or use a smaller smoked cube next time."
+      "notes": "Too smoky: Use one smoked cube alongside regular ice, or use a smaller smoked cube next time.",
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-ice/hero.webp",
+        "alt": "Whiskey with a large ice cube in sunlight"
+      }
     },
     {
       "method": "cold",
@@ -461,7 +504,11 @@
           "label": "Pit Boss — Cold smoking guide"
         }
       ],
-      "notes": "Too smoky: Blend with plain olive oil just before using."
+      "notes": "Too smoky: Blend with plain olive oil just before using.",
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-olive-oil/hero.webp",
+        "alt": "Olive oil poured over roasted vegetables"
+      }
     },
     {
       "id": "cold-smoked-dry-spices",
@@ -504,7 +551,11 @@
           "url": "https://www.homedepot.com/catalog/pdfImages/0e/0ea3dee6-c3f4-4f20-86d7-776ce417df04.pdf",
           "label": "A-MAZE-N smoker manual — cold smoking overview"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-dry-spices/hero.webp",
+        "alt": "Spice jars and measuring spoons on sage green wood"
+      }
     },
     {
       "id": "cold-smoked-chocolate",
@@ -546,7 +597,11 @@
           "url": "https://backyardsmoking.com/smoked-chocolate/",
           "label": "Backyard Smoking — Chocolate bar experiment"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-chocolate/hero.webp",
+        "alt": "Chocolate pieces and chips on parchment"
+      }
     },
     {
       "method": "cold",
@@ -589,7 +644,11 @@
           "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
           "label": "FoodSafety.gov — Safe food handling"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-snack-mix/hero.webp",
+        "alt": "Pretzels and crackers on an enamel tray"
+      }
     },
     {
       "method": "cold",
@@ -628,7 +687,11 @@
           "url": "https://www.cravethegood.com/smoked-sugar/",
           "label": "Allyson Letal — Smoked Sugar (heated method; cold tube alternative)"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-sugar/hero.webp",
+        "alt": "Three jars of sugar in sunlight"
+      }
     },
     {
       "id": "cold-smoked-butter",
@@ -685,6 +748,17 @@
           "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
           "label": "FoodSafety.gov — Safe handling"
         }
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-butter/hero.webp",
+        "alt": "Butter melting on a baked potato"
+      },
+      "servingImages": [
+        {
+          "src": "assets/recipes/cold-smoked-butter/bourbon-pecan-sauce.webp",
+          "alt": "Bourbon pecan sauce poured over vanilla ice cream",
+          "variation": "Smoked Bourbon & Pecan Sauce"
+        }
       ]
     },
     {
@@ -734,7 +808,11 @@
           "label": "FDA — Egg safety"
         }
       ],
-      "smokeTime": "5–10 minutes"
+      "smokeTime": "5–10 minutes",
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-deviled-eggs/hero.webp",
+        "alt": "Deviled eggs on a white platter"
+      }
     },
     {
       "id": "grandpa-neils-ice-cream",
@@ -759,7 +837,11 @@
           "url": "https://food.unl.edu/article/how-make-homemade-ice-cream-without-raw-eggs/",
           "label": "University of Nebraska–Lincoln Extension — Ice cream without raw eggs"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/grandpa-neils-ice-cream/hero.webp",
+        "alt": "Freshly churned vanilla ice cream in a churn"
+      }
     },
     {
       "id": "cold-smoked-cream",
@@ -807,7 +889,11 @@
           "label": "FDA — Homemade ice cream safety"
         }
       ],
-      "smokeTime": "10–15 minute experimental trial"
+      "smokeTime": "10–15 minute experimental trial",
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-cream/hero.webp",
+        "alt": "Cream poured into a glass jug"
+      }
     },
     {
       "method": "cold",
@@ -854,7 +940,11 @@
           "url": "https://hgic.clemson.edu/factsheet/drying-vegetables/",
           "label": "Clemson Extension — Drying vegetables and powders"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-freeze-dried-vegetables/hero.webp",
+        "alt": "Jars of dried vegetables and vegetable powders"
+      }
     },
     {
       "method": "cold",
@@ -897,7 +987,11 @@
           "url": "https://extension.umaine.edu/food-health/2024/04/25/tips-for-freeze-drying-at-home/",
           "label": "Maine Extension — Tips for freeze-drying at home"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/cold-smoked-freeze-dried-candy/hero.webp",
+        "alt": "Puffed caramel and chocolate candies"
+      }
     },
     {
       "id": "hot-smoked-homemade-bacon",
@@ -946,7 +1040,11 @@
           "url": "https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home",
           "label": "Oregon State University Extension — Making cured bacon at home (PNW 784)"
         }
-      ]
+      ],
+      "primaryImage": {
+        "src": "assets/recipes/hot-smoked-homemade-bacon/hero.webp",
+        "alt": "Slab of smoked pork belly with thick bacon slices"
+      }
     }
   ]
 }

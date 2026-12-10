@@ -2,8 +2,8 @@ import {
   defaultPrint, orderedRecipePhotos, pelletOptions, printPreferences, printSections, printSizes, printStyles, webUrl
 } from './data.js';
 import {
-  actions, button, check, el, equipmentItems, field, heading, ingredientItems, instructions, p, pelletList, photoFigure, prose,
-  recipePrimaryImage, recipeProse, requiredInstructionLinks, sources
+  actions, button, check, el, equipmentItems, field, heading, ingredientItems, instructions, p, pelletList, prose,
+  recipePrimaryImage, recipeProse, requiredInstructionLinks, servingContent, sources
 } from './views.js';
 
 const styleDescriptions = {
@@ -65,10 +65,7 @@ function printRecipe(recipe, options) {
   const pellets = options.pellets ? pelletList(recipe, style) : null;
   const equipmentList = options.equipment ? equipmentItems(recipe.equipment) : null;
   const equipment = equipmentList ? section('Equipment', [equipmentList]) : null;
-  const serving = options.serving ? [
-    ...servingText(recipe).map(value => recipeProse(value, true)).filter(Boolean),
-    ...(photos ? (recipe.servingImages || []).map(image => photoFigure(image, 'print-photo', true)) : [])
-  ] : [];
+  const serving = options.serving ? servingContent(recipe, true, photos) : [];
   const safety = options.supplemental ? safetyText(recipe).flatMap(value => prose(value)) : [];
   const tips = options.tips ? recipeProse(recipe.notes) : null;
   const notes = options.notes && notesText(recipe)?.trim() ? [el('p', { class: 'detail' }, notesText(recipe))] : [];

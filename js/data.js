@@ -219,7 +219,8 @@ function bundledImage(image) {
   if (typeof image?.src !== 'string' ||
       !/^assets\/recipes\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(image.src) ||
       typeof image.alt !== 'string' || !image.alt.trim()) return null;
-  return { src: image.src, alt: image.alt.trim() };
+  return { src: image.src, alt: image.alt.trim(),
+    ...(typeof image.variation === 'string' && image.variation.trim() ? { variation: image.variation.trim() } : {}) };
 }
 
 export function reviewedRecipes(content) {

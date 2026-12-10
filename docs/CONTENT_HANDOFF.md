@@ -73,7 +73,10 @@ library can download for offline use. Strip unnecessary metadata on export.
 
 Add either field independently to the recipe object. `primaryImage` is one
 object. `servingImages` is an array in display order. Each image has a
-repository-relative `src` and required descriptive `alt` text. Describe the
+repository-relative `src` and required descriptive `alt` text. Set optional
+`variation` on a serving image to match a subsection heading or a bullet’s
+label before the colon. Matched images appear beside that variation in the
+app and in photo-enabled Full Color prints. Describe the
 visible subject. The app labels the artwork as illustrative in the library,
 details, enlarged preview and print. The paths below are examples.
 

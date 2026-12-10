@@ -217,7 +217,7 @@ function servingGallery(images) {
   const dialog = el('dialog', { class: 'recipe-preview', 'aria-label': 'Serving idea preview' },
     actions(close), preview);
   dialog.addEventListener('close', () => preview.replaceChildren());
-  return el('div', {}, p('Illustrative images · Not tested recipe results'),
+  return el('div', { class: 'serving-gallery' }, p('Illustrative images · Not tested recipe results'),
     el('div', { class: 'recipe-gallery' }, images.map(image =>
       el('button', { type: 'button', 'aria-label': 'Enlarge image: ' + image.alt, onclick: () => {
         preview.replaceChildren(photoFigure(image, 'recipe-enlarged'));
@@ -299,21 +299,40 @@ export function proseBlocks(text) {
   return blocks;
 }
 
-export function prose(text, emphasizeLabels = false, subsection = false) {
+export function prose(text, emphasizeLabels = false, subsection = false, afterLabel = () => null) {
   const inline = emphasizeLabels ? labeledText : inlineEmphasis;
   function render(block) {
-    if (block.type === 'heading') return el(subsection ? 'h4' : 'h3', {}, inlineEmphasis(block.text));
+    if (block.type === 'heading') {
+      const title = el(subsection ? 'h4' : 'h3', {}, inlineEmphasis(block.text));
+      const photo = afterLabel(block.text);
+      return photo ? el('div', { class: 'serving-illustration' }, title, photo) : title;
+    }
     if (block.type === 'p') return el('p', { class: 'detail' }, block.lines.flatMap((line, index) =>
       [index ? '\n' : null, ...inline(line)]));
     return el(block.type, {}, block.items.map(item =>
-      el('li', { value: item.number }, [...inline(item.text), ...item.children.map(render)])));
+      el('li', { value: item.number }, [...inline(item.text), afterLabel(item.text), ...item.children.map(render)])));
   }
   return proseBlocks(text).map(render);
 }
 
-export function recipeProse(text, emphasizeLabels = false) {
-  const content = prose(text, emphasizeLabels, true);
+export function recipeProse(text, emphasizeLabels = false, afterLabel) {
+  const content = prose(text, emphasizeLabels, true, afterLabel);
   return content.length ? el('div', { class: 'recipe-prose' }, content) : null;
+}
+
+export function servingContent(recipe, printing = false, photos = true) {
+  const remaining = photos ? [...(recipe.servingImages || [])] : [];
+  const show = images => printing ? el('div', { class: 'serving-print-photos' },
+    images.map(image => photoFigure(image, 'print-photo', true))) : servingGallery(images);
+  const key = text => text.replace(/\*\*/g, '').trim().toLowerCase();
+  const afterLabel = text => {
+    const label = key(text).split(':')[0].trim();
+    const matches = remaining.filter(image => image.variation && key(image.variation) === label);
+    for (const image of matches) remaining.splice(remaining.indexOf(image), 1);
+    return matches.length ? show(matches) : null;
+  };
+  const text = [recipe.servingIdeas, recipe.flavorVariations].map(value => recipeProse(value, true, afterLabel));
+  return [...text, remaining.length ? show(remaining) : null].filter(Boolean);
 }
 
 function stepContent(text) {
@@ -353,7 +372,6 @@ export function instructions(value) {
 }
 
 export function recipeDetails(recipe, favorite, print, notes) {
-  const serving = recipe.servingImages || [];
   const primaryIndex = primaryPhotoIndex(recipe);
   const cell = (label, value) => value ? el('div', {}, el('dt', {}, label), el('dd', {}, value)) : null;
   const text = value => value ? el('p', { class: 'detail' }, value) : null;
@@ -392,8 +410,7 @@ export function recipeDetails(recipe, favorite, print, notes) {
       el('div', { class: 'recipe-prep' }, ingredients, pelletList(recipe)), steps),
     el('div', { class: 'recipe-disclosures' },
       recipeDisclosure('Safety & Storage', safety),
-      recipeDisclosure('Serving Ideas & Variations', recipeProse(recipe.servingIdeas, true), recipeProse(recipe.flavorVariations, true),
-        serving.length ? servingGallery(serving) : null),
+      recipeDisclosure('Serving Ideas & Variations', servingContent(recipe)),
       recipeDisclosure('Equipment', equipmentItems(recipe.equipment)),
       recipeDisclosure('Tips', recipeProse(recipe.notes)),
       notes,
